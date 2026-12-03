@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "evidence",
+  "displayName": "Engineering evidence",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "evidence-drill-study_id",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "study"
+              }
+            },
+            "Property": "study_id"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "evidence-drill-plan_id",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "plan_candidate"
+              }
+            },
+            "Property": "plan_id"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "evidence-drillthrough",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "evidence-parameter-study_id",
+        "boundFilter": "evidence-drill-study_id",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "study"
+              }
+            },
+            "Property": "study_id"
+          }
+        }
+      },
+      {
+        "name": "evidence-parameter-plan_id",
+        "boundFilter": "evidence-drill-plan_id",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "plan_candidate"
+              }
+            },
+            "Property": "plan_id"
+          }
+        }
+      }
+    ]
+  }
+}

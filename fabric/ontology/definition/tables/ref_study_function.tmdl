@@ -1,0 +1,40 @@
+table ref_study_function
+	lineageTag: 2a33bc0a-c319-509b-a129-66afc0a97e67
+
+	column function_id
+		dataType: string
+		lineageTag: 817f882c-bc03-5d8f-a66e-18b21c63bb86
+		sourceColumn: function_id
+
+	column job
+		dataType: string
+		lineageTag: 99569fea-0349-5e26-919b-908f02eb8068
+		sourceColumn: job
+
+	column place
+		dataType: string
+		lineageTag: 76a839d9-d1d7-5b3d-abb7-cb852e863684
+		sourceColumn: place
+
+	column in_this_lab
+		dataType: string
+		lineageTag: 7a8c1d86-682e-569c-8975-f5d701b723a2
+		sourceColumn: in_this_lab
+
+	partition ref_study_function = entity
+		mode: directLake
+		source
+			entityName: ref_study_function
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

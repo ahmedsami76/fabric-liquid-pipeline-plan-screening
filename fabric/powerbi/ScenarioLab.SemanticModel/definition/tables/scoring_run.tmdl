@@ -1,0 +1,82 @@
+/// One row for the screening run: the model version it pinned and everything else it used. Grain: one row for each run_id. Evidence class: record of the run.
+table scoring_run
+	sourceLineageTag: [dbo].[scoring_run]
+
+	/// Names the run: a hash of the versions below
+	column run_id
+		dataType: string
+		sourceColumn: run_id
+		summarizeBy: none
+
+	/// The estimator that screened
+	column estimator
+		dataType: string
+		sourceColumn: estimator
+		summarizeBy: none
+
+	/// Its pinned version
+	column model_version_id
+		dataType: string
+		sourceColumn: model_version_id
+		summarizeBy: none
+
+	/// The baseline it was compared with
+	column baseline_version_id
+		dataType: string
+		sourceColumn: baseline_version_id
+		summarizeBy: none
+
+	/// The casebook
+	column casebook_version
+		dataType: string
+		sourceColumn: casebook_version
+		summarizeBy: none
+
+	/// Criteria, tariffs, prices and tolerances
+	column assumptions_version
+		dataType: string
+		sourceColumn: assumptions_version
+		summarizeBy: none
+
+	/// The feature schema of the model
+	column feature_schema
+		dataType: string
+		sourceColumn: feature_schema
+		summarizeBy: none
+
+	/// The version of the calculation code
+	column code_version
+		dataType: string
+		sourceColumn: code_version
+		summarizeBy: none
+
+	/// The seed of the casebook
+	column seed
+		dataType: int64
+		sourceColumn: seed
+		summarizeBy: none
+
+	/// Studies screened
+	column studies
+		dataType: int64
+		sourceColumn: studies
+		summarizeBy: none
+
+	/// Candidates screened
+	column candidates
+		dataType: int64
+		sourceColumn: candidates
+		summarizeBy: none
+
+	/// Replays the shortlists asked for
+	column replays_requested
+		dataType: int64
+		sourceColumn: replays_requested
+		summarizeBy: none
+
+	partition scoring_run = entity
+		mode: directLake
+		source
+			entityName: scoring_run
+			schemaName: dbo
+			expressionSource: DatabaseQuery

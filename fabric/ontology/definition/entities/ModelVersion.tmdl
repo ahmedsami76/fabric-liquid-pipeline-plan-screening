@@ -1,0 +1,47 @@
+/// A fitted estimator and everything that decides it. A screening model, not a solver.
+entity ModelVersion
+	lineageTag: c8dbd73e-98d7-59c6-b7f9-c75f14d28941
+	backingTable: model_version
+	keyProperty: modelVersionId
+
+	property modelVersionId
+		dataType: string
+		lineageTag: 30771e0b-6449-5ad6-bd77-d7159aa2a40d
+		backingConfiguration
+			valueColumn: model_version.model_version_id
+
+	property estimator
+		dataType: string
+		lineageTag: 865516c9-2153-5c16-9d2e-15836a2a3c86
+		backingConfiguration
+			valueColumn: model_version.estimator
+
+	property description
+		dataType: string
+		lineageTag: 7190463a-4307-52af-a8e2-d5a8ab3364f4
+		backingConfiguration
+			valueColumn: model_version.description
+
+	property casebookVersion
+		dataType: string
+		lineageTag: 99ae0c70-8e2b-52d6-9ca2-473be5abd56a
+		backingConfiguration
+			valueColumn: model_version.casebook_version
+
+	property featureSchema
+		dataType: string
+		lineageTag: da081b49-1e97-5255-99c3-8da85146e9d7
+		backingConfiguration
+			valueColumn: model_version.feature_schema
+
+	property seed
+		dataType: int64
+		lineageTag: fa77f9f9-44d2-5df3-9dc0-6eaa836c92b9
+		backingConfiguration
+			valueColumn: model_version.seed
+
+	property trainingFamilies
+		dataType: int64
+		lineageTag: a8110df7-cf30-5d9e-90ff-b921505fbf14
+		backingConfiguration
+			valueColumn: model_version.training_families

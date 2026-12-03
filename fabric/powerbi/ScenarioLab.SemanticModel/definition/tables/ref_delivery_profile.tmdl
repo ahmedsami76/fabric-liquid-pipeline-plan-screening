@@ -1,0 +1,34 @@
+/// Delivery-profile classes: how the same total volume is spread over the window. Grain: one row for each profile_id. Evidence class: invented assumption.
+table ref_delivery_profile
+	sourceLineageTag: [dbo].[ref_delivery_profile]
+
+	/// Identifier of the class
+	column profile_id
+		dataType: string
+		sourceColumn: profile_id
+		summarizeBy: none
+
+	/// Display name
+	column profile_label
+		dataType: string
+		sourceColumn: profile_label
+		summarizeBy: none
+
+	/// Largest share of the volume in one interval
+	column largest_share
+		dataType: double
+		sourceColumn: largest_share
+		summarizeBy: none
+
+	/// Smallest share of the volume in one interval
+	column smallest_share
+		dataType: double
+		sourceColumn: smallest_share
+		summarizeBy: none
+
+	partition ref_delivery_profile = entity
+		mode: directLake
+		source
+			entityName: ref_delivery_profile
+			schemaName: dbo
+			expressionSource: DatabaseQuery

@@ -1,0 +1,185 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "cost-04-tableEx",
+  "position": {
+    "x": 24,
+    "y": 406,
+    "z": 4000,
+    "width": 1232,
+    "height": 130,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "price_consumption_effect"
+                    }
+                  },
+                  "Property": "basis"
+                }
+              },
+              "queryRef": "price_consumption_effect.basis",
+              "nativeQueryRef": "basis"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "price_consumption_effect"
+                    }
+                  },
+                  "Property": "plan_id"
+                }
+              },
+              "queryRef": "price_consumption_effect.plan_id",
+              "nativeQueryRef": "plan_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "price_consumption_effect"
+                    }
+                  },
+                  "Property": "shown"
+                }
+              },
+              "queryRef": "price_consumption_effect.shown",
+              "nativeQueryRef": "shown"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "price_consumption_effect"
+                    }
+                  },
+                  "Property": "base_cu"
+                }
+              },
+              "queryRef": "price_consumption_effect.base_cu",
+              "nativeQueryRef": "base_cu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "price_consumption_effect"
+                    }
+                  },
+                  "Property": "price_effect_cu"
+                }
+              },
+              "queryRef": "price_consumption_effect.price_effect_cu",
+              "nativeQueryRef": "price_effect_cu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "price_consumption_effect"
+                    }
+                  },
+                  "Property": "consumption_effect_cu"
+                }
+              },
+              "queryRef": "price_consumption_effect.consumption_effect_cu",
+              "nativeQueryRef": "consumption_effect_cu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "price_consumption_effect"
+                    }
+                  },
+                  "Property": "interaction_cu"
+                }
+              },
+              "queryRef": "price_consumption_effect.interaction_cu",
+              "nativeQueryRef": "interaction_cu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "price_consumption_effect"
+                    }
+                  },
+                  "Property": "total_change_cu"
+                }
+              },
+              "queryRef": "price_consumption_effect.total_change_cu",
+              "nativeQueryRef": "total_change_cu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "price_consumption_effect"
+                    }
+                  },
+                  "Property": "suppressed_reason"
+                }
+              },
+              "queryRef": "price_consumption_effect.suppressed_reason",
+              "nativeQueryRef": "suppressed_reason"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tariff, conditions and both'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: the change of cost between studies split into price effect, consumption effect and interaction'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+table import_unknown
+	lineageTag: cb1a4e98-1b2c-5301-8bab-81a21443cd4b
+
+	column unknown_id
+		dataType: string
+		lineageTag: 9a8a8460-1c65-5c4e-a1dc-ddf086657ded
+		sourceColumn: unknown_id
+
+	column adapter
+		dataType: string
+		lineageTag: 789e5155-7c80-52f2-9700-26e2486d953c
+		sourceColumn: adapter
+
+	column unknown
+		dataType: string
+		lineageTag: 793e7d28-81f7-56b9-b370-46a775ca0ac1
+		sourceColumn: unknown
+
+	column question
+		dataType: string
+		lineageTag: 7dd59874-6f74-5606-869d-ec121e4bae79
+		sourceColumn: question
+
+	column status
+		dataType: string
+		lineageTag: beef4dfa-105a-55f8-9ebb-32f65e50688d
+		sourceColumn: status
+
+	column note
+		dataType: string
+		lineageTag: e014ee10-960f-53bf-b096-5d3c1bbdae63
+		sourceColumn: note
+
+	partition import_unknown = entity
+		mode: directLake
+		source
+			entityName: import_unknown
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

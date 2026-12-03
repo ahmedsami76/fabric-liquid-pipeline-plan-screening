@@ -1,0 +1,35 @@
+table ref_dra_class
+	lineageTag: caad49e4-db87-548c-bcf8-14bd4b10ce89
+
+	column dra_id
+		dataType: string
+		lineageTag: d914ce36-6b5d-5783-8ad7-fdb56d3678ab
+		sourceColumn: dra_id
+
+	column dra_label
+		dataType: string
+		lineageTag: 93bbc627-244d-5aec-a9c4-cf14c1653bf4
+		sourceColumn: dra_label
+
+	column dra_ppm
+		dataType: double
+		lineageTag: 8989543a-7366-55ff-a21f-c2d32ac08d03
+		sourceColumn: dra_ppm
+
+	partition ref_dra_class = entity
+		mode: directLake
+		source
+			entityName: ref_dra_class
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

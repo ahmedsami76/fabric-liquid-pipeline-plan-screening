@@ -1,0 +1,64 @@
+/// Every candidate plan: one pump-mix class, one DRA class, one delivery profile. Grain: one row for each plan_id. Evidence class: invented assumption.
+table plan_candidate
+	sourceLineageTag: [dbo].[plan_candidate]
+
+	/// Identifier of the plan
+	column plan_id
+		dataType: string
+		sourceColumn: plan_id
+		summarizeBy: none
+
+	/// Its pump-mix class
+	column pump_mix_id
+		dataType: string
+		sourceColumn: pump_mix_id
+		summarizeBy: none
+
+	/// Its DRA class
+	column dra_id
+		dataType: string
+		sourceColumn: dra_id
+		summarizeBy: none
+
+	/// Its delivery-profile class
+	column profile_id
+		dataType: string
+		sourceColumn: profile_id
+		summarizeBy: none
+
+	/// reference, energy_intensive or dra_intensive for the three named plans; otherwise empty
+	column plan_role
+		dataType: string
+		sourceColumn: plan_role
+		summarizeBy: none
+
+	/// Display name
+	column plan_label
+		dataType: string
+		sourceColumn: plan_label
+		summarizeBy: none
+
+	/// Units running along the line
+	column units_running_total
+		dataType: int64
+		sourceColumn: units_running_total
+		summarizeBy: none
+
+	/// DRA concentration Unit: ppm.
+	column dra_ppm
+		dataType: double
+		sourceColumn: dra_ppm
+		summarizeBy: none
+
+	/// The largest flow its pump-mix class is taken to deliver Unit: m3/h.
+	column rated_flow_m3h
+		dataType: double
+		sourceColumn: rated_flow_m3h
+		summarizeBy: none
+
+	partition plan_candidate = entity
+		mode: directLake
+		source
+			entityName: plan_candidate
+			schemaName: dbo
+			expressionSource: DatabaseQuery

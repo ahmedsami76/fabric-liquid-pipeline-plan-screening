@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "evidence-06-lineChart",
+  "position": {
+    "x": 806,
+    "y": 130,
+    "z": 6000,
+    "width": 450,
+    "height": 304,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_interval"
+                    }
+                  },
+                  "Property": "interval_label"
+                }
+              },
+              "queryRef": "ref_interval.interval_label",
+              "nativeQueryRef": "interval_label"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_profile_prediction"
+                    }
+                  },
+                  "Property": "Predicted outlet temperature (degC)"
+                }
+              },
+              "queryRef": "case_profile_prediction.Predicted outlet temperature (degC)",
+              "nativeQueryRef": "Predicted outlet temperature (degC)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_profile_prediction"
+                    }
+                  },
+                  "Property": "Predicted temperature, band upper (degC)"
+                }
+              },
+              "queryRef": "case_profile_prediction.Predicted temperature, band upper (degC)",
+              "nativeQueryRef": "Predicted temperature, band upper (degC)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_profile_prediction"
+                    }
+                  },
+                  "Property": "Predicted temperature, band lower (degC)"
+                }
+              },
+              "queryRef": "case_profile_prediction.Predicted temperature, band lower (degC)",
+              "nativeQueryRef": "Predicted temperature, band lower (degC)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "replay_profile"
+                    }
+                  },
+                  "Property": "Replayed outlet temperature (degC)"
+                }
+              },
+              "queryRef": "replay_profile.Replayed outlet temperature (degC)",
+              "nativeQueryRef": "Replayed outlet temperature (degC)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_study_criterion"
+                    }
+                  },
+                  "Property": "Temperature study band, lower edge (degC)"
+                }
+              },
+              "queryRef": "ref_study_criterion.Temperature study band, lower edge (degC)",
+              "nativeQueryRef": "Temperature study band, lower edge (degC)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_study_criterion"
+                    }
+                  },
+                  "Property": "Temperature study band, upper edge (degC)"
+                }
+              },
+              "queryRef": "ref_study_criterion.Temperature study band, upper edge (degC)",
+              "nativeQueryRef": "Temperature study band, upper edge (degC)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outlet temperature of the segment over the window, degC: prediction, its band, replay and study band'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Line chart: predicted outlet temperature with the upper and lower edge of its error band, the replayed temperature and the two edges of the study band, for each interval'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+table scenario_family
+	lineageTag: c063eb22-f228-5754-9298-6f9f0fbdf3c0
+
+	column family_id
+		dataType: string
+		lineageTag: 886bb80c-1ce0-5d0d-891f-be93e52efffa
+		sourceColumn: family_id
+
+	column season_id
+		dataType: string
+		lineageTag: 322e5901-17a3-5ae4-887e-6107e6f107b6
+		sourceColumn: season_id
+
+	column load_band
+		dataType: string
+		lineageTag: 3d4c4c24-c408-53a0-b655-df864814a452
+		sourceColumn: load_band
+
+	column target_volume_m3
+		dataType: double
+		lineageTag: 05c61979-b9da-569d-ac35-5aa0bfbb319e
+		sourceColumn: target_volume_m3
+
+	column ground_temp_c
+		dataType: double
+		lineageTag: eab56814-40a0-5076-8f7e-454e81d264d7
+		sourceColumn: ground_temp_c
+
+	column inlet_temp_c
+		dataType: double
+		lineageTag: 9bb58878-4671-52fc-9ce5-510872578e48
+		sourceColumn: inlet_temp_c
+
+	column viscosity_cst_15c
+		dataType: double
+		lineageTag: 02320c2d-f967-5d70-9509-fcc1ff5330c7
+		sourceColumn: viscosity_cst_15c
+
+	column density_kg_m3
+		dataType: double
+		lineageTag: 409eba14-fa8a-5fca-854d-6410ff333330
+		sourceColumn: density_kg_m3
+
+	column split
+		dataType: string
+		lineageTag: 1f7840dc-4429-5b69-9adb-1a071228b435
+		sourceColumn: split
+
+	column purpose
+		dataType: string
+		lineageTag: 9267c785-537e-5fc7-8651-6b04568d3bc7
+		sourceColumn: purpose
+
+	column replicates
+		dataType: int64
+		lineageTag: 37f597bf-d3d8-53a6-9984-b6541658c93e
+		sourceColumn: replicates
+
+	column outage_station_id
+		dataType: string
+		lineageTag: 9ac712fd-2794-55e0-a8b4-52c690971ade
+		sourceColumn: outage_station_id
+
+	column outage_units
+		dataType: int64
+		lineageTag: d90169df-4bfa-509c-87c5-688219396ae4
+		sourceColumn: outage_units
+
+	column casebook_version
+		dataType: string
+		lineageTag: c3b5ec62-ea18-548a-9684-cf28d4b975f7
+		sourceColumn: casebook_version
+
+	partition scenario_family = entity
+		mode: directLake
+		source
+			entityName: scenario_family
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

@@ -1,0 +1,50 @@
+table ref_tariff
+	lineageTag: 85f92017-da91-5070-a73b-832d31c434a9
+
+	column tariff_id
+		dataType: string
+		lineageTag: ddd5cff6-c111-5dcd-8c73-f2b710fba3d9
+		sourceColumn: tariff_id
+
+	column tariff_label
+		dataType: string
+		lineageTag: 2c4c9841-59cf-5e82-87d1-03a8ae9eaa75
+		sourceColumn: tariff_label
+
+	column season_id
+		dataType: string
+		lineageTag: da7321c3-0a7a-5a52-80a6-f5ceb56a2653
+		sourceColumn: season_id
+
+	column mean_cu_per_kwh
+		dataType: double
+		lineageTag: 16244162-bcfe-553e-b0d5-fdb06d671810
+		sourceColumn: mean_cu_per_kwh
+
+	column min_cu_per_kwh
+		dataType: double
+		lineageTag: 39bc18ee-cd72-5558-9680-0061b3d850e5
+		sourceColumn: min_cu_per_kwh
+
+	column max_cu_per_kwh
+		dataType: double
+		lineageTag: e11a1483-6f5a-58ae-b590-566e52786bfb
+		sourceColumn: max_cu_per_kwh
+
+	partition ref_tariff = entity
+		mode: directLake
+		source
+			entityName: ref_tariff
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

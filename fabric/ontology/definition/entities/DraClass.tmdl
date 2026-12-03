@@ -1,0 +1,23 @@
+/// An abstract study label for a drag-reducing agent concentration.
+entity DraClass
+	lineageTag: ea170c4d-3d8a-5bd4-b6e1-f5b7ae163a75
+	backingTable: ref_dra_class
+	keyProperty: draId
+
+	property draId
+		dataType: string
+		lineageTag: 6a89ae63-b19a-5350-9d5a-d15a9fde19c9
+		backingConfiguration
+			valueColumn: ref_dra_class.dra_id
+
+	property draLabel
+		dataType: string
+		lineageTag: 59ca7eeb-1c35-56e4-8d33-0efad6ab456a
+		backingConfiguration
+			valueColumn: ref_dra_class.dra_label
+
+	property draPpm
+		dataType: double
+		lineageTag: f4bda233-562d-573b-a0b1-e9af5e8e4713
+		backingConfiguration
+			valueColumn: ref_dra_class.dra_ppm

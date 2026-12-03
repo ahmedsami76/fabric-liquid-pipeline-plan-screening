@@ -1,0 +1,72 @@
+{
+  "schema": "scenario-lab-parameters/2",
+  "note": "The settings of one deployment. The runner writes them to .deploy/<suffix>/demo.env; a manual installation reads them here. No secret belongs in this file.",
+  "parameters": [
+    {
+      "name": "DEPLOYMENT_SUFFIX",
+      "set_by": "runner",
+      "default": "three random characters",
+      "meaning": "Names this deployment and its workspace."
+    },
+    {
+      "name": "DEPLOYMENT_REPOSITORY",
+      "set_by": "runner",
+      "default": "fabric-pipeline-scenario-lab",
+      "meaning": "The repository a deployment was made with. The runner refuses a deployment made with another."
+    },
+    {
+      "name": "AZURE_SUBSCRIPTION_ID",
+      "set_by": "you, optional",
+      "default": "",
+      "meaning": "The subscription whose tenant the Azure CLI signs in to. Empty: the CLI's current one."
+    },
+    {
+      "name": "FABRIC_CAPACITY_NAME",
+      "set_by": "you",
+      "default": "",
+      "meaning": "An existing Fabric capacity you may create workspaces on. The runner never creates or resizes a capacity."
+    },
+    {
+      "name": "FABRIC_CAPACITY_ID",
+      "set_by": "runner",
+      "default": "",
+      "meaning": "The capacity's ID, looked up from its name."
+    },
+    {
+      "name": "FABRIC_WORKSPACE_NAME",
+      "set_by": "runner",
+      "default": "PipelineScenarioLab-<suffix>",
+      "meaning": "The deployment's own workspace. Everything is created inside it."
+    },
+    {
+      "name": "FABRIC_WORKSPACE_ID",
+      "set_by": "runner",
+      "default": "",
+      "meaning": "Written after the workspace exists."
+    },
+    {
+      "name": "FABRIC_API",
+      "set_by": "you, rarely",
+      "default": "https://api.fabric.microsoft.com/v1",
+      "meaning": "The Fabric API. Tokens are sent to this host only."
+    }
+  ],
+  "options_given_on_the_command_line": [
+    {
+      "option": "--allow-preview ontology",
+      "effect": "Creates the ontology (preview)."
+    },
+    {
+      "option": "--allow-preview data-agent",
+      "effect": "Creates and publishes the read-only data agent (preview)."
+    },
+    {
+      "option": "--allow-preview plan",
+      "effect": "Creates the Plan item (preview). Its planning sheet is built by hand the first time."
+    },
+    {
+      "option": "--enable-thermal-illustration",
+      "effect": "Creates the thermal notebook and its pipeline and runs the illustration once on the file of invented offline observations. Off by default. Not field data."
+    }
+  ]
+}

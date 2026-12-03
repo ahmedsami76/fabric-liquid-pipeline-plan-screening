@@ -1,0 +1,34 @@
+/// The four jobs a hydraulics team does, and where this lab stands on each. Grain: one row for each function_id. Evidence class: invented assumption.
+table ref_study_function
+	sourceLineageTag: [dbo].[ref_study_function]
+
+	/// Identifier of the job
+	column function_id
+		dataType: string
+		sourceColumn: function_id
+		summarizeBy: none
+
+	/// The job
+	column job
+		dataType: string
+		sourceColumn: job
+		summarizeBy: none
+
+	/// Its place here: the lab, an optional illustration, a distinct planning job, or outside
+	column place
+		dataType: string
+		sourceColumn: place
+		summarizeBy: none
+
+	/// What the lab does about it, and what it does not
+	column in_this_lab
+		dataType: string
+		sourceColumn: in_this_lab
+		summarizeBy: none
+
+	partition ref_study_function = entity
+		mode: directLake
+		source
+			entityName: ref_study_function
+			schemaName: dbo
+			expressionSource: DatabaseQuery

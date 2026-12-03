@@ -1,0 +1,199 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "model-02-tableEx",
+  "position": {
+    "x": 24,
+    "y": 110,
+    "z": 2000,
+    "width": 1232,
+    "height": 110,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_version"
+                    }
+                  },
+                  "Property": "model_version_id"
+                }
+              },
+              "queryRef": "model_version.model_version_id",
+              "nativeQueryRef": "model_version_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_version"
+                    }
+                  },
+                  "Property": "estimator"
+                }
+              },
+              "queryRef": "model_version.estimator",
+              "nativeQueryRef": "estimator"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_version"
+                    }
+                  },
+                  "Property": "casebook_version"
+                }
+              },
+              "queryRef": "model_version.casebook_version",
+              "nativeQueryRef": "casebook_version"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_version"
+                    }
+                  },
+                  "Property": "feature_schema"
+                }
+              },
+              "queryRef": "model_version.feature_schema",
+              "nativeQueryRef": "feature_schema"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_version"
+                    }
+                  },
+                  "Property": "split_hash"
+                }
+              },
+              "queryRef": "model_version.split_hash",
+              "nativeQueryRef": "split_hash"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_version"
+                    }
+                  },
+                  "Property": "seed"
+                }
+              },
+              "queryRef": "model_version.seed",
+              "nativeQueryRef": "seed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_version"
+                    }
+                  },
+                  "Property": "penalty"
+                }
+              },
+              "queryRef": "model_version.penalty",
+              "nativeQueryRef": "penalty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_version"
+                    }
+                  },
+                  "Property": "training_families"
+                }
+              },
+              "queryRef": "model_version.training_families",
+              "nativeQueryRef": "training_families"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_version"
+                    }
+                  },
+                  "Property": "training_cases"
+                }
+              },
+              "queryRef": "model_version.training_cases",
+              "nativeQueryRef": "training_cases"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_version"
+                    }
+                  },
+                  "Property": "training_slices"
+                }
+              },
+              "queryRef": "model_version.training_slices",
+              "nativeQueryRef": "training_slices"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Model versions'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: the fitted estimators and what decides them'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

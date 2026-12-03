@@ -1,0 +1,46 @@
+/// What is not known about each possible import, one thing in each row. A file contract grants none of these, and nothing in the lab can change a status here. Grain: one row for each unknown_id. Evidence class: status of a file contract.
+table import_unknown
+	sourceLineageTag: [dbo].[import_unknown]
+
+	/// The import and the unknown, as one name
+	column unknown_id
+		dataType: string
+		sourceColumn: unknown_id
+		summarizeBy: none
+
+	/// The possible import
+	column adapter
+		dataType: string
+		sourceColumn: adapter
+		summarizeBy: none
+
+	/// permission, licensing, execution, interface or data_handling
+	column unknown
+		dataType: string
+		sourceColumn: unknown
+		summarizeBy: none
+
+	/// What has to be established, and by somebody who can answer it
+	column question
+		dataType: string
+		sourceColumn: question
+		summarizeBy: none
+
+	/// Always unknown in this lab
+	column status
+		dataType: string
+		sourceColumn: status
+		summarizeBy: none
+
+	/// That the lab does not establish it
+	column note
+		dataType: string
+		sourceColumn: note
+		summarizeBy: none
+
+	partition import_unknown = entity
+		mode: directLake
+		source
+			entityName: import_unknown
+			schemaName: dbo
+			expressionSource: DatabaseQuery

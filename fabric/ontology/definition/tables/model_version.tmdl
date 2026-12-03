@@ -1,0 +1,95 @@
+table model_version
+	lineageTag: 22733058-9927-55ab-95f0-0bf5aab6dd44
+
+	column model_version_id
+		dataType: string
+		lineageTag: 28422038-5a63-52c0-ba63-2e83931ebacf
+		sourceColumn: model_version_id
+
+	column estimator
+		dataType: string
+		lineageTag: 5f0cfbf5-c573-5dff-9d8d-714b53097457
+		sourceColumn: estimator
+
+	column description
+		dataType: string
+		lineageTag: 65fce2d6-bbd6-582e-9c8a-9e70adeee84b
+		sourceColumn: description
+
+	column casebook_version
+		dataType: string
+		lineageTag: 1d20b365-adfd-503b-8abb-6f894573891e
+		sourceColumn: casebook_version
+
+	column feature_schema
+		dataType: string
+		lineageTag: be047657-8dc6-525b-b3a2-d57f3c052c55
+		sourceColumn: feature_schema
+
+	column split_hash
+		dataType: string
+		lineageTag: f55b7b6c-5714-512d-8304-d64d46131631
+		sourceColumn: split_hash
+
+	column seed
+		dataType: int64
+		lineageTag: 5804e9af-b208-53a9-b8f5-c1bc677ce2a5
+		sourceColumn: seed
+
+	column code_version
+		dataType: string
+		lineageTag: cd6dbd78-ff9b-59a8-bd64-c7045a0a5e92
+		sourceColumn: code_version
+
+	column config_hash
+		dataType: string
+		lineageTag: f24f00d9-5e85-55ea-962b-9354c3bd962e
+		sourceColumn: config_hash
+
+	column penalty
+		dataType: double
+		lineageTag: 47946874-6238-5039-b022-d9751aeab95c
+		sourceColumn: penalty
+
+	column training_families
+		dataType: int64
+		lineageTag: 415fcfa4-63e7-5115-9762-88e7c85173e8
+		sourceColumn: training_families
+
+	column training_cases
+		dataType: int64
+		lineageTag: ce2a2cdc-c801-5e0b-8262-ad0322ad535f
+		sourceColumn: training_cases
+
+	column training_slices
+		dataType: int64
+		lineageTag: 0f4b3060-6e39-516a-99a9-c033157437fd
+		sourceColumn: training_slices
+
+	column outputs
+		dataType: int64
+		lineageTag: cbd04d4f-df05-572f-8424-a2be33625bf3
+		sourceColumn: outputs
+
+	column artifact_path
+		dataType: string
+		lineageTag: 01df2a35-0fd0-52d8-9d57-997fb588105f
+		sourceColumn: artifact_path
+
+	partition model_version = entity
+		mode: directLake
+		source
+			entityName: model_version
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

@@ -1,0 +1,50 @@
+table ref_season
+	lineageTag: 21d4c954-baa0-505a-8bb2-00bd2a348906
+
+	column season_id
+		dataType: string
+		lineageTag: 27e9eac2-3b3a-5e98-a15a-0da9c4336dc0
+		sourceColumn: season_id
+
+	column season_label
+		dataType: string
+		lineageTag: 0490f755-2c45-5d12-939f-f1896ef9b99e
+		sourceColumn: season_label
+
+	column ground_temp_low_c
+		dataType: double
+		lineageTag: 7c088a3b-b649-5500-a48a-0e374a0fd635
+		sourceColumn: ground_temp_low_c
+
+	column ground_temp_high_c
+		dataType: double
+		lineageTag: 789fbd17-1e70-537f-8fbc-b72c9b957a3e
+		sourceColumn: ground_temp_high_c
+
+	column inlet_temp_low_c
+		dataType: double
+		lineageTag: 3ff3cb80-8721-598c-8a8e-208c151aeaa8
+		sourceColumn: inlet_temp_low_c
+
+	column inlet_temp_high_c
+		dataType: double
+		lineageTag: 6d4241a9-a8da-5652-b439-2e9e83936ca7
+		sourceColumn: inlet_temp_high_c
+
+	partition ref_season = entity
+		mode: directLake
+		source
+			entityName: ref_season
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

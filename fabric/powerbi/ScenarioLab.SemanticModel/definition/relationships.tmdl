@@ -1,0 +1,119 @@
+relationship summary_study
+	fromColumn: study_summary.study_id
+	toColumn: study.study_id
+
+relationship ranking_study
+	fromColumn: study_ranking.study_id
+	toColumn: study.study_id
+
+relationship ranking_plan
+	fromColumn: study_ranking.plan_id
+	toColumn: plan_candidate.plan_id
+
+relationship screening_case
+	fromColumn: case_screening.study_case_id
+	toColumn: study_ranking.study_case_id
+
+relationship evidence_case
+	fromColumn: case_evidence.study_case_id
+	toColumn: study_ranking.study_case_id
+
+relationship cost_case
+	fromColumn: case_cost.study_case_id
+	toColumn: study_ranking.study_case_id
+
+relationship interval_cost_study
+	fromColumn: case_interval_cost.study_id
+	toColumn: study.study_id
+
+relationship interval_cost_plan
+	fromColumn: case_interval_cost.plan_id
+	toColumn: plan_candidate.plan_id
+
+relationship interval_cost_interval
+	fromColumn: case_interval_cost.interval_index
+	toColumn: ref_interval.interval_index
+
+relationship prediction_study
+	fromColumn: case_profile_prediction.study_id
+	toColumn: study.study_id
+
+relationship prediction_plan
+	fromColumn: case_profile_prediction.plan_id
+	toColumn: plan_candidate.plan_id
+
+relationship prediction_segment
+	fromColumn: case_profile_prediction.segment_id
+	toColumn: ref_segment.segment_id
+
+relationship prediction_interval
+	fromColumn: case_profile_prediction.interval_index
+	toColumn: ref_interval.interval_index
+
+relationship replay_study
+	fromColumn: replay_profile.study_id
+	toColumn: study.study_id
+
+relationship replay_plan
+	fromColumn: replay_profile.plan_id
+	toColumn: plan_candidate.plan_id
+
+relationship replay_segment
+	fromColumn: replay_profile.segment_id
+	toColumn: ref_segment.segment_id
+
+relationship replay_interval
+	fromColumn: replay_profile.interval_index
+	toColumn: ref_interval.interval_index
+
+relationship study_tariff
+	fromColumn: study.tariff_id
+	toColumn: ref_tariff.tariff_id
+
+relationship study_family
+	fromColumn: study.family_id
+	toColumn: scenario_family.family_id
+
+relationship family_season
+	fromColumn: scenario_family.season_id
+	toColumn: ref_season.season_id
+
+relationship tariff_interval_tariff
+	fromColumn: ref_tariff_interval.tariff_id
+	toColumn: ref_tariff.tariff_id
+
+relationship plan_pump_mix
+	fromColumn: plan_candidate.pump_mix_id
+	toColumn: ref_pump_mix.pump_mix_id
+
+relationship plan_dra
+	fromColumn: plan_candidate.dra_id
+	toColumn: ref_dra_class.dra_id
+
+relationship plan_profile
+	fromColumn: plan_candidate.profile_id
+	toColumn: ref_delivery_profile.profile_id
+
+relationship criterion_segment
+	fromColumn: ref_study_criterion.segment_id
+	toColumn: ref_segment.segment_id
+
+relationship band_segment
+	fromColumn: band_calibration.segment_id
+	toColumn: ref_segment.segment_id
+
+relationship segment_from_station
+	fromColumn: ref_segment.from_station_id
+	toColumn: ref_station.station_id
+
+relationship metric_model
+	fromColumn: model_metric.model_version_id
+	toColumn: model_version.model_version_id
+
+relationship cost_plan_month_month
+	fromColumn: cost_plan_month.month_id
+	toColumn: ref_month.month_id
+
+relationship unknown_contract
+	fromColumn: import_unknown.adapter
+	toColumn: adapter_status.adapter

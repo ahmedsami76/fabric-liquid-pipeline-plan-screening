@@ -1,0 +1,64 @@
+/// Half-width of the empirical error band, from validation residuals of the calibration families. Grain: one row for each model_version_id, season_id, segment_id, quantity. Evidence class: record of the run.
+table band_calibration
+	sourceLineageTag: [dbo].[band_calibration]
+
+	/// The fitted estimator
+	column model_version_id
+		dataType: string
+		sourceColumn: model_version_id
+		summarizeBy: none
+
+	/// surrogate or baseline
+	column estimator
+		dataType: string
+		sourceColumn: estimator
+		summarizeBy: none
+
+	/// Season the band is for
+	column season_id
+		dataType: string
+		sourceColumn: season_id
+		summarizeBy: none
+
+	/// The directed segment
+	column segment_id
+		dataType: string
+		sourceColumn: segment_id
+		summarizeBy: none
+
+	/// dp_kpa or temperature_c
+	column quantity
+		dataType: string
+		sourceColumn: quantity
+		summarizeBy: none
+
+	/// kPa of differential, or degC
+	column unit
+		dataType: string
+		sourceColumn: unit
+		summarizeBy: none
+
+	/// The quantile of absolute residuals that is the half-width Unit: share.
+	column band_quantile
+		dataType: double
+		sourceColumn: band_quantile
+		summarizeBy: none
+
+	/// Half-width of the band Unit: see unit. Orientation: half-width, to both sides of the prediction.
+	column halfwidth
+		dataType: double
+		sourceColumn: halfwidth
+		summarizeBy: none
+
+	/// Slices of the calibration families behind it
+	column calibration_slices
+		dataType: int64
+		sourceColumn: calibration_slices
+		summarizeBy: none
+
+	partition band_calibration = entity
+		mode: directLake
+		source
+			entityName: band_calibration
+			schemaName: dbo
+			expressionSource: DatabaseQuery

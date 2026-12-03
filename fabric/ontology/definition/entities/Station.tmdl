@@ -1,0 +1,35 @@
+/// A location on the line: a pump station by ordinal, or the delivery point.
+entity Station
+	lineageTag: ce65cd04-a08e-59cf-839e-5663c95454d0
+	backingTable: ref_station
+	keyProperty: stationId
+
+	property stationId
+		dataType: string
+		lineageTag: 08eb603b-c4c1-5000-be97-14931bf06833
+		backingConfiguration
+			valueColumn: ref_station.station_id
+
+	property stationName
+		dataType: string
+		lineageTag: 0e467ba3-0ada-58a1-a64a-5960740de4e0
+		backingConfiguration
+			valueColumn: ref_station.station_name
+
+	property stationType
+		dataType: string
+		lineageTag: 11f3f821-d77e-5b6c-88e9-a3dd9ec0f939
+		backingConfiguration
+			valueColumn: ref_station.station_type
+
+	property stationOrdinal
+		dataType: int64
+		lineageTag: fff2f497-14c9-5426-9c0c-d174c5e057fb
+		backingConfiguration
+			valueColumn: ref_station.station_ordinal
+
+	property unitsInstalled
+		dataType: int64
+		lineageTag: a9e5780d-946b-57e8-a520-0654566255cf
+		backingConfiguration
+			valueColumn: ref_station.units_installed

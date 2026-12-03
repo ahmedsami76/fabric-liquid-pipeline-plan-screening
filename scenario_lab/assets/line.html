@@ -1,0 +1,88 @@
+<p class="notice" id="notice"></p>
+<section class="card" aria-labelledby="q">
+  <p class="question" id="q">Can a good summer plan still work in winter?</p>
+  <p class="answer" id="answer"></p>
+  <p class="sub" style="margin-top:8px">This page puts that answer on the line. One plan is drawn twice, under two studies: the pump units it runs at each station, and each directed segment marked by how its prediction stands against a study criterion. The delivery promise is the same in both drawings. What differs is what the study assumes.</p>
+  <p class="sub" id="schematic-note"></p>
+</section>
+<section class="card stage" aria-labelledby="h-stage">
+  <h2 id="h-stage">One plan, two studies</h2>
+  <div class="filters">
+    <label for="plan-select">Plan, the same in both drawings<select id="plan-select"></select></label>
+    <label for="study-a">Study A, drawn first<select id="study-a"></select></label>
+    <label for="study-b">Study B, drawn second<select id="study-b"></select></label>
+    <div class="scrub">
+      <span class="lbl" id="quick-label">Plans these two studies name</span>
+      <div class="row" role="group" aria-labelledby="quick-label" id="quick"></div>
+    </div>
+  </div>
+  <div class="filters">
+    <fieldset class="pick" id="mode"><legend>Mark the segments by one quantity at a time</legend><div class="opts" id="mode-opts"></div></fieldset>
+    <div class="scrub">
+      <label for="interval">Interval of the study day: <output id="interval-label" for="interval"></output></label>
+      <div class="row"><button class="btn" type="button" id="interval-prev" aria-label="Previous interval">◀</button><input type="range" id="interval" min="0" max="0" step="1" value="0"><button class="btn" type="button" id="interval-next" aria-label="Next interval">▶</button>
+        <button class="btn" type="button" id="least-a" title="The interval of the least headroom of the study day in drawing A, for the quantity shown">Least in A</button><button class="btn" type="button" id="least-b" title="The interval of the least headroom of the study day in drawing B, for the quantity shown">Least in B</button></div>
+    </div>
+    <div class="scrub">
+      <span class="lbl" id="view-label">The drawing</span>
+      <div class="row" role="group" aria-labelledby="view-label" id="view-buttons"></div>
+    </div>
+  </div>
+  <p class="sub" id="story" style="margin:8px 0 0"></p>
+  <div class="lane" id="lane-a">
+    <div class="lane-head" id="head-a"></div>
+    <div class="lane-body">
+      <div class="lane-facts" id="facts-a"></div>
+      <div class="scene" id="scene-a" tabindex="0" aria-describedby="words-a"></div>
+    </div>
+    <p class="sr" id="words-a"></p>
+  </div>
+  <div class="lane" id="lane-b">
+    <div class="lane-head" id="head-b"></div>
+    <div class="lane-body">
+      <div class="lane-facts" id="facts-b"></div>
+      <div class="scene" id="scene-b" tabindex="0" aria-describedby="words-b"></div>
+    </div>
+    <p class="sr" id="words-b"></p>
+  </div>
+  <div class="legend" id="class-legend" style="margin-top:12px"></div>
+  <p class="small muted" id="keys-note" style="margin:6px 0 0">Drag a drawing to turn both. With the keyboard: focus a drawing, then the arrow keys turn it, Shift with an arrow key moves it, + and − change its size and 0 puts it back. Nothing moves by itself: there is no clock here and nothing is live.</p>
+</section>
+<div class="two">
+  <section class="card" aria-labelledby="h-day-a">
+    <h2 id="h-day-a"></h2>
+    <p class="sub" id="day-sub-a"></p>
+    <div id="day-a"></div>
+    <div class="legend" id="day-legend-a"></div>
+    <div class="facts" id="hour-a"></div>
+    <div id="table-a"></div>
+    <div id="units-a"></div>
+    <details><summary>Read the whole study day as a table</summary><div id="daytable-a"></div></details>
+  </section>
+  <section class="card" aria-labelledby="h-day-b">
+    <h2 id="h-day-b"></h2>
+    <p class="sub" id="day-sub-b"></p>
+    <div id="day-b"></div>
+    <div class="legend" id="day-legend-b"></div>
+    <div class="facts" id="hour-b"></div>
+    <div id="table-b"></div>
+    <div id="units-b"></div>
+    <details><summary>Read the whole study day as a table</summary><div id="daytable-b"></div></details>
+  </section>
+</div>
+<section class="card" aria-labelledby="h-what">
+  <h2 id="h-what">What the drawing is, and what it is not</h2>
+  <ul class="plain">
+    <li>It is a schematic of one invented line. Stations are placed by their order and by nothing else: no distance, no height, no route and no map. The shapes are drawing conventions, not equipment.</li>
+    <li>Every mark comes from a table of the last run: the units a pump-mix class runs, the predicted drop on each directed segment and the predicted temperature at its outlet, each with its error band, and the study criteria they are compared with.</li>
+    <li>A mark on a segment is the class of a prediction against an illustrative study criterion. It is not the status of the plan, which also depends on delivery, availability, coverage and replays and is written beside each drawing with its reason.</li>
+    <li>The two quantities are shown one at a time. A drop headroom is in kPa of differential and a temperature headroom is in °C; they are never added, ranked against one another or put on one scale.</li>
+    <li>A segment drop is upstream minus downstream on a directed segment. No absolute or gauge pressure is modeled at any station, and none is drawn.</li>
+    <li>A unit shown as unavailable is a study input: a planned unavailability that the study assumes. It is not a prediction about a machine.</li>
+    <li>Nothing here is connected to an asset, a source or a stream, and the drawing sends nothing anywhere. Moving the interval reads another hour of the same finished study.</li>
+  </ul>
+  <p class="speak" id="engineering-line"></p>
+  <p class="speak" id="finance-line"></p>
+  <div class="ladder" id="ladder"></div>
+</section>
+<footer class="foot" id="foot"></footer>

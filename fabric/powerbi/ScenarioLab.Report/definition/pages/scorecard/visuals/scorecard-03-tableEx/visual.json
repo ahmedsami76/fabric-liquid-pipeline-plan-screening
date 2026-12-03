@@ -1,0 +1,312 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "scorecard-03-tableEx",
+  "position": {
+    "x": 340,
+    "y": 130,
+    "z": 3000,
+    "width": 916,
+    "height": 270,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "plan_candidate"
+                    }
+                  },
+                  "Property": "plan_id"
+                }
+              },
+              "queryRef": "plan_candidate.plan_id",
+              "nativeQueryRef": "plan_id"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "Shortlist role"
+                }
+              },
+              "queryRef": "study_ranking.Shortlist role",
+              "nativeQueryRef": "Shortlist role"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "study_ranking.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_cost"
+                    }
+                  },
+                  "Property": "Delivered volume (m3)"
+                }
+              },
+              "queryRef": "case_cost.Delivered volume (m3)",
+              "nativeQueryRef": "Delivered volume (m3)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_cost"
+                    }
+                  },
+                  "Property": "Target volume (m3)"
+                }
+              },
+              "queryRef": "case_cost.Target volume (m3)",
+              "nativeQueryRef": "Target volume (m3)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_cost"
+                    }
+                  },
+                  "Property": "Hours to target (h)"
+                }
+              },
+              "queryRef": "case_cost.Hours to target (h)",
+              "nativeQueryRef": "Hours to target (h)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_cost"
+                    }
+                  },
+                  "Property": "Throughput (m3/h)"
+                }
+              },
+              "queryRef": "case_cost.Throughput (m3/h)",
+              "nativeQueryRef": "Throughput (m3/h)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_cost"
+                    }
+                  },
+                  "Property": "Electricity (kWh)"
+                }
+              },
+              "queryRef": "case_cost.Electricity (kWh)",
+              "nativeQueryRef": "Electricity (kWh)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_cost"
+                    }
+                  },
+                  "Property": "DRA (L)"
+                }
+              },
+              "queryRef": "case_cost.DRA (L)",
+              "nativeQueryRef": "DRA (L)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_cost"
+                    }
+                  },
+                  "Property": "Electricity cost (CU)"
+                }
+              },
+              "queryRef": "case_cost.Electricity cost (CU)",
+              "nativeQueryRef": "Electricity cost (CU)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_cost"
+                    }
+                  },
+                  "Property": "DRA cost (CU)"
+                }
+              },
+              "queryRef": "case_cost.DRA cost (CU)",
+              "nativeQueryRef": "DRA cost (CU)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_cost"
+                    }
+                  },
+                  "Property": "Total variable cost (CU)"
+                }
+              },
+              "queryRef": "case_cost.Total variable cost (CU)",
+              "nativeQueryRef": "Total variable cost (CU)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_cost"
+                    }
+                  },
+                  "Property": "Cost per m3 (CU/m3)"
+                }
+              },
+              "queryRef": "case_cost.Cost per m3 (CU/m3)",
+              "nativeQueryRef": "Cost per m3 (CU/m3)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "Modeled difference vs reference (CU)"
+                }
+              },
+              "queryRef": "study_ranking.Modeled difference vs reference (CU)",
+              "nativeQueryRef": "Modeled difference vs reference (CU)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Delivery and cost of the shortlisted plans'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: delivery against target, throughput, electricity, DRA and costs of each shortlisted plan'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "scorecard-03-tableEx-filter",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "study_ranking"
+              }
+            },
+            "Property": "in_shortlist"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "study_ranking",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "in_shortlist"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

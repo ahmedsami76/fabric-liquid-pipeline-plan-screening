@@ -1,0 +1,33 @@
+{
+  "schema": "scenario-lab-data-agent/1",
+  "name": "ScenarioLabAgent",
+  "published_description": "Read-only questions about the synthetic Liquid Pipeline Scenario Lab: studies, candidate plans, status, modeled cost, margins and evidence.",
+  "semantic_model": "Scenario Lab",
+  "tables_to_select": [
+    "study",
+    "study_summary",
+    "plan_candidate",
+    "study_ranking",
+    "case_screening",
+    "case_evidence",
+    "case_cost",
+    "price_consumption_effect",
+    "cost_plan_month",
+    "ref_month",
+    "ref_segment",
+    "ref_study_criterion",
+    "ref_study_function",
+    "ref_tariff",
+    "scenario_family",
+    "model_metric",
+    "agreement_metric",
+    "timing_stage",
+    "adapter_status",
+    "import_unknown"
+  ],
+  "ontology": "ScenarioLabOntology",
+  "ontology_definition_path": "Files/Config/draft/ontologies/{ontology display name}/ontology.json",
+  "read_only": true,
+  "asked_from": "inside Fabric only; no endpoint for an outside agent is written down or used",
+  "executed": false
+}

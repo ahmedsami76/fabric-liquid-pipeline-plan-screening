@@ -1,0 +1,557 @@
+{
+  "schema": "scenario-lab-config/2",
+  "casebook_label": "L-01 seasonal casebook",
+  "notice": "Everything in this file is invented. No value describes a real pipeline, operator, liquid, tariff, limit or price. Study criteria are illustrative and are not operating limits.",
+  "seed": 20261216,
+  "units": {
+    "pressure_drop": "kPa (differential)",
+    "pressure_drop_orientation": "upstream minus downstream on a directed segment",
+    "temperature": "degC",
+    "volume": "m3",
+    "flow": "m3/h",
+    "energy": "kWh",
+    "dra": "L",
+    "currency": "CU (fictional currency unit)"
+  },
+  "line": {
+    "line_id": "L-01",
+    "name": "Study Line L-01 (fictional)",
+    "interval_minutes": 60,
+    "window_hours": 24,
+    "q_ref_m3h": 2000.0
+  },
+  "stations": [
+    {
+      "station_id": "ST-01",
+      "ordinal": 1,
+      "station_type": "pump_station",
+      "label": "Station 1 (origin)",
+      "units_installed": 3
+    },
+    {
+      "station_id": "ST-02",
+      "ordinal": 2,
+      "station_type": "pump_station",
+      "label": "Station 2",
+      "units_installed": 3
+    },
+    {
+      "station_id": "ST-03",
+      "ordinal": 3,
+      "station_type": "pump_station",
+      "label": "Station 3",
+      "units_installed": 3
+    },
+    {
+      "station_id": "ST-04",
+      "ordinal": 4,
+      "station_type": "pump_station",
+      "label": "Station 4",
+      "units_installed": 3
+    },
+    {
+      "station_id": "DP-01",
+      "ordinal": 5,
+      "station_type": "delivery_point",
+      "label": "Delivery point",
+      "units_installed": 0
+    }
+  ],
+  "segments": [
+    {
+      "segment_id": "SEG-1",
+      "ordinal": 1,
+      "label": "Segment 1: Station 1 to Station 2",
+      "from_station_id": "ST-01",
+      "to_station_id": "ST-02",
+      "resistance_class": "R2",
+      "resistance_kpa_at_ref": 3630.0,
+      "static_kpa": 140.0,
+      "heat_exchange": 0.2
+    },
+    {
+      "segment_id": "SEG-2",
+      "ordinal": 2,
+      "label": "Segment 2: Station 2 to Station 3",
+      "from_station_id": "ST-02",
+      "to_station_id": "ST-03",
+      "resistance_class": "R4",
+      "resistance_kpa_at_ref": 4480.0,
+      "static_kpa": -90.0,
+      "heat_exchange": 0.22
+    },
+    {
+      "segment_id": "SEG-3",
+      "ordinal": 3,
+      "label": "Segment 3: Station 3 to Station 4",
+      "from_station_id": "ST-03",
+      "to_station_id": "ST-04",
+      "resistance_class": "R3",
+      "resistance_kpa_at_ref": 3730.0,
+      "static_kpa": 160.0,
+      "heat_exchange": 0.2
+    },
+    {
+      "segment_id": "SEG-4",
+      "ordinal": 4,
+      "label": "Segment 4: Station 4 to the delivery point",
+      "from_station_id": "ST-04",
+      "to_station_id": "DP-01",
+      "resistance_class": "R1",
+      "resistance_kpa_at_ref": 3160.0,
+      "static_kpa": -210.0,
+      "heat_exchange": 0.19
+    }
+  ],
+  "standin": {
+    "version": "standin-2.0",
+    "description": "Physically inspired stand-in. Independent steady-state slices, one liquid, no transients, no batches, no slack flow, no elevation profile, no real pump curve. For each slice it emits a signed pressure drop on each directed segment and a temperature at each segment outlet. NOT a hydraulic solver.",
+    "friction_flow_exponent": 1.8,
+    "friction_viscosity_exponent": 0.25,
+    "viscosity_ref_cst": 12.0,
+    "viscosity_ref_temp_c": 15.0,
+    "viscosity_temp_coeff_per_k": 0.06,
+    "density_ref_kg_m3": 868.0,
+    "cp_kj_per_kg_k": 1.95,
+    "dra_max_reduction": 0.55,
+    "dra_half_ppm": 9.0,
+    "dra_temp_coeff_per_k": 0.01,
+    "dra_temp_ref_c": 26.0,
+    "pump_eta_max": 0.84,
+    "unit_bep_head_kpa": 2600.0,
+    "pump_eta_droop": 0.35,
+    "hidden": {
+      "roughness_sd": 0.012,
+      "dra_batch_sd": {
+        "summer": 0.04,
+        "winter": 0.07
+      },
+      "pump_wear_sd": 0.006,
+      "ground_local_sd_c": 0.5
+    },
+    "noise": {
+      "dp_sd_kpa": 6.0,
+      "temperature_sd_c": 0.05
+    }
+  },
+  "ledger": {
+    "description": "The interval ledger: delivered volume, electricity and DRA of a plan, estimated from the study's assumptions and the plan's choices before anything is simulated. Its constants are planning assumptions of their own; they are not the stand-in's, and nothing here is a simulation result.",
+    "nominal_temperature_inlet_weight": 0.75,
+    "viscosity_ref_cst": 12.0,
+    "viscosity_ref_temp_c": 15.0,
+    "density_ref_kg_m3": 868.0,
+    "friction_flow_exponent": 1.8,
+    "friction_viscosity_exponent": 0.25,
+    "viscosity_temp_coeff_per_k": 0.05,
+    "dra_max_reduction": 0.5,
+    "dra_half_ppm": 8.0,
+    "pump_eta_max": 0.84,
+    "unit_bep_head_kpa": 2600.0,
+    "pump_eta_droop": 0.35,
+    "unit_overhead_kw": 150.0,
+    "dra_injection_points": 4
+  },
+  "study_criteria": {
+    "illustrative": true,
+    "temperature_band_c": {
+      "SEG-1": [14.0, 34.0],
+      "SEG-2": [14.0, 34.0],
+      "SEG-3": [14.0, 34.0],
+      "SEG-4": [14.0, 34.0]
+    },
+    "segment_drop_allowance_kpa": {
+      "SEG-1": 2900.0,
+      "SEG-2": 3200.0,
+      "SEG-3": 2950.0,
+      "SEG-4": 2300.0
+    },
+    "note": "Illustrative study criteria of this fictional line, written down before any model was fitted and independent of the ranges the models were seen to produce. They are not operating limits. A pressure difference cannot establish an absolute limit."
+  },
+  "seasons": {
+    "summer": {
+      "label": "Summer",
+      "ground_temp_c": [14.0, 20.0],
+      "inlet_temp_c": [29.0, 35.0]
+    },
+    "winter": {
+      "label": "Winter",
+      "ground_temp_c": [-2.0, 6.0],
+      "inlet_temp_c": [17.0, 23.0]
+    }
+  },
+  "liquid": {
+    "viscosity_cst_15c": [9.0, 16.0],
+    "density_kg_m3": [855.0, 880.0]
+  },
+  "load_bands": {
+    "low": [41000.0, 45500.0],
+    "medium": [45500.0, 50500.0],
+    "high": [50500.0, 55000.0]
+  },
+  "tariffs": {
+    "TAR-SUMMER": {
+      "label": "Synthetic summer time-of-use tariff",
+      "season": "summer",
+      "cu_per_kwh": [0.045, 0.045, 0.045, 0.045, 0.045, 0.045, 0.045, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.115, 0.115, 0.115, 0.115, 0.115, 0.115, 0.115, 0.07, 0.07, 0.07, 0.07]
+    },
+    "TAR-WINTER": {
+      "label": "Synthetic winter time-of-use tariff",
+      "season": "winter",
+      "cu_per_kwh": [0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.135, 0.135, 0.135, 0.135, 0.085, 0.085, 0.085, 0.085, 0.085, 0.085, 0.085, 0.135, 0.135, 0.135, 0.135, 0.135, 0.06, 0.06]
+    },
+    "TAR-FLAT": {
+      "label": "Synthetic flat tariff (near-tie study)",
+      "season": "",
+      "cu_per_kwh": [0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068, 0.068]
+    }
+  },
+  "prices": {
+    "dra_cu_per_litre": 1.4
+  },
+  "plan_options": {
+    "pump_mix": {
+      "PM-A": {
+        "label": "Lean",
+        "units": [2, 1, 1, 1],
+        "rated_flow_m3h": 2150.0
+      },
+      "PM-B": {
+        "label": "Lean plus one",
+        "units": [2, 2, 1, 1],
+        "rated_flow_m3h": 2300.0
+      },
+      "PM-C": {
+        "label": "Balanced",
+        "units": [2, 2, 2, 1],
+        "rated_flow_m3h": 2450.0
+      },
+      "PM-D": {
+        "label": "Balanced plus one",
+        "units": [2, 2, 2, 2],
+        "rated_flow_m3h": 2600.0
+      },
+      "PM-E": {
+        "label": "Heavy",
+        "units": [3, 2, 2, 2],
+        "rated_flow_m3h": 2750.0
+      },
+      "PM-F": {
+        "label": "Heavy plus one",
+        "units": [3, 3, 2, 2],
+        "rated_flow_m3h": 2900.0
+      }
+    },
+    "dra": {
+      "DRA-0": {
+        "label": "No DRA",
+        "ppm": 0.0
+      },
+      "DRA-1": {
+        "label": "Low DRA",
+        "ppm": 4.0
+      },
+      "DRA-2": {
+        "label": "Medium DRA",
+        "ppm": 12.0
+      },
+      "DRA-3": {
+        "label": "High DRA",
+        "ppm": 20.0
+      }
+    },
+    "delivery_profile": {
+      "DP-FLAT": {
+        "label": "Even through the window",
+        "weights": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "DP-NIGHT": {
+        "label": "More at night",
+        "weights": [1.04, 1.04, 1.04, 1.04, 1.04, 1.04, 1.02, 1.0, 0.98, 0.97, 0.96, 0.96, 0.96, 0.96, 0.96, 0.96, 0.97, 0.98, 1.0, 1.0, 1.02, 1.02, 1.04, 1.04]
+      },
+      "DP-DAY": {
+        "label": "More by day",
+        "weights": [0.96, 0.96, 0.96, 0.96, 0.96, 0.97, 0.98, 1.0, 1.02, 1.03, 1.04, 1.04, 1.04, 1.04, 1.04, 1.04, 1.03, 1.02, 1.0, 1.0, 0.98, 0.98, 0.96, 0.96]
+      }
+    },
+    "named_plans": {
+      "reference": ["PM-C", "DRA-1", "DP-FLAT"],
+      "energy_intensive": ["PM-E", "DRA-0", "DP-FLAT"],
+      "dra_intensive": ["PM-A", "DRA-3", "DP-FLAT"]
+    }
+  },
+  "casebook": {
+    "plans_per_family": 18,
+    "replicate_share": 0.25,
+    "families_per_cell": {
+      "summer": {
+        "low": 15,
+        "medium": 16,
+        "high": 15
+      },
+      "winter": {
+        "low": 8,
+        "medium": 18,
+        "high": 8
+      }
+    },
+    "challenge_cells": [
+      ["winter", "high"]
+    ],
+    "split_shares": {
+      "train": 0.55,
+      "tune": 0.125,
+      "calibrate": 0.15,
+      "test": 0.175
+    },
+    "study_families": {
+      "FS-SUMMER": {
+        "season": "summer",
+        "ground_temp_c": 17.0,
+        "inlet_temp_c": 32.0,
+        "viscosity_cst_15c": 12.0,
+        "density_kg_m3": 868.0,
+        "target_volume_m3": 48000.0
+      },
+      "FS-WINTER": {
+        "season": "winter",
+        "ground_temp_c": 2.0,
+        "inlet_temp_c": 20.0,
+        "viscosity_cst_15c": 12.0,
+        "density_kg_m3": 868.0,
+        "target_volume_m3": 48000.0
+      },
+      "FS-WINTER-LOW": {
+        "season": "winter",
+        "ground_temp_c": 3.0,
+        "inlet_temp_c": 19.5,
+        "viscosity_cst_15c": 13.0,
+        "density_kg_m3": 870.0,
+        "target_volume_m3": 43000.0
+      },
+      "FS-DEEP-COLD": {
+        "season": "winter",
+        "ground_temp_c": -6.0,
+        "inlet_temp_c": 15.0,
+        "viscosity_cst_15c": 17.5,
+        "density_kg_m3": 882.0,
+        "target_volume_m3": 48000.0
+      },
+      "FS-SUMMER-OVERSOLD": {
+        "season": "summer",
+        "ground_temp_c": 17.0,
+        "inlet_temp_c": 32.0,
+        "viscosity_cst_15c": 12.0,
+        "density_kg_m3": 868.0,
+        "target_volume_m3": 82000.0
+      },
+      "FS-WINTER-OUTAGE": {
+        "season": "winter",
+        "ground_temp_c": 2.0,
+        "inlet_temp_c": 20.0,
+        "viscosity_cst_15c": 12.0,
+        "density_kg_m3": 868.0,
+        "target_volume_m3": 48000.0,
+        "outage_station_id": "ST-01",
+        "outage_units": 1,
+        "same_unmodelled_effects_as": "FS-WINTER"
+      },
+      "FS-SUMMER-LOW": {
+        "season": "summer",
+        "ground_temp_c": 16.5,
+        "inlet_temp_c": 31.0,
+        "viscosity_cst_15c": 11.5,
+        "density_kg_m3": 866.0,
+        "target_volume_m3": 43000.0
+      }
+    },
+    "studies": [
+      {
+        "study_id": "S01-SUMMER-BASE",
+        "family_id": "FS-SUMMER",
+        "tariff_id": "TAR-SUMMER",
+        "story_step": "0-2 min",
+        "purpose": "story",
+        "title": "Summer plan: the delivery promise we hold fixed"
+      },
+      {
+        "study_id": "S02-TARIFF-ONLY",
+        "family_id": "FS-SUMMER",
+        "tariff_id": "TAR-WINTER",
+        "story_step": "2-4 min",
+        "purpose": "story",
+        "title": "Summer conditions at the winter tariff: price effect only"
+      },
+      {
+        "study_id": "S03-CONDITIONS-ONLY",
+        "family_id": "FS-WINTER",
+        "tariff_id": "TAR-SUMMER",
+        "story_step": "2-4 min",
+        "purpose": "story",
+        "title": "Winter conditions at the summer tariff: consumption effect only"
+      },
+      {
+        "study_id": "S04-WINTER-BASE",
+        "family_id": "FS-WINTER",
+        "tariff_id": "TAR-WINTER",
+        "story_step": "2-8 min",
+        "purpose": "story",
+        "title": "Winter: does the summer plan still qualify?"
+      },
+      {
+        "study_id": "S05-NEAR-TIE",
+        "family_id": "FS-SUMMER-LOW",
+        "tariff_id": "TAR-FLAT",
+        "story_step": "",
+        "purpose": "edge case",
+        "title": "Summer at low load and a flat tariff: candidates too close to call"
+      },
+      {
+        "study_id": "S06-OUT-OF-RANGE",
+        "family_id": "FS-DEEP-COLD",
+        "tariff_id": "TAR-WINTER",
+        "story_step": "",
+        "purpose": "edge case",
+        "title": "Deep cold: inputs outside what the model has seen"
+      },
+      {
+        "study_id": "S07-SPARSE-WINTER",
+        "family_id": "FS-WINTER-LOW",
+        "tariff_id": "TAR-WINTER",
+        "story_step": "",
+        "purpose": "edge case",
+        "title": "Winter at low load: a sparsely covered region"
+      },
+      {
+        "study_id": "S08-IMPOSSIBLE-TARGET",
+        "family_id": "FS-SUMMER-OVERSOLD",
+        "tariff_id": "TAR-SUMMER",
+        "story_step": "",
+        "purpose": "edge case",
+        "title": "A volume the line cannot deliver in the window"
+      },
+      {
+        "study_id": "S09-PLANNED-OUTAGE",
+        "family_id": "FS-WINTER-OUTAGE",
+        "tariff_id": "TAR-WINTER",
+        "story_step": "",
+        "purpose": "edge case",
+        "title": "Winter with a planned unavailability of one pump unit at Station 1"
+      }
+    ],
+    "replay_anomalies": [
+      {
+        "study_id": "S09-PLANNED-OUTAGE",
+        "plan": ["PM-A", "DRA-2", "DP-FLAT"],
+        "anomaly": "missing",
+        "note": "Synthetic demonstration: a replay was requested and none was supplied."
+      },
+      {
+        "study_id": "S09-PLANNED-OUTAGE",
+        "plan": ["PM-A", "DRA-3", "DP-FLAT"],
+        "anomaly": "orientation_mismatch",
+        "note": "Synthetic demonstration: the replay gives each drop as downstream minus upstream."
+      },
+      {
+        "study_id": "S07-SPARSE-WINTER",
+        "plan": ["PM-A", "DRA-1", "DP-FLAT"],
+        "anomaly": "interval_mismatch",
+        "note": "Synthetic demonstration: the replay was produced on 30-minute intervals, the screen on 60."
+      }
+    ],
+    "effect_comparisons": [
+      {
+        "comparison_id": "summer-to-winter",
+        "base": "S01-SUMMER-BASE",
+        "price": "S02-TARIFF-ONLY",
+        "consumption": "S03-CONDITIONS-ONLY",
+        "both": "S04-WINTER-BASE",
+        "title": "From the summer study to the winter study: tariff, conditions, and both"
+      }
+    ]
+  },
+  "scope": [
+    {
+      "job": "Recurring thermal calibration against observations",
+      "place": "optional illustration",
+      "in_this_lab": "Optional and off by default. Invented, noisy offline observations only. Never field validation."
+    },
+    {
+      "job": "Steady-state idea comparison",
+      "place": "the lab",
+      "in_this_lab": "Screen comparable seasonal options and give an engineer a shortlist to review, with reasons to accept, question or reject each candidate for study."
+    },
+    {
+      "job": "Specialist detailed transient studies",
+      "place": "outside",
+      "in_this_lab": "Not modeled. Independent steady-state slices say nothing about transient behavior."
+    },
+    {
+      "job": "Routine batch or operating-plan comparison",
+      "place": "a distinct planning job",
+      "in_this_lab": "Abstract plan alternatives are compared. No batch is scheduled, no equipment is dispatched and no live operation is simulated."
+    }
+  ],
+  "model": {
+    "ridge_lambdas": [1e-06, 1e-05, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0],
+    "dra_half_ppm_assumed": 8.0,
+    "heat_exchange_assumed": 0.18,
+    "tail_quantile": 0.95,
+    "viscosity_exponent_assumed": 0.25,
+    "viscosity_temp_coeff_assumed": 0.05,
+    "unit_bep_head_assumed": 2500.0
+  },
+  "screening": {
+    "delivery_tolerance_fraction": 0.005,
+    "band_quantile": 0.9,
+    "band_min_points": 200,
+    "sparse_cell_min_families": 6,
+    "range_margin_fraction": 0.02,
+    "tie_tolerance_fraction": 0.01,
+    "higher_margin_min_gain": {
+      "temperature_c": 0.5,
+      "dp_kpa": 100.0
+    },
+    "replay_touch": {
+      "temperature_c": 0.05,
+      "dp_kpa": 5.0
+    },
+    "shortlist_size": 5,
+    "replay_budget_per_study": 8,
+    "flagged_checks_per_study": 3,
+    "replay_rounds": 2
+  },
+  "adapters": {
+    "reference_export_path": null,
+    "model_predictions_path": null
+  },
+  "thermal_illustration": {
+    "enabled": false,
+    "label": "invented offline observation — not field data",
+    "observations_path": null,
+    "plan": ["PM-C", "DRA-1", "DP-FLAT"],
+    "observation_families": {
+      "calibration": 4,
+      "replay": 4
+    },
+    "invention": {
+      "heat_exchange_factor": 1.3,
+      "ground_offset_c": -0.4,
+      "noise_sd_c": 0.35
+    },
+    "adjustment": {
+      "parameter": "heat_exchange_factor",
+      "search": [0.6, 1.8],
+      "steps": 61
+    },
+    "note": "An illustration of the shape of a thermal adjustment, on invented numbers. No measurement was collected, and no calibration, monitoring or transient system exists behind it. Its families take no part in training, evaluation, ranking or evidence."
+  },
+  "cost_plan": {
+    "study_days_per_period": 30,
+    "season_of_period": ["winter", "winter", "winter", "summer", "summer", "summer", "summer", "summer", "summer", "winter", "winter", "winter"],
+    "study_of_season": {
+      "summer": "S01-SUMMER-BASE",
+      "winter": "S04-WINTER-BASE"
+    },
+    "note": "Twelve fictional planning periods of thirty study days. One study day's modeled cost is carried into every day of a period. Not a forecast."
+  }
+}

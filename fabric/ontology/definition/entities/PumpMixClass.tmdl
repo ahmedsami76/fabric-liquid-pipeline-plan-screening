@@ -1,0 +1,29 @@
+/// An abstract study label for how many pump units run. Not a setting for any station.
+entity PumpMixClass
+	lineageTag: d4eb6e17-10d2-57af-b1c5-bc3c9cdc7c0d
+	backingTable: ref_pump_mix
+	keyProperty: pumpMixId
+
+	property pumpMixId
+		dataType: string
+		lineageTag: f982e8b4-e6db-5747-b830-fd01189bc8ef
+		backingConfiguration
+			valueColumn: ref_pump_mix.pump_mix_id
+
+	property pumpMixLabel
+		dataType: string
+		lineageTag: 1ce033f9-a434-5840-be2e-e8971843c083
+		backingConfiguration
+			valueColumn: ref_pump_mix.pump_mix_label
+
+	property unitsRunningTotal
+		dataType: int64
+		lineageTag: 226a3ccc-60c2-54f7-a78b-ed05ef7a9919
+		backingConfiguration
+			valueColumn: ref_pump_mix.units_running_total
+
+	property ratedFlowM3h
+		dataType: double
+		lineageTag: 2165b40e-cd82-5d0c-9c9f-b8f2091b173c
+		backingConfiguration
+			valueColumn: ref_pump_mix.rated_flow_m3h

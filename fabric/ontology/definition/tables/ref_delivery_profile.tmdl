@@ -1,0 +1,40 @@
+table ref_delivery_profile
+	lineageTag: 944a6c92-b9f8-5e0a-8aea-f581f53f3704
+
+	column profile_id
+		dataType: string
+		lineageTag: bea79c19-a81a-5ebc-8cb5-dbc931288973
+		sourceColumn: profile_id
+
+	column profile_label
+		dataType: string
+		lineageTag: 99147125-ca71-5ccf-bc9c-1a4ce428c538
+		sourceColumn: profile_label
+
+	column largest_share
+		dataType: double
+		lineageTag: d6f0835a-4327-5622-96b2-333f5d71aec5
+		sourceColumn: largest_share
+
+	column smallest_share
+		dataType: double
+		lineageTag: f4f0ea1f-79b0-5d6f-a033-2415ebaf2e40
+		sourceColumn: smallest_share
+
+	partition ref_delivery_profile = entity
+		mode: directLake
+		source
+			entityName: ref_delivery_profile
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

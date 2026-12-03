@@ -1,0 +1,47 @@
+/// An illustrative study criterion a profile is screened against: an edge of the temperature study band, or the segment-drop study allowance. Not an operating limit.
+entity StudyCriterion
+	lineageTag: bd9c2c91-7f40-50a7-a9b8-0d1da00c5f67
+	backingTable: ref_study_criterion
+	keyProperty: criterionId
+
+	property criterionId
+		dataType: string
+		lineageTag: dfa2acf8-0df8-5a97-a78b-83ec4c40a423
+		backingConfiguration
+			valueColumn: ref_study_criterion.criterion_id
+
+	property quantity
+		dataType: string
+		lineageTag: 49fa637d-6777-5132-9e49-5632abe0cf8e
+		backingConfiguration
+			valueColumn: ref_study_criterion.quantity
+
+	property edge
+		dataType: string
+		lineageTag: 87601052-5427-5b72-b981-32d6b433345f
+		backingConfiguration
+			valueColumn: ref_study_criterion.edge
+
+	property value
+		dataType: double
+		lineageTag: 160e4d7d-5432-5530-814a-c440e2c46ca2
+		backingConfiguration
+			valueColumn: ref_study_criterion.value
+
+	property unit
+		dataType: string
+		lineageTag: 334867a8-e3af-55d2-9981-9e2134a58441
+		backingConfiguration
+			valueColumn: ref_study_criterion.unit
+
+	property orientation
+		dataType: string
+		lineageTag: 1a799d15-2278-5cf4-8ba5-b7390d15839e
+		backingConfiguration
+			valueColumn: ref_study_criterion.orientation
+
+	property note
+		dataType: string
+		lineageTag: 52f9400c-6301-5404-8c92-4be6c0210c37
+		backingConfiguration
+			valueColumn: ref_study_criterion.note

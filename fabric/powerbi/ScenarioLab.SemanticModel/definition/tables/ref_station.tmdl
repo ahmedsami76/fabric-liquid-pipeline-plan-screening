@@ -1,0 +1,46 @@
+/// The locations of the line in order: pump stations by ordinal, then one delivery point. Grain: one row for each station_id. Evidence class: invented assumption.
+table ref_station
+	sourceLineageTag: [dbo].[ref_station]
+
+	/// Ordinal identifier of the location
+	column station_id
+		dataType: string
+		sourceColumn: station_id
+		summarizeBy: none
+
+	/// The line it is on
+	column line_id
+		dataType: string
+		sourceColumn: line_id
+		summarizeBy: none
+
+	/// Position along the line, 1 first
+	column station_ordinal
+		dataType: int64
+		sourceColumn: station_ordinal
+		summarizeBy: none
+
+	/// Ordinal name, such as Station 1
+	column station_name
+		dataType: string
+		sourceColumn: station_name
+		summarizeBy: none
+
+	/// pump_station or delivery_point
+	column station_type
+		dataType: string
+		sourceColumn: station_type
+		summarizeBy: none
+
+	/// Pump units installed (0 at the delivery point)
+	column units_installed
+		dataType: int64
+		sourceColumn: units_installed
+		summarizeBy: none
+
+	partition ref_station = entity
+		mode: directLake
+		source
+			entityName: ref_station
+			schemaName: dbo
+			expressionSource: DatabaseQuery

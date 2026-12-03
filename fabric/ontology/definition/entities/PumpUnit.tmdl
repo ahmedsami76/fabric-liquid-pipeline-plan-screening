@@ -1,0 +1,23 @@
+/// A liquid pump unit of a pump station, by ordinal.
+entity PumpUnit
+	lineageTag: cf641ff2-0223-5d29-9978-e661d7166353
+	backingTable: ref_pump_unit
+	keyProperty: pumpUnitId
+
+	property pumpUnitId
+		dataType: string
+		lineageTag: 7434bdfe-5e28-5ddd-a92a-cce25e90d034
+		backingConfiguration
+			valueColumn: ref_pump_unit.pump_unit_id
+
+	property unitName
+		dataType: string
+		lineageTag: a1814a8f-64c7-5704-aca0-a0a6d4b3f78a
+		backingConfiguration
+			valueColumn: ref_pump_unit.unit_name
+
+	property unitOrdinal
+		dataType: int64
+		lineageTag: 008b2444-7f79-587f-bbfd-257714b53d22
+		backingConfiguration
+			valueColumn: ref_pump_unit.unit_ordinal

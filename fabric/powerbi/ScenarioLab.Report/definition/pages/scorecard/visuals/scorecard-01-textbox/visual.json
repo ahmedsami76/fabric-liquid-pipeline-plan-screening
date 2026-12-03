@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "scorecard-01-textbox",
+  "position": {
+    "x": 24,
+    "y": 16,
+    "z": 1000,
+    "width": 1232,
+    "height": 104,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Reference plan, lowest eligible cost and higher-margin alternative, side by side",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "One study day, from one interval ledger. Does the electricity saved justify the extra DRA? Which margin changes? The drop headroom is in kPa of differential and the temperature headroom in degrees C: they are never combined. Finance: “This is modeled energy and chemical spend, not booked savings.” Synthetic casebook. Study criteria are illustrative and are not operating limits. Costs are modeled energy and chemical spend, not booked savings. Solver-checked: not performed. Engineer-reviewed: not performed. No status authorizes an operation. Internal working material. Keep the build and its outputs internal: being able to rehearse it locally is not an authorization to publish or share it, to connect it to a tenant or to operate equipment.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

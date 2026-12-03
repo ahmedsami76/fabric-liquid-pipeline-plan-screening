@@ -1,0 +1,82 @@
+/// What was timed and what was not: setup, screening for each case, time to a decision-ready shortlist, and signoff. Human stages are not measured and nothing is added up into an end-to-end time. Grain: one row for each stage_order. Evidence class: timing of computation.
+table timing_stage
+	sourceLineageTag: [dbo].[timing_stage]
+
+	/// Order of the stage
+	column stage_order
+		dataType: int64
+		sourceColumn: stage_order
+		summarizeBy: none
+
+	/// The stage
+	column stage
+		dataType: string
+		sourceColumn: stage
+		summarizeBy: none
+
+	/// What starts the clock
+	column start_event
+		dataType: string
+		sourceColumn: start_event
+		summarizeBy: none
+
+	/// What stops it
+	column stop_event
+		dataType: string
+		sourceColumn: stop_event
+		summarizeBy: none
+
+	/// Wall time; empty when not measured Unit: s.
+	column seconds
+		dataType: double
+		sourceColumn: seconds
+		summarizeBy: none
+
+	/// How many units the time covers; empty when it does not apply
+	column batch_size
+		dataType: int64
+		sourceColumn: batch_size
+		summarizeBy: none
+
+	/// candidate case or study
+	column batch_unit
+		dataType: string
+		sourceColumn: batch_unit
+		summarizeBy: none
+
+	/// The time divided by the batch size Unit: s.
+	column seconds_per_unit
+		dataType: double
+		sourceColumn: seconds_per_unit
+		summarizeBy: none
+
+	/// What clock, on what machine
+	column basis
+		dataType: string
+		sourceColumn: basis
+		summarizeBy: none
+
+	/// Always no: nobody's work was observed
+	column human_work_observed
+		dataType: string
+		sourceColumn: human_work_observed
+		summarizeBy: none
+
+	/// measured locally: computation only, or not measured
+	column status
+		dataType: string
+		sourceColumn: status
+		summarizeBy: none
+
+	/// What the time does and does not say
+	column note
+		dataType: string
+		sourceColumn: note
+		summarizeBy: none
+
+	partition timing_stage = entity
+		mode: directLake
+		source
+			entityName: timing_stage
+			schemaName: dbo
+			expressionSource: DatabaseQuery

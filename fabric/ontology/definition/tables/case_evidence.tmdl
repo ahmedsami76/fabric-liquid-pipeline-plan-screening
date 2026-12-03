@@ -1,0 +1,105 @@
+table case_evidence
+	lineageTag: 4f65833b-4ba0-5f3f-b483-46238cb8567e
+
+	column study_case_id
+		dataType: string
+		lineageTag: adb505e4-e7cd-53dd-a67a-b229e037f917
+		sourceColumn: study_case_id
+
+	column study_id
+		dataType: string
+		lineageTag: 044389cd-c582-5a9d-bc0e-de0b93c3b17f
+		sourceColumn: study_id
+
+	column plan_id
+		dataType: string
+		lineageTag: 140bf9f3-f5e2-5d77-a3bd-eece7d0fb49c
+		sourceColumn: plan_id
+
+	column evidence_level
+		dataType: string
+		lineageTag: a3e38682-a815-59fc-ada7-fb1a9bb98321
+		sourceColumn: evidence_level
+
+	column screened_by
+		dataType: string
+		lineageTag: 6ebde3c6-a40e-5158-809b-098b815b1f21
+		sourceColumn: screened_by
+
+	column replay_status
+		dataType: string
+		lineageTag: e6242c4e-03a9-5835-b009-8e5da2d66ef8
+		sourceColumn: replay_status
+
+	column replay_source_type
+		dataType: string
+		lineageTag: 895818f1-1626-53bf-a238-73c18015ed1f
+		sourceColumn: replay_source_type
+
+	column replay_standing
+		dataType: string
+		lineageTag: 964d73c8-a6e8-5ee0-a6c9-a6c6f5cca728
+		sourceColumn: replay_standing
+
+	column replay_agrees
+		dataType: string
+		lineageTag: 3b977c34-7137-5aad-84b4-f0b893ffcc31
+		sourceColumn: replay_agrees
+
+	column max_abs_dp_diff_kpa
+		dataType: double
+		lineageTag: 3708082d-2bdf-5283-b9a3-abb99982550b
+		sourceColumn: max_abs_dp_diff_kpa
+
+	column max_abs_temperature_diff_c
+		dataType: double
+		lineageTag: 7cc1ba5e-c363-57ff-adc9-9240dda70fd1
+		sourceColumn: max_abs_temperature_diff_c
+
+	column replay_share_within_band
+		dataType: double
+		lineageTag: f09aad09-4a19-52a2-aa02-e0aaa3b820a2
+		sourceColumn: replay_share_within_band
+
+	column replay_drop_headroom_kpa
+		dataType: double
+		lineageTag: e69b12db-5688-57c7-a220-c31b4381d16f
+		sourceColumn: replay_drop_headroom_kpa
+
+	column replay_temperature_headroom_c
+		dataType: double
+		lineageTag: 1adde568-8e46-5882-9bcc-cbe56c11526b
+		sourceColumn: replay_temperature_headroom_c
+
+	column solver_check
+		dataType: string
+		lineageTag: 006ec60f-9ec6-53aa-bd5e-4efb08b81d8c
+		sourceColumn: solver_check
+
+	column engineer_review
+		dataType: string
+		lineageTag: cb804294-5dfb-5ae4-a521-6703665e3f1b
+		sourceColumn: engineer_review
+
+	column note
+		dataType: string
+		lineageTag: 8deae914-3576-5f34-93bb-325c1cd16088
+		sourceColumn: note
+
+	partition case_evidence = entity
+		mode: directLake
+		source
+			entityName: case_evidence
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

@@ -1,0 +1,46 @@
+/// What the training families cover: the range of each input, and the families in each season and load. Grain: one row for each kind, name. Evidence class: record of the run.
+table coverage_envelope
+	sourceLineageTag: [dbo].[coverage_envelope]
+
+	/// range (an input) or cell (a season and load)
+	column kind
+		dataType: string
+		sourceColumn: kind
+		summarizeBy: none
+
+	/// The input, or a season and a load band joined by a slash
+	column name
+		dataType: string
+		sourceColumn: name
+		summarizeBy: none
+
+	/// Lowest training value of the input
+	column low
+		dataType: double
+		sourceColumn: low
+		summarizeBy: none
+
+	/// Highest training value of the input
+	column high
+		dataType: double
+		sourceColumn: high
+		summarizeBy: none
+
+	/// Unit of the input
+	column unit
+		dataType: string
+		sourceColumn: unit
+		summarizeBy: none
+
+	/// Families behind the entry
+	column training_families
+		dataType: int64
+		sourceColumn: training_families
+		summarizeBy: none
+
+	partition coverage_envelope = entity
+		mode: directLake
+		source
+			entityName: coverage_envelope
+			schemaName: dbo
+			expressionSource: DatabaseQuery

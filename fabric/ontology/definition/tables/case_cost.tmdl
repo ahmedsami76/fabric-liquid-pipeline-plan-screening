@@ -1,0 +1,105 @@
+table case_cost
+	lineageTag: df4471d4-de78-56e6-b9a9-b7490b584427
+
+	column study_case_id
+		dataType: string
+		lineageTag: 32341e44-2347-5f28-9448-633c614fa173
+		sourceColumn: study_case_id
+
+	column study_id
+		dataType: string
+		lineageTag: 64bc534f-1e78-5801-9841-035f16505339
+		sourceColumn: study_id
+
+	column plan_id
+		dataType: string
+		lineageTag: 2a1d4719-6d50-5aa8-bcb9-3224a643c037
+		sourceColumn: plan_id
+
+	column tariff_id
+		dataType: string
+		lineageTag: bd6d7138-3325-5fcc-a14d-adcd68bf8c69
+		sourceColumn: tariff_id
+
+	column cost_source
+		dataType: string
+		lineageTag: 109bcdcc-30de-5264-8d12-811fc8641744
+		sourceColumn: cost_source
+
+	column electricity_kwh
+		dataType: double
+		lineageTag: e5e1a49b-686b-5c6c-aa3e-504c5b0d4586
+		sourceColumn: electricity_kwh
+
+	column electricity_cu
+		dataType: double
+		lineageTag: e1079f90-1679-5eed-b028-8caebd694cfb
+		sourceColumn: electricity_cu
+
+	column dra_litres
+		dataType: double
+		lineageTag: 8cdc8e84-3da5-53f6-9321-9df428abf00c
+		sourceColumn: dra_litres
+
+	column dra_cu
+		dataType: double
+		lineageTag: 05aef541-4865-5d18-b24e-24be13240fa9
+		sourceColumn: dra_cu
+
+	column total_variable_cost_cu
+		dataType: double
+		lineageTag: ed3086b4-08a7-5ff5-9517-e63eee019bf2
+		sourceColumn: total_variable_cost_cu
+
+	column delivered_m3
+		dataType: double
+		lineageTag: 1018b5aa-2437-5565-aef6-6f774a6b93ac
+		sourceColumn: delivered_m3
+
+	column target_m3
+		dataType: double
+		lineageTag: 089186c0-c5e4-5df6-b640-356478140dbd
+		sourceColumn: target_m3
+
+	column delivery_met
+		dataType: boolean
+		lineageTag: 1def939f-fb87-5a4e-a0a5-d31a291b4469
+		sourceColumn: delivery_met
+
+	column cu_per_m3
+		dataType: double
+		lineageTag: a2f672b8-1de1-57c9-8be4-2c68a84bd137
+		sourceColumn: cu_per_m3
+
+	column window_hours
+		dataType: double
+		lineageTag: 7e18f9d8-5af7-584f-a0a3-383b0e6ece11
+		sourceColumn: window_hours
+
+	column hours_to_target
+		dataType: double
+		lineageTag: 08f05123-def7-50ad-967c-76527dd96c59
+		sourceColumn: hours_to_target
+
+	column throughput_m3h
+		dataType: double
+		lineageTag: 73584638-3163-5976-a900-af0201096408
+		sourceColumn: throughput_m3h
+
+	partition case_cost = entity
+		mode: directLake
+		source
+			entityName: case_cost
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

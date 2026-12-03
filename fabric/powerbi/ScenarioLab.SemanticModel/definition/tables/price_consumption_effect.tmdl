@@ -1,0 +1,106 @@
+/// A change of cost between two studies split into what the tariff did and what consumption did. Grain: one row for each comparison_id. Evidence class: arithmetic on ledger costs.
+table price_consumption_effect
+	sourceLineageTag: [dbo].[price_consumption_effect]
+
+	/// Change in the lowest eligible cost from the tariff alone.
+	measure 'Price effect (CU)' = CALCULATE(SUM(price_consumption_effect[price_effect_cu]), price_consumption_effect[basis] = "lowest cost eligible in each study")
+		formatString: +#,0;-#,0;0
+
+	/// Change in the lowest eligible cost from conditions alone, at the first tariff.
+	measure 'Consumption effect (CU)' = CALCULATE(SUM(price_consumption_effect[consumption_effect_cu]), price_consumption_effect[basis] = "lowest cost eligible in each study")
+		formatString: +#,0;-#,0;0
+
+	/// What belongs to neither the tariff nor the conditions alone.
+	measure 'Interaction (CU)' = CALCULATE(SUM(price_consumption_effect[interaction_cu]), price_consumption_effect[basis] = "lowest cost eligible in each study")
+		formatString: +#,0;-#,0;0
+
+	/// Identifier of the comparison
+	column comparison_id
+		dataType: string
+		sourceColumn: comparison_id
+		summarizeBy: none
+
+	/// same plan, or lowest cost eligible in each study
+	column basis
+		dataType: string
+		sourceColumn: basis
+		summarizeBy: none
+
+	/// The plan, for a same-plan comparison
+	column plan_id
+		dataType: string
+		sourceColumn: plan_id
+		summarizeBy: none
+
+	/// First conditions at the first tariff
+	column base_study_id
+		dataType: string
+		sourceColumn: base_study_id
+		summarizeBy: none
+
+	/// First conditions at the second tariff
+	column price_study_id
+		dataType: string
+		sourceColumn: price_study_id
+		summarizeBy: none
+
+	/// Second conditions at the first tariff
+	column consumption_study_id
+		dataType: string
+		sourceColumn: consumption_study_id
+		summarizeBy: none
+
+	/// Second conditions at the second tariff
+	column both_study_id
+		dataType: string
+		sourceColumn: both_study_id
+		summarizeBy: none
+
+	/// False when a plan is not eligible in one of the studies: no difference is shown then
+	column shown
+		dataType: boolean
+		sourceColumn: shown
+		summarizeBy: none
+
+	/// Why it is not shown
+	column suppressed_reason
+		dataType: string
+		sourceColumn: suppressed_reason
+		summarizeBy: none
+
+	/// Cost at the first conditions and tariff Unit: CU.
+	column base_cu
+		dataType: double
+		sourceColumn: base_cu
+		summarizeBy: none
+
+	/// Change from the tariff alone Unit: CU. Orientation: second tariff minus first tariff.
+	column price_effect_cu
+		dataType: double
+		sourceColumn: price_effect_cu
+		summarizeBy: none
+
+	/// Change from conditions alone, at the first tariff Unit: CU. Orientation: second conditions minus first conditions.
+	column consumption_effect_cu
+		dataType: double
+		sourceColumn: consumption_effect_cu
+		summarizeBy: none
+
+	/// What belongs to neither alone Unit: CU.
+	column interaction_cu
+		dataType: double
+		sourceColumn: interaction_cu
+		summarizeBy: none
+
+	/// The whole change; the three parts add up to it Unit: CU. Orientation: the later study minus the base study.
+	column total_change_cu
+		dataType: double
+		sourceColumn: total_change_cu
+		summarizeBy: none
+
+	partition price_consumption_effect = entity
+		mode: directLake
+		source
+			entityName: price_consumption_effect
+			schemaName: dbo
+			expressionSource: DatabaseQuery

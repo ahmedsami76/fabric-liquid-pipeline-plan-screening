@@ -1,0 +1,52 @@
+/// How the families are divided, by season and load. Splitting happens before any preprocessing. Families are independent; cases, slices and profile rows are not. Grain: one row for each split, season_id, load_band. Evidence class: invented assumption.
+table split_manifest
+	sourceLineageTag: [dbo].[split_manifest]
+
+	/// train, tune, calibrate, test, challenge or study
+	column split
+		dataType: string
+		sourceColumn: split
+		summarizeBy: none
+
+	/// Season of the cell
+	column season_id
+		dataType: string
+		sourceColumn: season_id
+		summarizeBy: none
+
+	/// Load band of the cell
+	column load_band
+		dataType: string
+		sourceColumn: load_band
+		summarizeBy: none
+
+	/// Independent scenario families in the cell
+	column families
+		dataType: int64
+		sourceColumn: families
+		summarizeBy: none
+
+	/// Cases of those families: every replicate and plan
+	column cases
+		dataType: int64
+		sourceColumn: cases
+		summarizeBy: none
+
+	/// Steady-state slices: cases times intervals
+	column slices
+		dataType: int64
+		sourceColumn: slices
+		summarizeBy: none
+
+	/// Rows of one quantity: slices times directed segments. The support of an error measure, not a count of cases
+	column profile_rows
+		dataType: int64
+		sourceColumn: profile_rows
+		summarizeBy: none
+
+	partition split_manifest = entity
+		mode: directLake
+		source
+			entityName: split_manifest
+			schemaName: dbo
+			expressionSource: DatabaseQuery

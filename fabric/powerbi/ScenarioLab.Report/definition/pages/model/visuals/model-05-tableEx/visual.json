@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "model-05-tableEx",
+  "position": {
+    "x": 800,
+    "y": 492,
+    "z": 5000,
+    "width": 456,
+    "height": 212,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "split_manifest"
+                    }
+                  },
+                  "Property": "split"
+                }
+              },
+              "queryRef": "split_manifest.split",
+              "nativeQueryRef": "split"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "split_manifest"
+                    }
+                  },
+                  "Property": "season_id"
+                }
+              },
+              "queryRef": "split_manifest.season_id",
+              "nativeQueryRef": "season_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "split_manifest"
+                    }
+                  },
+                  "Property": "load_band"
+                }
+              },
+              "queryRef": "split_manifest.load_band",
+              "nativeQueryRef": "load_band"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "split_manifest"
+                    }
+                  },
+                  "Property": "families"
+                }
+              },
+              "queryRef": "split_manifest.families",
+              "nativeQueryRef": "families"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "split_manifest"
+                    }
+                  },
+                  "Property": "cases"
+                }
+              },
+              "queryRef": "split_manifest.cases",
+              "nativeQueryRef": "cases"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "split_manifest"
+                    }
+                  },
+                  "Property": "profile_rows"
+                }
+              },
+              "queryRef": "split_manifest.profile_rows",
+              "nativeQueryRef": "profile_rows"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Partitions: families, cases and rows'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: families, cases, slices and profile rows of each partition by season and load'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

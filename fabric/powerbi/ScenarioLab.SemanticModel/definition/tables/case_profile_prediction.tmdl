@@ -1,0 +1,86 @@
+/// The surrogate's predicted profile of every study candidate, with its error band. A profile table: never sum it to get a volume, an energy or a cost. Grain: one row for each study_id, plan_id, interval_index, segment_id. Evidence class: prediction of a screening estimator.
+table case_profile_prediction
+	sourceLineageTag: [dbo].[case_profile_prediction]
+
+	/// Predicted signed drop on one directed segment, upstream minus downstream, kPa of differential. Needs one study, one plan and one segment.
+	measure 'Predicted segment drop (kPa)' = IF(HASONEVALUE(study[study_id]) && HASONEVALUE(plan_candidate[plan_id]) && HASONEVALUE(ref_segment[segment_id]), AVERAGE(case_profile_prediction[dp_kpa]))
+		formatString: #,0
+
+	/// The predicted drop plus the half-width of its empirical error band.
+	measure 'Predicted drop, band upper (kPa)' = IF(HASONEVALUE(study[study_id]) && HASONEVALUE(plan_candidate[plan_id]) && HASONEVALUE(ref_segment[segment_id]), AVERAGE(case_profile_prediction[dp_kpa]) + AVERAGE(case_profile_prediction[dp_band_kpa]))
+		formatString: #,0
+
+	/// The predicted drop minus the half-width of its empirical error band.
+	measure 'Predicted drop, band lower (kPa)' = IF(HASONEVALUE(study[study_id]) && HASONEVALUE(plan_candidate[plan_id]) && HASONEVALUE(ref_segment[segment_id]), AVERAGE(case_profile_prediction[dp_kpa]) - AVERAGE(case_profile_prediction[dp_band_kpa]))
+		formatString: #,0
+
+	/// Predicted temperature at the outlet of one directed segment. Needs one study, one plan and one segment.
+	measure 'Predicted outlet temperature (degC)' = IF(HASONEVALUE(study[study_id]) && HASONEVALUE(plan_candidate[plan_id]) && HASONEVALUE(ref_segment[segment_id]), AVERAGE(case_profile_prediction[temperature_c]))
+		formatString: 0.0
+
+	/// The predicted outlet temperature plus the half-width of its empirical error band.
+	measure 'Predicted temperature, band upper (degC)' = IF(HASONEVALUE(study[study_id]) && HASONEVALUE(plan_candidate[plan_id]) && HASONEVALUE(ref_segment[segment_id]), AVERAGE(case_profile_prediction[temperature_c]) + AVERAGE(case_profile_prediction[temperature_band_c]))
+		formatString: 0.0
+
+	/// The predicted outlet temperature minus the half-width of its empirical error band.
+	measure 'Predicted temperature, band lower (degC)' = IF(HASONEVALUE(study[study_id]) && HASONEVALUE(plan_candidate[plan_id]) && HASONEVALUE(ref_segment[segment_id]), AVERAGE(case_profile_prediction[temperature_c]) - AVERAGE(case_profile_prediction[temperature_band_c]))
+		formatString: 0.0
+
+	/// The study
+	column study_id
+		dataType: string
+		isHidden
+		sourceColumn: study_id
+		summarizeBy: none
+
+	/// The candidate plan
+	column plan_id
+		dataType: string
+		isHidden
+		sourceColumn: plan_id
+		summarizeBy: none
+
+	/// Interval of the window, 0 first
+	column interval_index
+		dataType: int64
+		isHidden
+		sourceColumn: interval_index
+		summarizeBy: none
+
+	/// The directed segment
+	column segment_id
+		dataType: string
+		isHidden
+		sourceColumn: segment_id
+		summarizeBy: none
+
+	/// Predicted signed pressure drop on the segment, a differential Unit: kPa. Orientation: upstream minus downstream on the directed segment.
+	column dp_kpa
+		dataType: double
+		sourceColumn: dp_kpa
+		summarizeBy: none
+
+	/// Predicted temperature at the segment outlet Unit: degC. Orientation: at the outlet of the directed segment.
+	column temperature_c
+		dataType: double
+		sourceColumn: temperature_c
+		summarizeBy: none
+
+	/// Half-width of the error band of the drop Unit: kPa. Orientation: half-width, to both sides of the prediction.
+	column dp_band_kpa
+		dataType: double
+		sourceColumn: dp_band_kpa
+		summarizeBy: none
+
+	/// Half-width of the error band of the temperature Unit: degC. Orientation: half-width, to both sides of the prediction.
+	column temperature_band_c
+		dataType: double
+		sourceColumn: temperature_band_c
+		summarizeBy: none
+
+	partition case_profile_prediction = entity
+		mode: directLake
+		source
+			entityName: case_profile_prediction
+			schemaName: dbo
+			expressionSource: DatabaseQuery

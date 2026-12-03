@@ -1,0 +1,34 @@
+/// How the screen's verdicts stand against reference data, for held-out families and for replays. Grain: one row for each scope, metric. Evidence class: measured against synthetic reference simulation (stand-in generator).
+table agreement_metric
+	sourceLineageTag: [dbo].[agreement_metric]
+
+	/// test, challenge or study replays
+	column scope
+		dataType: string
+		sourceColumn: scope
+		summarizeBy: none
+
+	/// What is counted
+	column metric
+		dataType: string
+		sourceColumn: metric
+		summarizeBy: none
+
+	/// The count or share
+	column value
+		dataType: double
+		sourceColumn: value
+		summarizeBy: none
+
+	/// How to read it
+	column detail
+		dataType: string
+		sourceColumn: detail
+		summarizeBy: none
+
+	partition agreement_metric = entity
+		mode: directLake
+		source
+			entityName: agreement_metric
+			schemaName: dbo
+			expressionSource: DatabaseQuery

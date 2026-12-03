@@ -1,0 +1,34 @@
+/// The price of electricity in each interval of each tariff. Grain: one row for each tariff_id, interval_index. Evidence class: invented assumption.
+table ref_tariff_interval
+	sourceLineageTag: [dbo].[ref_tariff_interval]
+
+	/// The tariff
+	column tariff_id
+		dataType: string
+		sourceColumn: tariff_id
+		summarizeBy: none
+
+	/// Interval of the window, 0 first
+	column interval_index
+		dataType: int64
+		sourceColumn: interval_index
+		summarizeBy: none
+
+	/// Start of the interval as hh:mm into the window
+	column interval_label
+		dataType: string
+		sourceColumn: interval_label
+		summarizeBy: none
+
+	/// Price of electricity in the interval Unit: CU/kWh.
+	column cu_per_kwh
+		dataType: double
+		sourceColumn: cu_per_kwh
+		summarizeBy: none
+
+	partition ref_tariff_interval = entity
+		mode: directLake
+		source
+			entityName: ref_tariff_interval
+			schemaName: dbo
+			expressionSource: DatabaseQuery

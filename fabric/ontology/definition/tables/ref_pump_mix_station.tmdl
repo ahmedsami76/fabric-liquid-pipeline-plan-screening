@@ -1,0 +1,35 @@
+table ref_pump_mix_station
+	lineageTag: 8141f4a2-fc47-51f9-8834-94ef2290c402
+
+	column pump_mix_id
+		dataType: string
+		lineageTag: 364832e4-1563-52a2-aa33-57c85eecda3d
+		sourceColumn: pump_mix_id
+
+	column station_id
+		dataType: string
+		lineageTag: b9318c1c-a2f8-56ed-a34d-aaacd29646a5
+		sourceColumn: station_id
+
+	column units_running
+		dataType: int64
+		lineageTag: 777fe095-66ce-5096-a2a9-cb4aa2c7f3a7
+		sourceColumn: units_running
+
+	partition ref_pump_mix_station = entity
+		mode: directLake
+		source
+			entityName: ref_pump_mix_station
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

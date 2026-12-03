@@ -1,0 +1,125 @@
+/// What a study concluded: a shortlist or no feasible shortlist, with its counts and the trade its higher-margin alternative makes.
+entity StudyOutcome
+	lineageTag: 4acef2ea-d074-53a5-98a5-f1d98c62cc6a
+	backingTable: study_summary
+	keyProperty: studyId
+
+	property studyId
+		dataType: string
+		lineageTag: aeb0ad0a-5488-5fe7-b7f0-15edc5fedfe2
+		backingConfiguration
+			valueColumn: study_summary.study_id
+
+	property outcome
+		dataType: string
+		lineageTag: 49ce52a6-b84b-59e5-8c3b-7dcd8800ecc0
+		backingConfiguration
+			valueColumn: study_summary.outcome
+
+	property outcomeDetail
+		dataType: string
+		lineageTag: b587edbe-1e1a-5d0c-a5fc-65c1ad37afb4
+		backingConfiguration
+			valueColumn: study_summary.outcome_detail
+
+	property coverage
+		dataType: string
+		lineageTag: 8bf44899-1450-5d8b-9169-5309539838bf
+		backingConfiguration
+			valueColumn: study_summary.coverage
+
+	property coverageNote
+		dataType: string
+		lineageTag: 378803d7-09a8-512a-a1e5-1023b463fa17
+		backingConfiguration
+			valueColumn: study_summary.coverage_note
+
+	property candidates
+		dataType: int64
+		lineageTag: af410157-c9eb-595a-a4bc-1b4edc1eddf1
+		backingConfiguration
+			valueColumn: study_summary.candidates
+
+	property eligible
+		dataType: int64
+		lineageTag: ddef304f-144f-5702-a0b6-d83c5d1bd552
+		backingConfiguration
+			valueColumn: study_summary.eligible
+
+	property flagged
+		dataType: int64
+		lineageTag: a66fbd00-06d7-5751-88d6-805fb301caa5
+		backingConfiguration
+			valueColumn: study_summary.flagged
+
+	property rejected
+		dataType: int64
+		lineageTag: a51338a8-7c5f-5007-b1f4-f78c3ed162ee
+		backingConfiguration
+			valueColumn: study_summary.rejected
+
+	property lowestCostPlanId
+		dataType: string
+		lineageTag: a56ea07b-81c6-58a6-a605-da24a8fbfb54
+		backingConfiguration
+			valueColumn: study_summary.lowest_cost_plan_id
+
+	property lowestCostCu
+		dataType: double
+		lineageTag: f7397e27-8c05-501d-9e5b-0b835894c721
+		backingConfiguration
+			valueColumn: study_summary.lowest_cost_cu
+
+	property tiedPlanIds
+		dataType: string
+		lineageTag: 9d9748bb-2382-58b9-9ed9-c41dcc7a002f
+		backingConfiguration
+			valueColumn: study_summary.tied_plan_ids
+
+	property higherMarginPlanId
+		dataType: string
+		lineageTag: 771de128-8f8e-5efe-b9f4-069669c25f87
+		backingConfiguration
+			valueColumn: study_summary.higher_margin_plan_id
+
+	property marginGained
+		dataType: string
+		lineageTag: 1343c91b-dbdc-520c-8a95-84853c529bf8
+		backingConfiguration
+			valueColumn: study_summary.margin_gained
+
+	property marginTraded
+		dataType: string
+		lineageTag: 7c9a97ec-c898-5688-b96e-8ae0a932818a
+		backingConfiguration
+			valueColumn: study_summary.margin_traded
+
+	property referenceStatus
+		dataType: string
+		lineageTag: 4032c3f1-e048-51be-acac-801039de930a
+		backingConfiguration
+			valueColumn: study_summary.reference_status
+
+	property referenceReason
+		dataType: string
+		lineageTag: 73e2dba5-b67b-5048-a7c9-13a35ebbfb48
+		backingConfiguration
+			valueColumn: study_summary.reference_reason
+
+	property deltaSuppressedReason
+		dataType: string
+		lineageTag: 3e999b84-4615-5d34-804a-15a811870433
+		backingConfiguration
+			valueColumn: study_summary.delta_suppressed_reason
+
+	property queuedForCheck
+		dataType: int64
+		lineageTag: 2c1b93ed-9408-5f08-bc39-888679f02b16
+		backingConfiguration
+			valueColumn: study_summary.queued_for_check
+
+	property estimator
+		dataType: string
+		lineageTag: 7894f010-a7c5-544e-9e4c-44ebd01423f2
+		backingConfiguration
+			valueColumn: study_summary.estimator

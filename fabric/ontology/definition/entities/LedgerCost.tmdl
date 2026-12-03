@@ -1,0 +1,83 @@
+/// What the interval ledger gives one candidate in one study: delivery, electricity, DRA and cost, priced once whichever estimator or replay judged it. Modeled spend, not booked savings.
+entity LedgerCost
+	lineageTag: d465a9a0-c40d-5d82-9e1b-d776fa05bf5d
+	backingTable: case_cost
+	keyProperty: studyCaseId
+
+	property studyCaseId
+		dataType: string
+		lineageTag: 75e05001-108d-5d71-a33f-464e970dd7b1
+		backingConfiguration
+			valueColumn: case_cost.study_case_id
+
+	property costSource
+		dataType: string
+		lineageTag: 0e786798-da15-5385-972f-5e45f5f8cb79
+		backingConfiguration
+			valueColumn: case_cost.cost_source
+
+	property deliveredM3
+		dataType: double
+		lineageTag: 3ce2d7f6-0ac9-5118-bc26-4e7f8e0943ac
+		backingConfiguration
+			valueColumn: case_cost.delivered_m3
+
+	property targetM3
+		dataType: double
+		lineageTag: b2941a12-b664-5c55-9b79-2e32de15d276
+		backingConfiguration
+			valueColumn: case_cost.target_m3
+
+	property deliveryMet
+		dataType: boolean
+		lineageTag: c9d69041-389c-581b-9411-2212db637f64
+		backingConfiguration
+			valueColumn: case_cost.delivery_met
+
+	property hoursToTarget
+		dataType: double
+		lineageTag: 3334ef71-2949-5b66-ad6c-7537db8a898c
+		backingConfiguration
+			valueColumn: case_cost.hours_to_target
+
+	property throughputM3h
+		dataType: double
+		lineageTag: ac57f81d-32e4-5518-963f-3be18ef5f43a
+		backingConfiguration
+			valueColumn: case_cost.throughput_m3h
+
+	property electricityKwh
+		dataType: double
+		lineageTag: d12027a3-8fcc-52d6-b360-0290ac5a1504
+		backingConfiguration
+			valueColumn: case_cost.electricity_kwh
+
+	property electricityCu
+		dataType: double
+		lineageTag: 84030462-27a6-5100-b13f-45d1e2c5bbf1
+		backingConfiguration
+			valueColumn: case_cost.electricity_cu
+
+	property draLitres
+		dataType: double
+		lineageTag: 0db6fbc2-e3db-52fd-9c22-a5cb5394a886
+		backingConfiguration
+			valueColumn: case_cost.dra_litres
+
+	property draCu
+		dataType: double
+		lineageTag: 6eb2d06e-57db-5451-bce4-5d44a83b0e38
+		backingConfiguration
+			valueColumn: case_cost.dra_cu
+
+	property totalVariableCostCu
+		dataType: double
+		lineageTag: 756f0f81-e22a-5e38-9e1f-2bb92aa5ce00
+		backingConfiguration
+			valueColumn: case_cost.total_variable_cost_cu
+
+	property cuPerM3
+		dataType: double
+		lineageTag: d5701161-79dd-50d9-8c2a-56b9c76164b1
+		backingConfiguration
+			valueColumn: case_cost.cu_per_m3

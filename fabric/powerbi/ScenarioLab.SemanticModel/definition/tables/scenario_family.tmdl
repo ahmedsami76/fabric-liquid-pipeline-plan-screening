@@ -1,0 +1,94 @@
+/// One independent scenario: liquid, ground and load conditions. A family stays whole in one split. Grain: one row for each family_id. Evidence class: invented assumption.
+table scenario_family
+	sourceLineageTag: [dbo].[scenario_family]
+
+	/// Identifier of the family
+	column family_id
+		dataType: string
+		sourceColumn: family_id
+		summarizeBy: none
+
+	/// Its season
+	column season_id
+		dataType: string
+		sourceColumn: season_id
+		summarizeBy: none
+
+	/// low, medium or high; marked below- or above- when outside all three
+	column load_band
+		dataType: string
+		sourceColumn: load_band
+		summarizeBy: none
+
+	/// Volume to deliver in the window Unit: m3.
+	column target_volume_m3
+		dataType: double
+		sourceColumn: target_volume_m3
+		summarizeBy: none
+
+	/// Ground temperature Unit: degC.
+	column ground_temp_c
+		dataType: double
+		sourceColumn: ground_temp_c
+		summarizeBy: none
+
+	/// Liquid temperature entering the line Unit: degC.
+	column inlet_temp_c
+		dataType: double
+		sourceColumn: inlet_temp_c
+		summarizeBy: none
+
+	/// Kinematic viscosity of the liquid at 15 degC Unit: cSt.
+	column viscosity_cst_15c
+		dataType: double
+		sourceColumn: viscosity_cst_15c
+		summarizeBy: none
+
+	/// Density of the liquid Unit: kg/m3.
+	column density_kg_m3
+		dataType: double
+		sourceColumn: density_kg_m3
+		summarizeBy: none
+
+	/// train, tune, calibrate, test, challenge or study
+	column split
+		dataType: string
+		sourceColumn: split
+		summarizeBy: none
+
+	/// pool (drawn from the seed) or study (written out in the configuration)
+	column purpose
+		dataType: string
+		sourceColumn: purpose
+		summarizeBy: none
+
+	/// How many times each of its cases is generated with fresh noise
+	column replicates
+		dataType: int64
+		sourceColumn: replicates
+		summarizeBy: none
+
+	/// Station with a planned pump outage as a scenario input; empty when there is none
+	column outage_station_id
+		dataType: string
+		sourceColumn: outage_station_id
+		summarizeBy: none
+
+	/// Units out at that station
+	column outage_units
+		dataType: int64
+		sourceColumn: outage_units
+		summarizeBy: none
+
+	/// The casebook it belongs to
+	column casebook_version
+		dataType: string
+		sourceColumn: casebook_version
+		summarizeBy: none
+
+	partition scenario_family = entity
+		mode: directLake
+		source
+			entityName: scenario_family
+			schemaName: dbo
+			expressionSource: DatabaseQuery

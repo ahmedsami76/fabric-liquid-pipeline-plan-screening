@@ -1,0 +1,26 @@
+{
+  "schema": "scenario-lab-event/2 (invented)",
+  "note": "An invented event schema. No source produces it, and nothing in the package reads it.",
+  "event": {
+    "messageType": "segmentReading",
+    "schemaVersion": "2.0",
+    "lineId": "L-01",
+    "segmentId": "SEG-1",
+    "timestamp": "2026-12-16T15:00:00.000Z",
+    "seq": 0,
+    "data": {
+      "flowM3h": 2000.0,
+      "dpKpa": 2650.0,
+      "dpOrientation": "upstream_minus_downstream",
+      "outletTemperatureC": 29.1,
+      "source": "invented example"
+    }
+  },
+  "fields": {
+    "segmentId": "a directed segment of the fictional line",
+    "dpKpa": "signed pressure drop on the segment, kPa of differential",
+    "dpOrientation": "always upstream_minus_downstream; a reading the other way round would be refused, never flipped",
+    "outletTemperatureC": "temperature at the segment outlet, degrees C",
+    "not_in_the_schema": "any absolute or gauge pressure, any setting, any command"
+  }
+}

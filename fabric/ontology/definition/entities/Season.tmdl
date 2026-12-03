@@ -1,0 +1,17 @@
+/// A season of the casebook.
+entity Season
+	lineageTag: 85b43d04-86e1-50df-a7d3-973cf8c5b0f7
+	backingTable: ref_season
+	keyProperty: seasonId
+
+	property seasonId
+		dataType: string
+		lineageTag: af5fed2b-7a3e-55a1-954f-323ace5ce26e
+		backingConfiguration
+			valueColumn: ref_season.season_id
+
+	property seasonLabel
+		dataType: string
+		lineageTag: 8fa6a60d-e638-5f67-96fc-aa06060ad01d
+		backingConfiguration
+			valueColumn: ref_season.season_label

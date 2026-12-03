@@ -1,0 +1,34 @@
+/// Pump-mix classes: abstract study labels for how many units run. Not a setting for any station. Grain: one row for each pump_mix_id. Evidence class: invented assumption.
+table ref_pump_mix
+	sourceLineageTag: [dbo].[ref_pump_mix]
+
+	/// Identifier of the class
+	column pump_mix_id
+		dataType: string
+		sourceColumn: pump_mix_id
+		summarizeBy: none
+
+	/// Display name
+	column pump_mix_label
+		dataType: string
+		sourceColumn: pump_mix_label
+		summarizeBy: none
+
+	/// Units running along the whole line
+	column units_running_total
+		dataType: int64
+		sourceColumn: units_running_total
+		summarizeBy: none
+
+	/// The largest flow the class is taken to deliver Unit: m3/h.
+	column rated_flow_m3h
+		dataType: double
+		sourceColumn: rated_flow_m3h
+		summarizeBy: none
+
+	partition ref_pump_mix = entity
+		mode: directLake
+		source
+			entityName: ref_pump_mix
+			schemaName: dbo
+			expressionSource: DatabaseQuery

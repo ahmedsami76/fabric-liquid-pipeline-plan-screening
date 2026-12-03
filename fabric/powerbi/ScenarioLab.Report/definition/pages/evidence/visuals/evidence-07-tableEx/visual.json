@@ -1,0 +1,241 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "evidence-07-tableEx",
+  "position": {
+    "x": 24,
+    "y": 450,
+    "z": 7000,
+    "width": 1232,
+    "height": 120,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "study_id"
+                }
+              },
+              "queryRef": "case_screening.study_id",
+              "nativeQueryRef": "study_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "plan_id"
+                }
+              },
+              "queryRef": "case_screening.plan_id",
+              "nativeQueryRef": "plan_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "case_screening.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "screened_status"
+                }
+              },
+              "queryRef": "case_screening.screened_status",
+              "nativeQueryRef": "screened_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "reason_text"
+                }
+              },
+              "queryRef": "case_screening.reason_text",
+              "nativeQueryRef": "reason_text"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "coverage"
+                }
+              },
+              "queryRef": "case_screening.coverage",
+              "nativeQueryRef": "coverage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "drop_headroom_kpa"
+                }
+              },
+              "queryRef": "case_screening.drop_headroom_kpa",
+              "nativeQueryRef": "drop_headroom_kpa"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "drop_segment_id"
+                }
+              },
+              "queryRef": "case_screening.drop_segment_id",
+              "nativeQueryRef": "drop_segment_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "drop_interval"
+                }
+              },
+              "queryRef": "case_screening.drop_interval",
+              "nativeQueryRef": "drop_interval"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "temperature_headroom_c"
+                }
+              },
+              "queryRef": "case_screening.temperature_headroom_c",
+              "nativeQueryRef": "temperature_headroom_c"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "temperature_edge"
+                }
+              },
+              "queryRef": "case_screening.temperature_edge",
+              "nativeQueryRef": "temperature_edge"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "temperature_segment_id"
+                }
+              },
+              "queryRef": "case_screening.temperature_segment_id",
+              "nativeQueryRef": "temperature_segment_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "temperature_interval"
+                }
+              },
+              "queryRef": "case_screening.temperature_interval",
+              "nativeQueryRef": "temperature_interval"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Screening'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: status, reason, coverage and the two headrooms of the candidate, each with its segment and interval'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

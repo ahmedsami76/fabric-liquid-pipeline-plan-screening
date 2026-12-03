@@ -1,0 +1,283 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "model-03-tableEx",
+  "position": {
+    "x": 24,
+    "y": 236,
+    "z": 3000,
+    "width": 1232,
+    "height": 240,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "estimator"
+                }
+              },
+              "queryRef": "model_metric.estimator",
+              "nativeQueryRef": "estimator"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "split"
+                }
+              },
+              "queryRef": "model_metric.split",
+              "nativeQueryRef": "split"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "slice_type"
+                }
+              },
+              "queryRef": "model_metric.slice_type",
+              "nativeQueryRef": "slice_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "slice"
+                }
+              },
+              "queryRef": "model_metric.slice",
+              "nativeQueryRef": "slice"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "quantity"
+                }
+              },
+              "queryRef": "model_metric.quantity",
+              "nativeQueryRef": "quantity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "unit"
+                }
+              },
+              "queryRef": "model_metric.unit",
+              "nativeQueryRef": "unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "families"
+                }
+              },
+              "queryRef": "model_metric.families",
+              "nativeQueryRef": "families"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "cases"
+                }
+              },
+              "queryRef": "model_metric.cases",
+              "nativeQueryRef": "cases"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "profile_rows"
+                }
+              },
+              "queryRef": "model_metric.profile_rows",
+              "nativeQueryRef": "profile_rows"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "mae"
+                }
+              },
+              "queryRef": "model_metric.mae",
+              "nativeQueryRef": "mae"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "rmse"
+                }
+              },
+              "queryRef": "model_metric.rmse",
+              "nativeQueryRef": "rmse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "p95_abs_error"
+                }
+              },
+              "queryRef": "model_metric.p95_abs_error",
+              "nativeQueryRef": "p95_abs_error"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "max_abs_error"
+                }
+              },
+              "queryRef": "model_metric.max_abs_error",
+              "nativeQueryRef": "max_abs_error"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "bias"
+                }
+              },
+              "queryRef": "model_metric.bias",
+              "nativeQueryRef": "bias"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "r2"
+                }
+              },
+              "queryRef": "model_metric.r2",
+              "nativeQueryRef": "r2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metric"
+                    }
+                  },
+                  "Property": "band_coverage_observed"
+                }
+              },
+              "queryRef": "model_metric.band_coverage_observed",
+              "nativeQueryRef": "band_coverage_observed"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Held-out error'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: error measures, bias and band coverage by estimator, partition, slice and quantity, with family, case and row counts'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

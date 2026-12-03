@@ -1,0 +1,103 @@
+relationship rel_station_line
+	fromColumn: ref_station.line_id
+	toColumn: ref_line.line_id
+
+relationship rel_pump_station
+	fromColumn: ref_pump_unit.station_id
+	toColumn: ref_station.station_id
+
+relationship rel_segment_line
+	fromColumn: ref_segment.line_id
+	toColumn: ref_line.line_id
+
+relationship rel_segment_from
+	fromColumn: ref_segment.from_station_id
+	toColumn: ref_station.station_id
+
+relationship rel_segment_to
+	fromColumn: ref_segment.to_station_id
+	toColumn: ref_station.station_id
+
+relationship rel_criterion_segment
+	fromColumn: ref_study_criterion.segment_id
+	toColumn: ref_segment.segment_id
+
+relationship rel_family_season
+	fromColumn: scenario_family.season_id
+	toColumn: ref_season.season_id
+
+relationship rel_tariff_season
+	fromColumn: ref_tariff.season_id
+	toColumn: ref_season.season_id
+
+relationship rel_plan_mix
+	fromColumn: plan_candidate.pump_mix_id
+	toColumn: ref_pump_mix.pump_mix_id
+
+relationship rel_plan_dra
+	fromColumn: plan_candidate.dra_id
+	toColumn: ref_dra_class.dra_id
+
+relationship rel_plan_profile
+	fromColumn: plan_candidate.profile_id
+	toColumn: ref_delivery_profile.profile_id
+
+relationship rel_mix_station_mix
+	fromColumn: ref_pump_mix_station.pump_mix_id
+	toColumn: ref_pump_mix.pump_mix_id
+
+relationship rel_mix_station_station
+	fromColumn: ref_pump_mix_station.station_id
+	toColumn: ref_station.station_id
+
+relationship rel_study_family
+	fromColumn: study.family_id
+	toColumn: scenario_family.family_id
+
+relationship rel_study_tariff
+	fromColumn: study.tariff_id
+	toColumn: ref_tariff.tariff_id
+
+relationship rel_study_reference
+	fromColumn: study.reference_plan_id
+	toColumn: plan_candidate.plan_id
+
+relationship rel_outcome_study
+	fromColumn: study_summary.study_id
+	toColumn: study.study_id
+
+relationship rel_candidate_study
+	fromColumn: study_ranking.study_id
+	toColumn: study.study_id
+
+relationship rel_candidate_plan
+	fromColumn: study_ranking.plan_id
+	toColumn: plan_candidate.plan_id
+
+relationship rel_cost_candidate
+	fromColumn: case_cost.study_case_id
+	toColumn: study_ranking.study_case_id
+
+relationship rel_screening_candidate
+	fromColumn: case_screening.study_case_id
+	toColumn: study_ranking.study_case_id
+
+relationship rel_screening_drop_segment
+	fromColumn: case_screening.drop_segment_id
+	toColumn: ref_segment.segment_id
+
+relationship rel_screening_temperature_segment
+	fromColumn: case_screening.temperature_segment_id
+	toColumn: ref_segment.segment_id
+
+relationship rel_screening_model
+	fromColumn: case_screening.model_version_id
+	toColumn: model_version.model_version_id
+
+relationship rel_evidence_candidate
+	fromColumn: case_evidence.study_case_id
+	toColumn: study_ranking.study_case_id
+
+relationship rel_unknown_contract
+	fromColumn: import_unknown.adapter
+	toColumn: adapter_status.adapter

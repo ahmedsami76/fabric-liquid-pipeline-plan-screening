@@ -1,0 +1,46 @@
+/// Wall time of each step of the run that wrote the tables. Computation only. Grain: one row for each step. Evidence class: timing of computation.
+table run_timing
+	sourceLineageTag: [dbo].[run_timing]
+
+	/// The step
+	column step
+		dataType: string
+		sourceColumn: step
+		summarizeBy: none
+
+	/// setup, screening, evidence assembly, shortlist triage or checks of the run
+	column stage
+		dataType: string
+		sourceColumn: stage
+		summarizeBy: none
+
+	/// Wall time Unit: s.
+	column seconds
+		dataType: double
+		sourceColumn: seconds
+		summarizeBy: none
+
+	/// Rows the step handled
+	column rows
+		dataType: int64
+		sourceColumn: rows
+		summarizeBy: none
+
+	/// Where the run happened: local or fabric
+	column environment
+		dataType: string
+		sourceColumn: environment
+		summarizeBy: none
+
+	/// What kind of time this is: measured locally, computation only
+	column timing_label
+		dataType: string
+		sourceColumn: timing_label
+		summarizeBy: none
+
+	partition run_timing = entity
+		mode: directLake
+		source
+			entityName: run_timing
+			schemaName: dbo
+			expressionSource: DatabaseQuery

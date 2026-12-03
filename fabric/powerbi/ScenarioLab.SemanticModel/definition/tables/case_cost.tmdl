@@ -1,0 +1,155 @@
+/// Window totals of every study candidate, priced once from the ledger. One row for each study and plan, whatever screened it. Grain: one row for each study_id, plan_id. Evidence class: ledger estimate from assumptions, priced.
+table case_cost
+	sourceLineageTag: [dbo].[case_cost]
+
+	/// Electricity and DRA from the interval ledger, added once for each study and plan. Leaves out demand and fixed charges, maintenance, labour and every capital cost. The same number whichever estimator or replay judged the plan.
+	measure 'Total variable cost (CU)' = SUM(case_cost[total_variable_cost_cu])
+		formatString: #,0
+
+	/// Sum over intervals of kWh times CU/kWh.
+	measure 'Electricity cost (CU)' = SUM(case_cost[electricity_cu])
+		formatString: #,0
+
+	/// Litres times CU per litre.
+	measure 'DRA cost (CU)' = SUM(case_cost[dra_cu])
+		formatString: #,0
+
+	/// Electricity of the ledger in the window.
+	measure 'Electricity (kWh)' = SUM(case_cost[electricity_kwh])
+		formatString: #,0
+
+	/// DRA of the ledger in the window.
+	measure 'DRA (L)' = SUM(case_cost[dra_litres])
+		formatString: #,0
+
+	/// Volume the ledger delivers in the window.
+	measure 'Delivered volume (m3)' = SUM(case_cost[delivered_m3])
+		formatString: #,0
+
+	/// The delivery promise held fixed, for one candidate.
+	measure 'Target volume (m3)' = IF(HASONEVALUE(case_cost[study_case_id]), MAX(case_cost[target_m3]))
+		formatString: #,0
+
+	/// Delivered volume over the window, for one candidate.
+	measure 'Throughput (m3/h)' = IF(HASONEVALUE(case_cost[study_case_id]), MAX(case_cost[throughput_m3h]))
+		formatString: #,0
+
+	/// When the cumulative delivery first reaches the target less the tolerance. Blank when it never does.
+	measure 'Hours to target (h)' = IF(HASONEVALUE(case_cost[study_case_id]), MAX(case_cost[hours_to_target]))
+		formatString: 0.0
+
+	/// Total variable cost divided by delivered volume, for one candidate, and only when the delivery promise is met.
+	measure 'Cost per m3 (CU/m3)' = IF(HASONEVALUE(case_cost[study_case_id]), MAX(case_cost[cu_per_m3]))
+		formatString: 0.0000
+
+	/// study_id and plan_id joined by a bar
+	column study_case_id
+		dataType: string
+		isHidden
+		sourceColumn: study_case_id
+		summarizeBy: none
+
+	/// The study
+	column study_id
+		dataType: string
+		isHidden
+		sourceColumn: study_id
+		summarizeBy: none
+
+	/// The candidate plan
+	column plan_id
+		dataType: string
+		isHidden
+		sourceColumn: plan_id
+		summarizeBy: none
+
+	/// The tariff of the study
+	column tariff_id
+		dataType: string
+		sourceColumn: tariff_id
+		summarizeBy: none
+
+	/// Where the quantities come from: ledger estimate from assumptions
+	column cost_source
+		dataType: string
+		sourceColumn: cost_source
+		summarizeBy: none
+
+	/// Electricity over the window Unit: kWh.
+	column electricity_kwh
+		dataType: double
+		sourceColumn: electricity_kwh
+		summarizeBy: none
+
+	/// Its modeled cost Unit: CU.
+	column electricity_cu
+		dataType: double
+		sourceColumn: electricity_cu
+		summarizeBy: none
+
+	/// DRA over the window Unit: L.
+	column dra_litres
+		dataType: double
+		sourceColumn: dra_litres
+		summarizeBy: none
+
+	/// Its modeled cost Unit: CU.
+	column dra_cu
+		dataType: double
+		sourceColumn: dra_cu
+		summarizeBy: none
+
+	/// Electricity and DRA added once. Modeled spend, not a booked saving Unit: CU.
+	column total_variable_cost_cu
+		dataType: double
+		sourceColumn: total_variable_cost_cu
+		summarizeBy: none
+
+	/// Volume delivered over the window Unit: m3.
+	column delivered_m3
+		dataType: double
+		sourceColumn: delivered_m3
+		summarizeBy: none
+
+	/// The promised volume Unit: m3.
+	column target_m3
+		dataType: double
+		sourceColumn: target_m3
+		summarizeBy: none
+
+	/// Whether the delivery is within the declared tolerance of the target
+	column delivery_met
+		dataType: boolean
+		sourceColumn: delivery_met
+		summarizeBy: none
+
+	/// Total divided by delivered volume; empty when the promise is not met Unit: CU/m3.
+	column cu_per_m3
+		dataType: double
+		sourceColumn: cu_per_m3
+		summarizeBy: none
+
+	/// The promised window Unit: h.
+	column window_hours
+		dataType: double
+		sourceColumn: window_hours
+		summarizeBy: none
+
+	/// Time at which the cumulative delivery reaches the target less the tolerance; empty when it never does Unit: h.
+	column hours_to_target
+		dataType: double
+		sourceColumn: hours_to_target
+		summarizeBy: none
+
+	/// Delivered volume divided by the window Unit: m3/h.
+	column throughput_m3h
+		dataType: double
+		sourceColumn: throughput_m3h
+		summarizeBy: none
+
+	partition case_cost = entity
+		mode: directLake
+		source
+			entityName: case_cost
+			schemaName: dbo
+			expressionSource: DatabaseQuery

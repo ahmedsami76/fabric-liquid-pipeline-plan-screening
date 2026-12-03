@@ -1,0 +1,41 @@
+/// One comparison: a scenario family, a tariff and the declared same-season reference plan. The delivery promise is held fixed.
+entity Study
+	lineageTag: 20cdbf1f-954a-5b10-bc4f-28c998c9d60c
+	backingTable: study
+	keyProperty: studyId
+
+	property studyId
+		dataType: string
+		lineageTag: 32719f80-8667-56a1-b68c-0dceab667f0d
+		backingConfiguration
+			valueColumn: study.study_id
+
+	property studyTitle
+		dataType: string
+		lineageTag: 75f7072d-9917-5c28-85d9-80cab7acf34e
+		backingConfiguration
+			valueColumn: study.study_title
+
+	property purpose
+		dataType: string
+		lineageTag: 5b560af6-2f88-574e-acb3-37cc98db2e9b
+		backingConfiguration
+			valueColumn: study.purpose
+
+	property storyStep
+		dataType: string
+		lineageTag: d2d86f59-3d8d-5f75-ae87-ca9861db782e
+		backingConfiguration
+			valueColumn: study.story_step
+
+	property targetVolumeM3
+		dataType: double
+		lineageTag: f6473f32-452e-5f58-915d-b22effdf6c0a
+		backingConfiguration
+			valueColumn: study.target_volume_m3
+
+	property loadBand
+		dataType: string
+		lineageTag: a6000ed4-a393-5aca-98b4-49234e5ac456
+		backingConfiguration
+			valueColumn: study.load_band

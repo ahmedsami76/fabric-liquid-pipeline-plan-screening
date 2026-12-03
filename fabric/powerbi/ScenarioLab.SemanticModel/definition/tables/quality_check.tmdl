@@ -1,0 +1,44 @@
+/// Checks the run makes on its own outputs. A failed check is written down, not hidden. Grain: one row for each check_id. Evidence class: record of the run.
+table quality_check
+	sourceLineageTag: [dbo].[quality_check]
+
+	/// Checks of the run on its own outputs that did not pass.
+	measure 'Checks failed' = CALCULATE(COUNTROWS(quality_check), quality_check[passed] = FALSE()) + 0
+		formatString: #,0
+
+	/// Identifier of the check
+	column check_id
+		dataType: string
+		sourceColumn: check_id
+		summarizeBy: none
+
+	/// splits, units, accounting, ranking, evidence or contracts
+	column area
+		dataType: string
+		sourceColumn: area
+		summarizeBy: none
+
+	/// Whether it passed
+	column passed
+		dataType: boolean
+		sourceColumn: passed
+		summarizeBy: none
+
+	/// What was found
+	column observed
+		dataType: string
+		sourceColumn: observed
+		summarizeBy: none
+
+	/// What was required
+	column expected
+		dataType: string
+		sourceColumn: expected
+		summarizeBy: none
+
+	partition quality_check = entity
+		mode: directLake
+		source
+			entityName: quality_check
+			schemaName: dbo
+			expressionSource: DatabaseQuery

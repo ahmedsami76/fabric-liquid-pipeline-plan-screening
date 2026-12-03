@@ -1,0 +1,64 @@
+/// Replay profiles of the candidates a shortlist asked to check. From the stand-in unless a file was supplied. Grain: one row for each study_id, plan_id, interval_index, segment_id. Evidence class: synthetic reference simulation (stand-in generator), unless the source says a file was supplied.
+table replay_profile
+	sourceLineageTag: [dbo].[replay_profile]
+
+	/// Signed drop of a matched replay on one directed segment, upstream minus downstream, kPa of differential.
+	measure 'Replayed segment drop (kPa)' = IF(HASONEVALUE(study[study_id]) && HASONEVALUE(plan_candidate[plan_id]) && HASONEVALUE(ref_segment[segment_id]), AVERAGE(replay_profile[dp_kpa]))
+		formatString: #,0
+
+	/// Outlet temperature of a matched replay on one directed segment.
+	measure 'Replayed outlet temperature (degC)' = IF(HASONEVALUE(study[study_id]) && HASONEVALUE(plan_candidate[plan_id]) && HASONEVALUE(ref_segment[segment_id]), AVERAGE(replay_profile[temperature_c]))
+		formatString: 0.0
+
+	/// The study
+	column study_id
+		dataType: string
+		isHidden
+		sourceColumn: study_id
+		summarizeBy: none
+
+	/// The candidate plan
+	column plan_id
+		dataType: string
+		isHidden
+		sourceColumn: plan_id
+		summarizeBy: none
+
+	/// Interval of the window, 0 first
+	column interval_index
+		dataType: int64
+		isHidden
+		sourceColumn: interval_index
+		summarizeBy: none
+
+	/// The directed segment
+	column segment_id
+		dataType: string
+		isHidden
+		sourceColumn: segment_id
+		summarizeBy: none
+
+	/// Replayed signed pressure drop on the segment, a differential Unit: kPa. Orientation: upstream minus downstream on the directed segment.
+	column dp_kpa
+		dataType: double
+		sourceColumn: dp_kpa
+		summarizeBy: none
+
+	/// Replayed temperature at the segment outlet Unit: degC. Orientation: at the outlet of the directed segment.
+	column temperature_c
+		dataType: double
+		sourceColumn: temperature_c
+		summarizeBy: none
+
+	/// The source class of the replay
+	column source_type
+		dataType: string
+		sourceColumn: source_type
+		summarizeBy: none
+
+	partition replay_profile = entity
+		mode: directLake
+		source
+			entityName: replay_profile
+			schemaName: dbo
+			expressionSource: DatabaseQuery

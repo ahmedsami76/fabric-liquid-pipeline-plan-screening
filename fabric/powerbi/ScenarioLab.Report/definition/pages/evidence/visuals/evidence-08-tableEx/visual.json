@@ -1,0 +1,255 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "evidence-08-tableEx",
+  "position": {
+    "x": 24,
+    "y": 586,
+    "z": 8000,
+    "width": 1232,
+    "height": 118,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "study_id"
+                }
+              },
+              "queryRef": "case_evidence.study_id",
+              "nativeQueryRef": "study_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "plan_id"
+                }
+              },
+              "queryRef": "case_evidence.plan_id",
+              "nativeQueryRef": "plan_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "evidence_level"
+                }
+              },
+              "queryRef": "case_evidence.evidence_level",
+              "nativeQueryRef": "evidence_level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "screened_by"
+                }
+              },
+              "queryRef": "case_evidence.screened_by",
+              "nativeQueryRef": "screened_by"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "replay_status"
+                }
+              },
+              "queryRef": "case_evidence.replay_status",
+              "nativeQueryRef": "replay_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "replay_source_type"
+                }
+              },
+              "queryRef": "case_evidence.replay_source_type",
+              "nativeQueryRef": "replay_source_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "replay_standing"
+                }
+              },
+              "queryRef": "case_evidence.replay_standing",
+              "nativeQueryRef": "replay_standing"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "replay_agrees"
+                }
+              },
+              "queryRef": "case_evidence.replay_agrees",
+              "nativeQueryRef": "replay_agrees"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "max_abs_dp_diff_kpa"
+                }
+              },
+              "queryRef": "case_evidence.max_abs_dp_diff_kpa",
+              "nativeQueryRef": "max_abs_dp_diff_kpa"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "max_abs_temperature_diff_c"
+                }
+              },
+              "queryRef": "case_evidence.max_abs_temperature_diff_c",
+              "nativeQueryRef": "max_abs_temperature_diff_c"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "replay_share_within_band"
+                }
+              },
+              "queryRef": "case_evidence.replay_share_within_band",
+              "nativeQueryRef": "replay_share_within_band"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "solver_check"
+                }
+              },
+              "queryRef": "case_evidence.solver_check",
+              "nativeQueryRef": "solver_check"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "engineer_review"
+                }
+              },
+              "queryRef": "case_evidence.engineer_review",
+              "nativeQueryRef": "engineer_review"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "note"
+                }
+              },
+              "queryRef": "case_evidence.note",
+              "nativeQueryRef": "note"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Evidence'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: evidence class, estimator, replay status and result, and the checks that were not performed'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

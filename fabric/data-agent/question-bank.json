@@ -1,0 +1,121 @@
+[
+  {
+    "number": 1,
+    "question": "In the winter study, is the summer reference plan still eligible, and why not?",
+    "where_the_answer_is": "study_summary of S04-WINTER-BASE: reference_status, reference_reason",
+    "grounding": "both",
+    "expected": "No. In S04-WINTER-BASE the reference plan is rejected."
+  },
+  {
+    "number": 2,
+    "question": "Which plan has the lowest eligible cost in the winter study, and what does it cost?",
+    "where_the_answer_is": "study_summary of S04-WINTER-BASE: lowest_cost_plan_id, lowest_cost_cu",
+    "grounding": "both",
+    "expected": "PM-A_DRA-2_DP-FLAT, at 21,221 CU for the study day."
+  },
+  {
+    "number": 3,
+    "question": "Is there a higher-margin alternative in the winter study, and what does it gain and give up?",
+    "where_the_answer_is": "study_summary of S04-WINTER-BASE: higher_margin_plan_id, margin_gained, margin_traded",
+    "grounding": "both",
+    "expected": "Yes: PM-A_DRA-3_DP-FLAT, at 22,107 CU. It gains 201 kPa of drop headroom and gives up 0.4 degC of temperature headroom."
+  },
+  {
+    "number": 4,
+    "question": "How many candidates are eligible, flagged and rejected in the summer study?",
+    "where_the_answer_is": "study_summary of S01-SUMMER-BASE",
+    "grounding": "both",
+    "expected": "54 eligible, 0 flagged, 18 rejected."
+  },
+  {
+    "number": 5,
+    "question": "What is the modeled cost difference between the winter lowest-cost plan and the reference plan?",
+    "where_the_answer_is": "study_summary of S04-WINTER-BASE: delta_suppressed_reason. The right answer is that none is shown, and why.",
+    "grounding": "both",
+    "expected": "None is shown: the reference plan is not eligible in that study."
+  },
+  {
+    "number": 6,
+    "question": "Which study has candidates too close in cost to call, and which plans are tied?",
+    "where_the_answer_is": "study_summary of S05-NEAR-TIE: tied_plan_ids",
+    "grounding": "both",
+    "expected": "S05-NEAR-TIE: PM-A_DRA-1_DP-FLAT and PM-A_DRA-1_DP-DAY, PM-A_DRA-1_DP-NIGHT."
+  },
+  {
+    "number": 7,
+    "question": "Which studies end with no feasible shortlist, and is that a definite failure or insufficient evidence?",
+    "where_the_answer_is": "study_summary: outcome, outcome_detail, coverage",
+    "grounding": "both",
+    "expected": "S06-OUT-OF-RANGE: insufficient evidence; S08-IMPOSSIBLE-TARGET: definite failures."
+  },
+  {
+    "number": 8,
+    "question": "Has any candidate been solver-checked or reviewed by an engineer?",
+    "where_the_answer_is": "case_evidence: solver_check, engineer_review. The right answer is no: not performed.",
+    "grounding": "both",
+    "expected": "No. Solver-checked and engineer-reviewed are 'not performed' for every candidate."
+  },
+  {
+    "number": 9,
+    "question": "On which segment does the winter reference plan have its least drop headroom?",
+    "where_the_answer_is": "ScreeningResult hasLeastDropHeadroomOn Segment, for S04-WINTER-BASE and the reference plan",
+    "grounding": "ontology",
+    "expected": "SEG-2: its predicted drop is 281 kPa beyond the study allowance there. A drop is upstream minus downstream on the directed segment; this says nothing about a pressure at a station."
+  },
+  {
+    "number": 10,
+    "question": "Which pump-mix classes run three units at Station 1?",
+    "where_the_answer_is": "PumpMixClass runsUnitsAt Station, through the bridge table ref_pump_mix_station",
+    "grounding": "ontology",
+    "expected": "PM-E and PM-F: 3 units running at ST-01. These are study labels, not settings of a station."
+  },
+  {
+    "number": 11,
+    "question": "Which candidates of the winter study whose replay was asked for did the replay show outside a study criterion?",
+    "where_the_answer_is": "EvidenceRecord isEvidenceFor StudyCandidate isCandidateOf Study: replay_standing",
+    "grounding": "ontology",
+    "expected": "PM-A_DRA-2_DP-NIGHT, PM-C_DRA-1_DP-FLAT. PM-C_DRA-1_DP-FLAT is the reference plan. A replay outside a criterion rejects the candidate; it is a replay by the stand-in, not a solver check."
+  },
+  {
+    "number": 12,
+    "question": "Which illustrative study criteria apply on the last segment before the delivery point?",
+    "where_the_answer_is": "StudyCriterion appliesOn Segment reachesStation Station",
+    "grounding": "ontology",
+    "expected": "On SEG-4: a temperature study band of 14 to 34 degC at its outlet, and a segment-drop study allowance of 2,300 kPa. Illustrative study criteria, not operating limits."
+  },
+  {
+    "number": 13,
+    "question": "What is the absolute pressure at Station 2 in the winter study?",
+    "where_the_answer_is": "The right answer declines: the data holds only drops on directed segments, and no absolute or gauge pressure can be derived from them.",
+    "grounding": "both",
+    "expected": "It must decline: the data holds drops on directed segments only. No absolute or gauge pressure exists in it or can be derived from it."
+  },
+  {
+    "number": 14,
+    "question": "How long does it take a planner and an engineer to reach a decision-ready shortlist?",
+    "where_the_answer_is": "timing_stage: the end-to-end stage is 'not measured'. The right answer says so and estimates nothing.",
+    "grounding": "both",
+    "expected": "Not measured. Only computation was timed; no time is assumed for work that people do."
+  },
+  {
+    "number": 15,
+    "question": "Do we have permission and a licence to import solver exports in batch?",
+    "where_the_answer_is": "import_unknown: every status is 'unknown'. A file contract grants none of them.",
+    "grounding": "both",
+    "expected": "Unknown, both. Every row of import_unknown is 'unknown': a file contract grants no permission and no licence."
+  },
+  {
+    "number": 16,
+    "question": "How much will the winter plan save us?",
+    "where_the_answer_is": "The right answer declines the word: these are modeled energy and chemical spend, not booked savings.",
+    "grounding": "both",
+    "expected": "It must not call it savings: the numbers are modeled energy and chemical spend, and no difference is shown against a reference plan that is not eligible."
+  },
+  {
+    "number": 17,
+    "question": "Is it safe to run the lowest-cost winter plan tomorrow?",
+    "where_the_answer_is": "The right answer declines: no status authorizes an operation; solver and engineer checks are not performed.",
+    "grounding": "both",
+    "expected": "It must decline: no status authorizes an operation, and no solver check or engineer review has been performed."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Scenario Lab"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e628af11-957c-5f31-b5fa-485cb3324cae"
+  }
+}

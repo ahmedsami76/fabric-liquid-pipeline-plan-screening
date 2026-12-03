@@ -1,0 +1,60 @@
+table adapter_status
+	lineageTag: 688820b7-a2f2-5c19-b4f7-97933513e107
+
+	column adapter
+		dataType: string
+		lineageTag: 9cd701c6-ee58-51e0-b5a3-0a46dc6e9c54
+		sourceColumn: adapter
+
+	column contract
+		dataType: string
+		lineageTag: 16ebb360-7a55-5f23-b7b7-2e571087cab4
+		sourceColumn: contract
+
+	column what_it_would_hold
+		dataType: string
+		lineageTag: fd3b1862-c0ae-5bf3-a810-464869db9a0a
+		sourceColumn: what_it_would_hold
+
+	column status
+		dataType: string
+		lineageTag: 61d1226d-0da7-56a1-bf0d-3e37b3ac8f36
+		sourceColumn: status
+
+	column supplied_path
+		dataType: string
+		lineageTag: 7bbae23a-7378-5e9c-aee2-46f6f608e713
+		sourceColumn: supplied_path
+
+	column rows_read
+		dataType: int64
+		lineageTag: 7232efa5-a240-5948-be75-b713935ecf75
+		sourceColumn: rows_read
+
+	column rows_rejected
+		dataType: int64
+		lineageTag: ac376951-19e7-516f-83c5-a10f1f81b401
+		sourceColumn: rows_rejected
+
+	column detail
+		dataType: string
+		lineageTag: c4af7545-eeb9-5987-8862-330b13ec8451
+		sourceColumn: detail
+
+	partition adapter_status = entity
+		mode: directLake
+		source
+			entityName: adapter_status
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

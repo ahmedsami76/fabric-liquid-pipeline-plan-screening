@@ -1,0 +1,47 @@
+/// The one fictional study line. Every pressure on it is a drop on a directed segment; none is absolute or gauge.
+entity Line
+	lineageTag: e417fe4c-7568-5806-b71d-759a87d6f3f9
+	backingTable: ref_line
+	keyProperty: lineId
+
+	property lineId
+		dataType: string
+		lineageTag: d3424524-d51c-514c-9b7e-a7cf2abd43a6
+		backingConfiguration
+			valueColumn: ref_line.line_id
+
+	property lineName
+		dataType: string
+		lineageTag: 9a89058d-2200-5e37-a501-5dbd0a573853
+		backingConfiguration
+			valueColumn: ref_line.line_name
+
+	property intervalMinutes
+		dataType: int64
+		lineageTag: 585195e6-383b-57e6-9d85-20bc1f710a1c
+		backingConfiguration
+			valueColumn: ref_line.interval_minutes
+
+	property windowHours
+		dataType: double
+		lineageTag: 6f815f99-c507-58f2-b647-ff3ddf3484e4
+		backingConfiguration
+			valueColumn: ref_line.window_hours
+
+	property pressureDropUnit
+		dataType: string
+		lineageTag: 1fc375bc-1441-5983-ae98-0741ea6d9a5a
+		backingConfiguration
+			valueColumn: ref_line.pressure_drop_unit
+
+	property pressureDropOrientation
+		dataType: string
+		lineageTag: 2b159b30-36c6-5b9b-a6eb-80f921edd5c4
+		backingConfiguration
+			valueColumn: ref_line.pressure_drop_orientation
+
+	property currencyUnit
+		dataType: string
+		lineageTag: e604cd0e-4463-52ba-b47e-f244d6437ff6
+		backingConfiguration
+			valueColumn: ref_line.currency_unit

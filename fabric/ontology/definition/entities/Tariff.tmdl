@@ -1,0 +1,35 @@
+/// A synthetic electricity tariff.
+entity Tariff
+	lineageTag: d7a72e21-aba9-5109-bba5-5021597f96b3
+	backingTable: ref_tariff
+	keyProperty: tariffId
+
+	property tariffId
+		dataType: string
+		lineageTag: 33d17514-8938-547a-adcc-77904cd212f5
+		backingConfiguration
+			valueColumn: ref_tariff.tariff_id
+
+	property tariffLabel
+		dataType: string
+		lineageTag: 4f8b1541-8b0a-5734-9e8e-80f2c6185f14
+		backingConfiguration
+			valueColumn: ref_tariff.tariff_label
+
+	property meanCuPerKwh
+		dataType: double
+		lineageTag: 57821bfd-1340-5ef1-894c-b03f2aaaa385
+		backingConfiguration
+			valueColumn: ref_tariff.mean_cu_per_kwh
+
+	property minCuPerKwh
+		dataType: double
+		lineageTag: b86ed423-4650-580b-91d2-efe667962def
+		backingConfiguration
+			valueColumn: ref_tariff.min_cu_per_kwh
+
+	property maxCuPerKwh
+		dataType: double
+		lineageTag: 171da201-fac4-5da2-a838-32f42502ab8f
+		backingConfiguration
+			valueColumn: ref_tariff.max_cu_per_kwh

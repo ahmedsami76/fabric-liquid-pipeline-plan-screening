@@ -1,0 +1,269 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "decision-08-tableEx",
+  "position": {
+    "x": 24,
+    "y": 276,
+    "z": 8000,
+    "width": 1232,
+    "height": 190,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "study_id"
+                }
+              },
+              "queryRef": "study_summary.study_id",
+              "nativeQueryRef": "study_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "outcome"
+                }
+              },
+              "queryRef": "study_summary.outcome",
+              "nativeQueryRef": "outcome"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "outcome_detail"
+                }
+              },
+              "queryRef": "study_summary.outcome_detail",
+              "nativeQueryRef": "outcome_detail"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "coverage"
+                }
+              },
+              "queryRef": "study_summary.coverage",
+              "nativeQueryRef": "coverage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "eligible"
+                }
+              },
+              "queryRef": "study_summary.eligible",
+              "nativeQueryRef": "eligible"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "flagged"
+                }
+              },
+              "queryRef": "study_summary.flagged",
+              "nativeQueryRef": "flagged"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "rejected"
+                }
+              },
+              "queryRef": "study_summary.rejected",
+              "nativeQueryRef": "rejected"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "lowest_cost_plan_id"
+                }
+              },
+              "queryRef": "study_summary.lowest_cost_plan_id",
+              "nativeQueryRef": "lowest_cost_plan_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "lowest_cost_cu"
+                }
+              },
+              "queryRef": "study_summary.lowest_cost_cu",
+              "nativeQueryRef": "lowest_cost_cu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "tied_plan_ids"
+                }
+              },
+              "queryRef": "study_summary.tied_plan_ids",
+              "nativeQueryRef": "tied_plan_ids"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "higher_margin_plan_id"
+                }
+              },
+              "queryRef": "study_summary.higher_margin_plan_id",
+              "nativeQueryRef": "higher_margin_plan_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "margin_gained"
+                }
+              },
+              "queryRef": "study_summary.margin_gained",
+              "nativeQueryRef": "margin_gained"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "margin_traded"
+                }
+              },
+              "queryRef": "study_summary.margin_traded",
+              "nativeQueryRef": "margin_traded"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "reference_status"
+                }
+              },
+              "queryRef": "study_summary.reference_status",
+              "nativeQueryRef": "reference_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_summary"
+                    }
+                  },
+                  "Property": "delta_suppressed_reason"
+                }
+              },
+              "queryRef": "study_summary.delta_suppressed_reason",
+              "nativeQueryRef": "delta_suppressed_reason"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outcome of each study'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: the outcome of each study, its counts, its lowest-cost plan, its higher-margin alternative and its reference plan'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+/// One comparison: a scenario family, a tariff and the declared same-season reference plan. Grain: one row for each study_id. Evidence class: invented assumption.
+table study
+	sourceLineageTag: [dbo].[study]
+
+	/// Identifier of the study
+	column study_id
+		dataType: string
+		sourceColumn: study_id
+		summarizeBy: none
+
+	/// What the study asks
+	column study_title
+		dataType: string
+		sourceColumn: study_title
+		summarizeBy: none
+
+	/// story or edge case
+	column purpose
+		dataType: string
+		sourceColumn: purpose
+		summarizeBy: none
+
+	/// Where it appears in the ten-minute story; empty when it does not
+	column story_step
+		dataType: string
+		sourceColumn: story_step
+		summarizeBy: none
+
+	/// The scenario family
+	column family_id
+		dataType: string
+		sourceColumn: family_id
+		summarizeBy: none
+
+	/// The tariff
+	column tariff_id
+		dataType: string
+		sourceColumn: tariff_id
+		summarizeBy: none
+
+	/// The declared reference plan
+	column reference_plan_id
+		dataType: string
+		sourceColumn: reference_plan_id
+		summarizeBy: none
+
+	/// Season of the family
+	column season_id
+		dataType: string
+		sourceColumn: season_id
+		summarizeBy: none
+
+	/// Load band of the family
+	column load_band
+		dataType: string
+		sourceColumn: load_band
+		summarizeBy: none
+
+	/// The delivery promise that is held fixed Unit: m3.
+	column target_volume_m3
+		dataType: double
+		sourceColumn: target_volume_m3
+		summarizeBy: none
+
+	partition study = entity
+		mode: directLake
+		source
+			entityName: study
+			schemaName: dbo
+			expressionSource: DatabaseQuery

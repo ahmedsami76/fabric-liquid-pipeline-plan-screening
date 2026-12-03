@@ -1,0 +1,17 @@
+/// How the same total volume is spread over the delivery window.
+entity DeliveryProfile
+	lineageTag: eba8ea01-eb5e-5251-82e0-e66153b21000
+	backingTable: ref_delivery_profile
+	keyProperty: profileId
+
+	property profileId
+		dataType: string
+		lineageTag: 597f5bfc-9de9-5c9f-9ad2-fdbc1df24479
+		backingConfiguration
+			valueColumn: ref_delivery_profile.profile_id
+
+	property profileLabel
+		dataType: string
+		lineageTag: 0504813c-d557-5246-af8a-43c320ae4074
+		backingConfiguration
+			valueColumn: ref_delivery_profile.profile_label

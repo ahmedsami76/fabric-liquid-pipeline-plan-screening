@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "evidence-01-textbox",
+  "position": {
+    "x": 24,
+    "y": 16,
+    "z": 1000,
+    "width": 1232,
+    "height": 104,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "One candidate, one directed segment",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Reached by drill-through from a shortlist row, or choose a study, a plan and a segment here. A drop is upstream minus downstream on a directed segment, in kPa of differential; no absolute or gauge pressure is modeled. Engineering: “A band reaching a study edge is a reason for review, not a clearance to operate.” Synthetic casebook. Study criteria are illustrative and are not operating limits. Costs are modeled energy and chemical spend, not booked savings. Solver-checked: not performed. Engineer-reviewed: not performed. No status authorizes an operation. Internal working material. Keep the build and its outputs internal: being able to rehearse it locally is not an authorization to publish or share it, to connect it to a tenant or to operate equipment.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

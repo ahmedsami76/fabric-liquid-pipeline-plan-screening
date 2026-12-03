@@ -1,0 +1,40 @@
+/// Twelve fictional planning periods of thirty study days, for the cost plan. Not calendar months. Grain: one row for each month_id. Evidence class: invented assumption.
+table ref_month
+	sourceLineageTag: [dbo].[ref_month]
+
+	/// Identifier of the period, P01 to P12
+	column month_id
+		dataType: string
+		sourceColumn: month_id
+		summarizeBy: none
+
+	/// 1 to 12
+	column month_number
+		dataType: int64
+		sourceColumn: month_number
+		summarizeBy: none
+
+	/// Display name, such as Period 01
+	column month_label
+		dataType: string
+		sourceColumn: month_label
+		summarizeBy: none
+
+	/// The season assumed for the period
+	column season_id
+		dataType: string
+		sourceColumn: season_id
+		summarizeBy: none
+
+	/// Study days in the period Unit: d.
+	column study_days
+		dataType: int64
+		sourceColumn: study_days
+		summarizeBy: none
+
+	partition ref_month = entity
+		mode: directLake
+		source
+			entityName: ref_month
+			schemaName: dbo
+			expressionSource: DatabaseQuery

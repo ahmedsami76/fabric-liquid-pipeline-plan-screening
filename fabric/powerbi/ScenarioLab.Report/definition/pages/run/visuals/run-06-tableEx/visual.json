@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "run-06-tableEx",
+  "position": {
+    "x": 640,
+    "y": 532,
+    "z": 6000,
+    "width": 616,
+    "height": 172,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "import_unknown"
+                    }
+                  },
+                  "Property": "adapter"
+                }
+              },
+              "queryRef": "import_unknown.adapter",
+              "nativeQueryRef": "adapter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "import_unknown"
+                    }
+                  },
+                  "Property": "question"
+                }
+              },
+              "queryRef": "import_unknown.question",
+              "nativeQueryRef": "question"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "import_unknown"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "import_unknown.status",
+              "nativeQueryRef": "status"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'What is not known about each possible import'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: five separate unknowns for each possible import, all unknown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

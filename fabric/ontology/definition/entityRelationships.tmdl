@@ -1,0 +1,202 @@
+entityRelationship isOnLine
+	lineageTag: c5cf0e92-7aae-52c1-a59e-ac00703b8faa
+	fromEntity: Station
+	toEntity: Line
+
+	backingConfiguration
+		relationship: rel_station_line
+
+entityRelationship isInstalledAt
+	lineageTag: d695a16f-0765-5853-9c0f-628b5e9ea03c
+	fromEntity: PumpUnit
+	toEntity: Station
+
+	backingConfiguration
+		relationship: rel_pump_station
+
+entityRelationship belongsToLine
+	lineageTag: 2c3e98f7-4f1e-5a1b-aacb-d37c0e53107d
+	fromEntity: Segment
+	toEntity: Line
+
+	backingConfiguration
+		relationship: rel_segment_line
+
+entityRelationship leavesStation
+	lineageTag: 17dd21e7-7b21-58e2-9b92-6ab6310dece2
+	fromEntity: Segment
+	toEntity: Station
+
+	backingConfiguration
+		relationship: rel_segment_from
+
+entityRelationship reachesStation
+	lineageTag: 19d013ac-1576-59b9-a8b2-d26edb770efe
+	fromEntity: Segment
+	toEntity: Station
+
+	backingConfiguration
+		relationship: rel_segment_to
+
+entityRelationship appliesOn
+	lineageTag: 2cdf9e7b-7ea6-58f6-b3f0-8d3ea8383d6a
+	fromEntity: StudyCriterion
+	toEntity: Segment
+
+	backingConfiguration
+		relationship: rel_criterion_segment
+
+entityRelationship isInSeason
+	lineageTag: 4a9487fc-6b03-537f-b5b0-346050b13053
+	fromEntity: ScenarioFamily
+	toEntity: Season
+
+	backingConfiguration
+		relationship: rel_family_season
+
+entityRelationship isDeclaredFor
+	lineageTag: 39669aa6-d6ed-5194-9277-32bd8c44cc82
+	fromEntity: Tariff
+	toEntity: Season
+
+	backingConfiguration
+		relationship: rel_tariff_season
+
+entityRelationship usesPumpMix
+	lineageTag: aba21ccf-050e-5b15-af51-117610b04670
+	fromEntity: CandidatePlan
+	toEntity: PumpMixClass
+
+	backingConfiguration
+		relationship: rel_plan_mix
+
+entityRelationship usesDra
+	lineageTag: 3fdf7669-202d-5366-99f2-a8549b54d4b9
+	fromEntity: CandidatePlan
+	toEntity: DraClass
+
+	backingConfiguration
+		relationship: rel_plan_dra
+
+entityRelationship usesDeliveryProfile
+	lineageTag: e4a3f5fc-5d51-52d6-a22f-60a4f9fab640
+	fromEntity: CandidatePlan
+	toEntity: DeliveryProfile
+
+	backingConfiguration
+		relationship: rel_plan_profile
+
+entityRelationship runsUnitsAt
+	lineageTag: e5243873-596c-587b-a171-0beb40be7a36
+	fromEntity: PumpMixClass
+	toEntity: Station
+
+	backingConfiguration
+		type: table
+		table: ref_pump_mix_station
+		fromRelationship: rel_mix_station_mix
+		toRelationship: rel_mix_station_station
+
+entityRelationship studiesFamily
+	lineageTag: a66458c7-da12-5fac-a3ca-01a5a0801842
+	fromEntity: Study
+	toEntity: ScenarioFamily
+
+	backingConfiguration
+		relationship: rel_study_family
+
+entityRelationship isPricedWith
+	lineageTag: eb4a5430-071d-52bd-b4e3-1e7b1621908a
+	fromEntity: Study
+	toEntity: Tariff
+
+	backingConfiguration
+		relationship: rel_study_tariff
+
+entityRelationship comparesAgainst
+	lineageTag: c259200f-57c0-5eb2-aa7a-93ff165053b1
+	fromEntity: Study
+	toEntity: CandidatePlan
+
+	backingConfiguration
+		relationship: rel_study_reference
+
+entityRelationship concludes
+	lineageTag: b69cee09-cc7d-5924-bda7-5e8080e3901a
+	fromEntity: StudyOutcome
+	toEntity: Study
+
+	backingConfiguration
+		relationship: rel_outcome_study
+
+entityRelationship isCandidateOf
+	lineageTag: e1922f23-67fb-5577-a976-75b87eb5a277
+	fromEntity: StudyCandidate
+	toEntity: Study
+
+	backingConfiguration
+		relationship: rel_candidate_study
+
+entityRelationship evaluatesPlan
+	lineageTag: 4fff80ef-9d6b-54b8-92ed-24b7827fc16c
+	fromEntity: StudyCandidate
+	toEntity: CandidatePlan
+
+	backingConfiguration
+		relationship: rel_candidate_plan
+
+entityRelationship isLedgerCostOf
+	lineageTag: 11a2f049-8629-5770-8a9a-87790c29e121
+	fromEntity: LedgerCost
+	toEntity: StudyCandidate
+
+	backingConfiguration
+		relationship: rel_cost_candidate
+
+entityRelationship screens
+	lineageTag: d317e9d4-525d-535e-8077-149362de8b47
+	fromEntity: ScreeningResult
+	toEntity: StudyCandidate
+
+	backingConfiguration
+		relationship: rel_screening_candidate
+
+entityRelationship hasLeastDropHeadroomOn
+	lineageTag: 5a24d760-48f2-5b89-bd6d-1f2fc34b94a2
+	fromEntity: ScreeningResult
+	toEntity: Segment
+
+	backingConfiguration
+		relationship: rel_screening_drop_segment
+
+entityRelationship hasLeastTemperatureHeadroomOn
+	lineageTag: cf1de3a0-2026-5427-9944-473c538a7118
+	fromEntity: ScreeningResult
+	toEntity: Segment
+
+	backingConfiguration
+		relationship: rel_screening_temperature_segment
+
+entityRelationship wasPredictedBy
+	lineageTag: 267b55b1-5514-5cec-b784-872ea3585e5a
+	fromEntity: ScreeningResult
+	toEntity: ModelVersion
+
+	backingConfiguration
+		relationship: rel_screening_model
+
+entityRelationship isEvidenceFor
+	lineageTag: 0faecd52-1405-5a9e-b512-98c86d879667
+	fromEntity: EvidenceRecord
+	toEntity: StudyCandidate
+
+	backingConfiguration
+		relationship: rel_evidence_candidate
+
+entityRelationship isUnknownAbout
+	lineageTag: 569cc937-babf-5b1d-a959-7b4c9f717a19
+	fromEntity: ImportUnknown
+	toEntity: FileContract
+
+	backingConfiguration
+		relationship: rel_unknown_contract

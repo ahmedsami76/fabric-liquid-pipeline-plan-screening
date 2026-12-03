@@ -1,0 +1,35 @@
+/// One thing that is not known about a possible import. A file contract grants none of them.
+entity ImportUnknown
+	lineageTag: e5420c32-5148-5830-94ec-b05e977cf8fb
+	backingTable: import_unknown
+	keyProperty: unknownId
+
+	property unknownId
+		dataType: string
+		lineageTag: 1c8a8d25-db94-5eca-98a5-959028004a84
+		backingConfiguration
+			valueColumn: import_unknown.unknown_id
+
+	property unknown
+		dataType: string
+		lineageTag: c32601ac-2863-51fd-908f-2ba79d50b4c0
+		backingConfiguration
+			valueColumn: import_unknown.unknown
+
+	property question
+		dataType: string
+		lineageTag: a7c56a8f-f756-5097-bceb-4fa80a198624
+		backingConfiguration
+			valueColumn: import_unknown.question
+
+	property status
+		dataType: string
+		lineageTag: 8519c023-4ae8-5b3f-9c9f-a50791fc3c90
+		backingConfiguration
+			valueColumn: import_unknown.status
+
+	property note
+		dataType: string
+		lineageTag: bbd8b48f-b1ab-5fa7-9bd4-422374f7566e
+		backingConfiguration
+			valueColumn: import_unknown.note

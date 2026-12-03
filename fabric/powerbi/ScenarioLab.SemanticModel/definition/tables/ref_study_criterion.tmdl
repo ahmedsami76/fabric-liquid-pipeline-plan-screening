@@ -1,0 +1,70 @@
+/// The illustrative study criteria a profile is screened against: a temperature band with two edges and a drop allowance for each segment. They are not operating limits. Grain: one row for each criterion_id. Evidence class: invented assumption.
+table ref_study_criterion
+	sourceLineageTag: [dbo].[ref_study_criterion]
+
+	/// The illustrative study allowance for the signed drop on one segment. Not an operating limit.
+	measure 'Segment-drop study allowance (kPa)' = IF(HASONEVALUE(ref_segment[segment_id]), CALCULATE(MAX(ref_study_criterion[value]), ref_study_criterion[quantity] = "dp_kpa"))
+		formatString: #,0
+
+	/// The lower edge of the illustrative temperature study band at one segment outlet. Not an operating limit.
+	measure 'Temperature study band, lower edge (degC)' = IF(HASONEVALUE(ref_segment[segment_id]), CALCULATE(MAX(ref_study_criterion[value]), ref_study_criterion[quantity] = "temperature_c", ref_study_criterion[edge] = "lower"))
+		formatString: 0.0
+
+	/// The upper edge of the illustrative temperature study band at one segment outlet. Not an operating limit.
+	measure 'Temperature study band, upper edge (degC)' = IF(HASONEVALUE(ref_segment[segment_id]), CALCULATE(MAX(ref_study_criterion[value]), ref_study_criterion[quantity] = "temperature_c", ref_study_criterion[edge] = "upper"))
+		formatString: 0.0
+
+	/// Identifier of the criterion
+	column criterion_id
+		dataType: string
+		sourceColumn: criterion_id
+		summarizeBy: none
+
+	/// The directed segment it applies to
+	column segment_id
+		dataType: string
+		sourceColumn: segment_id
+		summarizeBy: none
+
+	/// temperature_c or dp_kpa
+	column quantity
+		dataType: string
+		sourceColumn: quantity
+		summarizeBy: none
+
+	/// lower or upper for the temperature band; allowance for the segment drop
+	column edge
+		dataType: string
+		sourceColumn: edge
+		summarizeBy: none
+
+	/// The edge, in the unit of its quantity Unit: see unit.
+	column value
+		dataType: double
+		sourceColumn: value
+		summarizeBy: none
+
+	/// degC, or kPa of differential
+	column unit
+		dataType: string
+		sourceColumn: unit
+		summarizeBy: none
+
+	/// How the quantity is taken: at the segment outlet, or upstream minus downstream
+	column orientation
+		dataType: string
+		sourceColumn: orientation
+		summarizeBy: none
+
+	/// That the criterion is illustrative and was set independently of any model
+	column note
+		dataType: string
+		sourceColumn: note
+		summarizeBy: none
+
+	partition ref_study_criterion = entity
+		mode: directLake
+		source
+			entityName: ref_study_criterion
+			schemaName: dbo
+			expressionSource: DatabaseQuery

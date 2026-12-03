@@ -1,0 +1,28 @@
+/// The intervals of the delivery window. Grain: one row for each interval_index. Evidence class: invented assumption.
+table ref_interval
+	sourceLineageTag: [dbo].[ref_interval]
+
+	/// Interval of the window, 0 first
+	column interval_index
+		dataType: int64
+		sourceColumn: interval_index
+		summarizeBy: none
+
+	/// Start of the interval as hh:mm into the window
+	column interval_label
+		dataType: string
+		sourceColumn: interval_label
+		summarizeBy: none
+
+	/// Length of the interval Unit: h.
+	column interval_hours
+		dataType: double
+		sourceColumn: interval_hours
+		summarizeBy: none
+
+	partition ref_interval = entity
+		mode: directLake
+		source
+			entityName: ref_interval
+			schemaName: dbo
+			expressionSource: DatabaseQuery

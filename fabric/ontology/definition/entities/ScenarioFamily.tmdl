@@ -1,0 +1,65 @@
+/// One independent scenario: liquid, ground and load conditions, and an optional planned unavailability as a study input.
+entity ScenarioFamily
+	lineageTag: 3c7f0fd9-67b2-554f-b66b-5cffff799286
+	backingTable: scenario_family
+	keyProperty: familyId
+
+	property familyId
+		dataType: string
+		lineageTag: 0b12c5b3-e825-578a-95ed-facfdc87d626
+		backingConfiguration
+			valueColumn: scenario_family.family_id
+
+	property loadBand
+		dataType: string
+		lineageTag: 49fd8133-e30f-50ec-98df-17ad98c24828
+		backingConfiguration
+			valueColumn: scenario_family.load_band
+
+	property targetVolumeM3
+		dataType: double
+		lineageTag: 202cc919-d601-5f23-9438-2948556e4f93
+		backingConfiguration
+			valueColumn: scenario_family.target_volume_m3
+
+	property groundTempC
+		dataType: double
+		lineageTag: f7c91aa9-6e6f-5f34-a296-0bd469bc1de0
+		backingConfiguration
+			valueColumn: scenario_family.ground_temp_c
+
+	property inletTempC
+		dataType: double
+		lineageTag: 99e04554-f768-5537-b1db-53da96518c08
+		backingConfiguration
+			valueColumn: scenario_family.inlet_temp_c
+
+	property viscosityCst15c
+		dataType: double
+		lineageTag: ab705e5c-be67-54c7-b248-fff759e2517c
+		backingConfiguration
+			valueColumn: scenario_family.viscosity_cst_15c
+
+	property densityKgM3
+		dataType: double
+		lineageTag: 09dc07d7-7e82-54a2-b568-29459b98556b
+		backingConfiguration
+			valueColumn: scenario_family.density_kg_m3
+
+	property split
+		dataType: string
+		lineageTag: 50411a21-9e56-597a-8aab-744d8d991d81
+		backingConfiguration
+			valueColumn: scenario_family.split
+
+	property purpose
+		dataType: string
+		lineageTag: a3b4305d-b3f9-5462-9647-3b971432ef93
+		backingConfiguration
+			valueColumn: scenario_family.purpose
+
+	property outageUnits
+		dataType: int64
+		lineageTag: 95a34dc2-2c27-5c30-b8d7-9f11641a0691
+		backingConfiguration
+			valueColumn: scenario_family.outage_units

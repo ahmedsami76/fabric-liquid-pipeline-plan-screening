@@ -1,0 +1,41 @@
+/// A candidate plan: one pump-mix class, one DRA class and one delivery profile.
+entity CandidatePlan
+	lineageTag: b83ca86b-194b-5619-9ec1-b768403183c8
+	backingTable: plan_candidate
+	keyProperty: planId
+
+	property planId
+		dataType: string
+		lineageTag: 7bceb03c-7eb7-51f3-b3ba-812ebe04fe3b
+		backingConfiguration
+			valueColumn: plan_candidate.plan_id
+
+	property planLabel
+		dataType: string
+		lineageTag: 4b292144-54d7-5eb7-b6d3-c9f3364e7568
+		backingConfiguration
+			valueColumn: plan_candidate.plan_label
+
+	property planRole
+		dataType: string
+		lineageTag: 5dc4b3a3-bd11-5919-8f1a-ed09a78080a5
+		backingConfiguration
+			valueColumn: plan_candidate.plan_role
+
+	property unitsRunningTotal
+		dataType: int64
+		lineageTag: 99ebad1e-c0c3-5977-84e8-85664381ff1b
+		backingConfiguration
+			valueColumn: plan_candidate.units_running_total
+
+	property draPpm
+		dataType: double
+		lineageTag: 74895342-5ca7-50c1-bd2d-1e396f28213d
+		backingConfiguration
+			valueColumn: plan_candidate.dra_ppm
+
+	property ratedFlowM3h
+		dataType: double
+		lineageTag: 55d88380-623d-5e50-a2ee-d43415d81547
+		backingConfiguration
+			valueColumn: plan_candidate.rated_flow_m3h

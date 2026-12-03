@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "cost-01-textbox",
+  "position": {
+    "x": 24,
+    "y": 16,
+    "z": 1000,
+    "width": 1232,
+    "height": 84,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Electricity, DRA and the tariff",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Electricity is the sum over intervals of kWh times the interval's price. DRA is litres times the price per litre. The two are added once, from one ledger. Synthetic casebook. Study criteria are illustrative and are not operating limits. Costs are modeled energy and chemical spend, not booked savings. Solver-checked: not performed. Engineer-reviewed: not performed. No status authorizes an operation. Internal working material. Keep the build and its outputs internal: being able to rehearse it locally is not an authorization to publish or share it, to connect it to a tenant or to operate equipment.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

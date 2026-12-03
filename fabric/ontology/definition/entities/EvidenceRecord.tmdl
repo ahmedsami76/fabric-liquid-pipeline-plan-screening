@@ -1,0 +1,83 @@
+/// How far up the evidence ladder a candidate has been taken. Solver-checked and engineer-reviewed are never performed in this lab.
+entity EvidenceRecord
+	lineageTag: 047b55c8-bcc5-584b-a69e-b24ea06c6031
+	backingTable: case_evidence
+	keyProperty: studyCaseId
+
+	property studyCaseId
+		dataType: string
+		lineageTag: d06c4b90-db6e-5a3c-a621-81eab967c607
+		backingConfiguration
+			valueColumn: case_evidence.study_case_id
+
+	property evidenceLevel
+		dataType: string
+		lineageTag: b9e56698-48cc-51d5-ae63-7880aa51008e
+		backingConfiguration
+			valueColumn: case_evidence.evidence_level
+
+	property screenedBy
+		dataType: string
+		lineageTag: b6570aa7-32d2-5313-ab24-d7f920438cc0
+		backingConfiguration
+			valueColumn: case_evidence.screened_by
+
+	property replayStatus
+		dataType: string
+		lineageTag: a3a181a1-4cd4-5dde-bb29-78ec7e1ef2c2
+		backingConfiguration
+			valueColumn: case_evidence.replay_status
+
+	property replaySourceType
+		dataType: string
+		lineageTag: 82a589d0-7ac4-560b-be0b-05d72846b692
+		backingConfiguration
+			valueColumn: case_evidence.replay_source_type
+
+	property replayStanding
+		dataType: string
+		lineageTag: 051032ec-d6be-53e4-99dc-13a883c6cb8b
+		backingConfiguration
+			valueColumn: case_evidence.replay_standing
+
+	property replayAgrees
+		dataType: string
+		lineageTag: 7fe0f6f3-b64c-5d85-b539-c55a1b07cd88
+		backingConfiguration
+			valueColumn: case_evidence.replay_agrees
+
+	property maxAbsDpDiffKpa
+		dataType: double
+		lineageTag: ccf038b1-f180-58a2-ac28-668a4cffa98d
+		backingConfiguration
+			valueColumn: case_evidence.max_abs_dp_diff_kpa
+
+	property maxAbsTemperatureDiffC
+		dataType: double
+		lineageTag: 39cb4cff-6818-52c0-9624-0c3b4d3330d3
+		backingConfiguration
+			valueColumn: case_evidence.max_abs_temperature_diff_c
+
+	property replayShareWithinBand
+		dataType: double
+		lineageTag: 4fc4871a-6e1f-5711-8cd4-48f7dc41ba8a
+		backingConfiguration
+			valueColumn: case_evidence.replay_share_within_band
+
+	property solverCheck
+		dataType: string
+		lineageTag: 75f12540-9bfa-5a44-9a5d-9828f6fd85d7
+		backingConfiguration
+			valueColumn: case_evidence.solver_check
+
+	property engineerReview
+		dataType: string
+		lineageTag: 8075d9d5-1cbf-534e-95c5-9dd96c730214
+		backingConfiguration
+			valueColumn: case_evidence.engineer_review
+
+	property note
+		dataType: string
+		lineageTag: 65af5291-21dc-529e-bf67-3ad6ed012da0
+		backingConfiguration
+			valueColumn: case_evidence.note

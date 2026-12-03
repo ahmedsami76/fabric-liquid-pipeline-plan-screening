@@ -1,0 +1,284 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "scorecard-04-tableEx",
+  "position": {
+    "x": 24,
+    "y": 416,
+    "z": 4000,
+    "width": 1232,
+    "height": 288,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "plan_candidate"
+                    }
+                  },
+                  "Property": "plan_id"
+                }
+              },
+              "queryRef": "plan_candidate.plan_id",
+              "nativeQueryRef": "plan_id"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "Shortlist role"
+                }
+              },
+              "queryRef": "study_ranking.Shortlist role",
+              "nativeQueryRef": "Shortlist role"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "study_ranking.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "Reason"
+                }
+              },
+              "queryRef": "case_screening.Reason",
+              "nativeQueryRef": "Reason"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "Drop headroom (kPa)"
+                }
+              },
+              "queryRef": "case_screening.Drop headroom (kPa)",
+              "nativeQueryRef": "Drop headroom (kPa)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_screening"
+                    }
+                  },
+                  "Property": "Temperature headroom (degC)"
+                }
+              },
+              "queryRef": "case_screening.Temperature headroom (degC)",
+              "nativeQueryRef": "Temperature headroom (degC)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "Margin gained"
+                }
+              },
+              "queryRef": "study_ranking.Margin gained",
+              "nativeQueryRef": "Margin gained"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "Margin traded away"
+                }
+              },
+              "queryRef": "study_ranking.Margin traded away",
+              "nativeQueryRef": "Margin traded away"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "Screened by"
+                }
+              },
+              "queryRef": "case_evidence.Screened by",
+              "nativeQueryRef": "Screened by"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "Evidence class"
+                }
+              },
+              "queryRef": "case_evidence.Evidence class",
+              "nativeQueryRef": "Evidence class"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "Solver-checked"
+                }
+              },
+              "queryRef": "case_evidence.Solver-checked",
+              "nativeQueryRef": "Solver-checked"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_evidence"
+                    }
+                  },
+                  "Property": "Engineer-reviewed"
+                }
+              },
+              "queryRef": "case_evidence.Engineer-reviewed",
+              "nativeQueryRef": "Engineer-reviewed"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Margins and evidence of the shortlisted plans'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: the two headrooms, the margin gained and traded away, the estimator and the evidence class of each shortlisted plan'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "scorecard-04-tableEx-filter",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "study_ranking"
+              }
+            },
+            "Property": "in_shortlist"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "study_ranking",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "in_shortlist"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

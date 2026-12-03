@@ -1,0 +1,83 @@
+/// A candidate plan in one study: its status, rank and total variable cost. No status authorizes an operation.
+entity StudyCandidate
+	lineageTag: 373fec1e-1226-5c6d-8b3d-4cafa23a6110
+	backingTable: study_ranking
+	keyProperty: studyCaseId
+
+	property studyCaseId
+		dataType: string
+		lineageTag: 24428c5c-66f7-5b0d-9994-87639986e214
+		backingConfiguration
+			valueColumn: study_ranking.study_case_id
+
+	property status
+		dataType: string
+		lineageTag: 7bb3a702-e309-50eb-9fb0-134d63472d75
+		backingConfiguration
+			valueColumn: study_ranking.status
+
+	property rank
+		dataType: int64
+		lineageTag: fb120cd1-0c26-5806-ae38-5fa55d68e700
+		backingConfiguration
+			valueColumn: study_ranking.rank
+
+	property tieGroup
+		dataType: int64
+		lineageTag: f6846a0c-76b4-5fdd-a41f-353a1278f228
+		backingConfiguration
+			valueColumn: study_ranking.tie_group
+
+	property shortlistRole
+		dataType: string
+		lineageTag: 57a804e6-4cff-58ab-94ef-27ed7905b38b
+		backingConfiguration
+			valueColumn: study_ranking.shortlist_role
+
+	property totalVariableCostCu
+		dataType: double
+		lineageTag: 145431b3-b024-5ee4-9e5e-2b5336342bb1
+		backingConfiguration
+			valueColumn: study_ranking.total_variable_cost_cu
+
+	property cuPerM3
+		dataType: double
+		lineageTag: e1b6f7c2-84df-56cb-8892-b37f0270934f
+		backingConfiguration
+			valueColumn: study_ranking.cu_per_m3
+
+	property deltaVsReferenceCu
+		dataType: double
+		lineageTag: bc7910f0-d00f-521e-b299-ecdb1f687bc3
+		backingConfiguration
+			valueColumn: study_ranking.delta_vs_reference_cu
+
+	property marginGained
+		dataType: string
+		lineageTag: 735d6747-ae90-5566-825c-42b031c03518
+		backingConfiguration
+			valueColumn: study_ranking.margin_gained
+
+	property marginTraded
+		dataType: string
+		lineageTag: a6bcb0a4-1a2f-5b5a-80cf-2f125ebd87ee
+		backingConfiguration
+			valueColumn: study_ranking.margin_traded
+
+	property inShortlist
+		dataType: boolean
+		lineageTag: 06df6638-44e9-5f49-8971-8eaa01bdc128
+		backingConfiguration
+			valueColumn: study_ranking.in_shortlist
+
+	property checkOrder
+		dataType: int64
+		lineageTag: fbea6c12-efe3-5ccd-8b65-d93c3064ae48
+		backingConfiguration
+			valueColumn: study_ranking.check_order
+
+	property checkReason
+		dataType: string
+		lineageTag: f53021ad-610b-5c2d-bde1-52f94f03b458
+		backingConfiguration
+			valueColumn: study_ranking.check_reason

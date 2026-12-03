@@ -1,0 +1,58 @@
+/// The directed segments of the line: from one location to the next, with an abstract resistance class instead of dimensions. Grain: one row for each segment_id. Evidence class: invented assumption.
+table ref_segment
+	sourceLineageTag: [dbo].[ref_segment]
+
+	/// Ordinal identifier of the directed segment
+	column segment_id
+		dataType: string
+		sourceColumn: segment_id
+		summarizeBy: none
+
+	/// The line it is on
+	column line_id
+		dataType: string
+		sourceColumn: line_id
+		summarizeBy: none
+
+	/// Position along the line, 1 first
+	column segment_ordinal
+		dataType: int64
+		sourceColumn: segment_ordinal
+		summarizeBy: none
+
+	/// Ordinal name, such as Segment 1: Station 1 to Station 2
+	column segment_name
+		dataType: string
+		sourceColumn: segment_name
+		summarizeBy: none
+
+	/// The upstream location: where the segment starts
+	column from_station_id
+		dataType: string
+		sourceColumn: from_station_id
+		summarizeBy: none
+
+	/// The downstream location: where the segment ends, and where its outlet temperature is taken
+	column to_station_id
+		dataType: string
+		sourceColumn: to_station_id
+		summarizeBy: none
+
+	/// The direction in words, upstream location first
+	column direction
+		dataType: string
+		sourceColumn: direction
+		summarizeBy: none
+
+	/// Abstract class of hydraulic resistance. Not a length, a diameter or a roughness
+	column resistance_class
+		dataType: string
+		sourceColumn: resistance_class
+		summarizeBy: none
+
+	partition ref_segment = entity
+		mode: directLake
+		source
+			entityName: ref_segment
+			schemaName: dbo
+			expressionSource: DatabaseQuery

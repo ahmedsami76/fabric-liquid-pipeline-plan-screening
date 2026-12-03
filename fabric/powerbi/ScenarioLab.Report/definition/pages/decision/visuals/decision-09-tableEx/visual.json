@@ -1,0 +1,270 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "decision-09-tableEx",
+  "position": {
+    "x": 24,
+    "y": 482,
+    "z": 9000,
+    "width": 1232,
+    "height": 222,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study"
+                    }
+                  },
+                  "Property": "study_id"
+                }
+              },
+              "queryRef": "study.study_id",
+              "nativeQueryRef": "study_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "plan_candidate"
+                    }
+                  },
+                  "Property": "plan_id"
+                }
+              },
+              "queryRef": "plan_candidate.plan_id",
+              "nativeQueryRef": "plan_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "list_order"
+                }
+              },
+              "queryRef": "study_ranking.list_order",
+              "nativeQueryRef": "list_order"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "shortlist_role"
+                }
+              },
+              "queryRef": "study_ranking.shortlist_role",
+              "nativeQueryRef": "shortlist_role"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "study_ranking.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "rank"
+                }
+              },
+              "queryRef": "study_ranking.rank",
+              "nativeQueryRef": "rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "tie_group"
+                }
+              },
+              "queryRef": "study_ranking.tie_group",
+              "nativeQueryRef": "tie_group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "total_variable_cost_cu"
+                }
+              },
+              "queryRef": "study_ranking.total_variable_cost_cu",
+              "nativeQueryRef": "total_variable_cost_cu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "delta_vs_reference_cu"
+                }
+              },
+              "queryRef": "study_ranking.delta_vs_reference_cu",
+              "nativeQueryRef": "delta_vs_reference_cu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "check_order"
+                }
+              },
+              "queryRef": "study_ranking.check_order",
+              "nativeQueryRef": "check_order"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "study_ranking"
+                    }
+                  },
+                  "Property": "check_reason"
+                }
+              },
+              "queryRef": "study_ranking.check_reason",
+              "nativeQueryRef": "check_reason"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Shortlist. Drill through on a row to its engineering evidence'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: shortlisted candidates with status, rank, cost, difference from the reference plan and the replay that was asked for'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "decision-09-tableEx-filter",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "study_ranking"
+              }
+            },
+            "Property": "in_shortlist"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "study_ranking",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "in_shortlist"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

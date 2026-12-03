@@ -1,0 +1,100 @@
+/// Modeled variable cost by fictional planning period, for the cost plan. Not a forecast and not a budget. Grain: one row for each month_id, plan_basis, cost_line. Evidence class: arithmetic on ledger costs.
+table cost_plan_month
+	sourceLineageTag: [dbo].[cost_plan_month]
+
+	/// Modeled variable cost of the planning period: one study day carried into every study day. Not a forecast, not a budget and not savings.
+	measure 'Modeled variable cost (CU)' = SUM(cost_plan_month[modeled_cost_cu])
+		formatString: #,0
+
+	/// Modeled variable cost of the lowest-cost eligible plan of the period's season.
+	measure 'Modeled cost, lowest cost eligible (CU)' = CALCULATE([Modeled variable cost (CU)], cost_plan_month[plan_basis] = "lowest cost eligible")
+		formatString: #,0
+
+	/// Modeled variable cost of the higher-margin alternative of the period's season.
+	measure 'Modeled cost, higher margin alternative (CU)' = CALCULATE([Modeled variable cost (CU)], cost_plan_month[plan_basis] = "higher margin alternative")
+		formatString: #,0
+
+	/// What the higher-margin alternative costs above the lowest-cost eligible plan. Modeled spend, not booked savings.
+	measure 'Modeled cost of extra margin (CU)' = VAR more = [Modeled cost, higher margin alternative (CU)] VAR least = [Modeled cost, lowest cost eligible (CU)] RETURN IF(NOT ISBLANK(more) && NOT ISBLANK(least), more - least)
+		formatString: +#,0;-#,0;0
+
+	/// Volume delivered in the period.
+	measure 'Plan volume (m3)' = CALCULATE(SUM(cost_plan_month[delivered_m3]), cost_plan_month[cost_line] = "Electricity", cost_plan_month[plan_basis] = "lowest cost eligible")
+		formatString: #,0
+
+	/// Modeled variable cost of the lowest-cost eligible plan divided by the volume delivered.
+	measure 'Modeled cost per m3 (CU/m3)' = DIVIDE([Modeled cost, lowest cost eligible (CU)], [Plan volume (m3)])
+		formatString: 0.0000
+
+	/// Planning period
+	column month_id
+		dataType: string
+		sourceColumn: month_id
+		summarizeBy: none
+
+	/// Season assumed for the period
+	column season_id
+		dataType: string
+		sourceColumn: season_id
+		summarizeBy: none
+
+	/// The study whose daily cost is carried into the period
+	column study_id
+		dataType: string
+		sourceColumn: study_id
+		summarizeBy: none
+
+	/// lowest cost eligible, higher margin alternative or reference plan
+	column plan_basis
+		dataType: string
+		sourceColumn: plan_basis
+		summarizeBy: none
+
+	/// The plan that the basis picks in that study; empty when there is none
+	column plan_id
+		dataType: string
+		sourceColumn: plan_id
+		summarizeBy: none
+
+	/// Electricity or DRA
+	column cost_line
+		dataType: string
+		sourceColumn: cost_line
+		summarizeBy: none
+
+	/// Consumption in the period Unit: kWh or L.
+	column quantity
+		dataType: double
+		sourceColumn: quantity
+		summarizeBy: none
+
+	/// kWh or L
+	column quantity_unit
+		dataType: string
+		sourceColumn: quantity_unit
+		summarizeBy: none
+
+	/// Modeled variable cost in the period; empty when the basis has no eligible plan Unit: CU.
+	column modeled_cost_cu
+		dataType: double
+		sourceColumn: modeled_cost_cu
+		summarizeBy: none
+
+	/// Volume delivered in the period Unit: m3.
+	column delivered_m3
+		dataType: double
+		sourceColumn: delivered_m3
+		summarizeBy: none
+
+	/// Study days in the period Unit: d.
+	column study_days
+		dataType: int64
+		sourceColumn: study_days
+		summarizeBy: none
+
+	partition cost_plan_month = entity
+		mode: directLake
+		source
+			entityName: cost_plan_month
+			schemaName: dbo
+			expressionSource: DatabaseQuery

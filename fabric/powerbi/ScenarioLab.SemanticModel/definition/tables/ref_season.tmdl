@@ -1,0 +1,46 @@
+/// The two seasons of the casebook and the ranges their scenario families are drawn from. Grain: one row for each season_id. Evidence class: invented assumption.
+table ref_season
+	sourceLineageTag: [dbo].[ref_season]
+
+	/// summer or winter
+	column season_id
+		dataType: string
+		sourceColumn: season_id
+		summarizeBy: none
+
+	/// Display name
+	column season_label
+		dataType: string
+		sourceColumn: season_label
+		summarizeBy: none
+
+	/// Lowest ground temperature drawn for the season Unit: degC.
+	column ground_temp_low_c
+		dataType: double
+		sourceColumn: ground_temp_low_c
+		summarizeBy: none
+
+	/// Highest ground temperature drawn for the season Unit: degC.
+	column ground_temp_high_c
+		dataType: double
+		sourceColumn: ground_temp_high_c
+		summarizeBy: none
+
+	/// Lowest liquid temperature entering the line Unit: degC.
+	column inlet_temp_low_c
+		dataType: double
+		sourceColumn: inlet_temp_low_c
+		summarizeBy: none
+
+	/// Highest liquid temperature entering the line Unit: degC.
+	column inlet_temp_high_c
+		dataType: double
+		sourceColumn: inlet_temp_high_c
+		summarizeBy: none
+
+	partition ref_season = entity
+		mode: directLake
+		source
+			entityName: ref_season
+			schemaName: dbo
+			expressionSource: DatabaseQuery

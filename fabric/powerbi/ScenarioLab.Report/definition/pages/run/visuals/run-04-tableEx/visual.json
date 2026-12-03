@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "run-04-tableEx",
+  "position": {
+    "x": 800,
+    "y": 316,
+    "z": 4000,
+    "width": 456,
+    "height": 200,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_study_function"
+                    }
+                  },
+                  "Property": "job"
+                }
+              },
+              "queryRef": "ref_study_function.job",
+              "nativeQueryRef": "job"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_study_function"
+                    }
+                  },
+                  "Property": "place"
+                }
+              },
+              "queryRef": "ref_study_function.place",
+              "nativeQueryRef": "place"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_study_function"
+                    }
+                  },
+                  "Property": "in_this_lab"
+                }
+              },
+              "queryRef": "ref_study_function.in_this_lab",
+              "nativeQueryRef": "in_this_lab"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The four jobs, and this lab''s place'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: the four jobs of a hydraulics team and what this lab does with each'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

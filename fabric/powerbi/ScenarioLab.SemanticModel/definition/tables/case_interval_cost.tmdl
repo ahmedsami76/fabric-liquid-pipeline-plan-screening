@@ -1,0 +1,79 @@
+/// The ledger of every study candidate priced by interval under the study's tariff. Grain: one row for each study_id, plan_id, interval_index. Evidence class: ledger estimate from assumptions, priced.
+table case_interval_cost
+	sourceLineageTag: [dbo].[case_interval_cost]
+
+	/// The study
+	column study_id
+		dataType: string
+		isHidden
+		sourceColumn: study_id
+		summarizeBy: none
+
+	/// The candidate plan
+	column plan_id
+		dataType: string
+		isHidden
+		sourceColumn: plan_id
+		summarizeBy: none
+
+	/// Interval of the window, 0 first
+	column interval_index
+		dataType: int64
+		isHidden
+		sourceColumn: interval_index
+		summarizeBy: none
+
+	/// Duration of the interval Unit: h.
+	column interval_hours
+		dataType: double
+		sourceColumn: interval_hours
+		summarizeBy: none
+
+	/// Flow of the interval, from the ledger Unit: m3/h.
+	column flow_m3h
+		dataType: double
+		sourceColumn: flow_m3h
+		summarizeBy: none
+
+	/// Volume delivered in the interval, from the ledger Unit: m3.
+	column delivered_m3
+		dataType: double
+		sourceColumn: delivered_m3
+		summarizeBy: none
+
+	/// Electricity of the interval, from the ledger Unit: kWh.
+	column electricity_kwh
+		dataType: double
+		sourceColumn: electricity_kwh
+		summarizeBy: none
+
+	/// Price of electricity in the interval Unit: CU/kWh.
+	column cu_per_kwh
+		dataType: double
+		sourceColumn: cu_per_kwh
+		summarizeBy: none
+
+	/// Electricity times price Unit: CU.
+	column electricity_cu
+		dataType: double
+		sourceColumn: electricity_cu
+		summarizeBy: none
+
+	/// DRA of the interval, from the ledger Unit: L.
+	column dra_litres
+		dataType: double
+		sourceColumn: dra_litres
+		summarizeBy: none
+
+	/// DRA times its price Unit: CU.
+	column dra_cu
+		dataType: double
+		sourceColumn: dra_cu
+		summarizeBy: none
+
+	partition case_interval_cost = entity
+		mode: directLake
+		source
+			entityName: case_interval_cost
+			schemaName: dbo
+			expressionSource: DatabaseQuery

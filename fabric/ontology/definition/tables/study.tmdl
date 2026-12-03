@@ -1,0 +1,70 @@
+table study
+	lineageTag: 8bb867ba-0ca6-56d5-b209-87ec31cd6071
+
+	column study_id
+		dataType: string
+		lineageTag: 57575c54-b507-533d-99c1-298e55093fc9
+		sourceColumn: study_id
+
+	column study_title
+		dataType: string
+		lineageTag: b5e12bc5-28af-57ef-ae68-12ae10022fe5
+		sourceColumn: study_title
+
+	column purpose
+		dataType: string
+		lineageTag: 136ee41f-b42c-5eef-8995-f0fa20121ac9
+		sourceColumn: purpose
+
+	column story_step
+		dataType: string
+		lineageTag: 50d56971-45f6-5501-a473-cbdf61192638
+		sourceColumn: story_step
+
+	column family_id
+		dataType: string
+		lineageTag: 5b934791-e423-55d7-8fbd-9e8e30d006d2
+		sourceColumn: family_id
+
+	column tariff_id
+		dataType: string
+		lineageTag: 41b2691a-43e5-5558-9158-5070c207f53a
+		sourceColumn: tariff_id
+
+	column reference_plan_id
+		dataType: string
+		lineageTag: 1151088b-7721-503f-92ad-6371b0a5e563
+		sourceColumn: reference_plan_id
+
+	column season_id
+		dataType: string
+		lineageTag: 327972de-33ef-5989-a650-c1a8a68259eb
+		sourceColumn: season_id
+
+	column load_band
+		dataType: string
+		lineageTag: 09bda3fb-1461-5ab4-9886-efa5919eed2e
+		sourceColumn: load_band
+
+	column target_volume_m3
+		dataType: double
+		lineageTag: b899b548-06cd-56f7-86d7-e7dd3738a362
+		sourceColumn: target_volume_m3
+
+	partition study = entity
+		mode: directLake
+		source
+			entityName: study
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

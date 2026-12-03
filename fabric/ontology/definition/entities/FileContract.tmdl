@@ -1,0 +1,47 @@
+/// One of the two read-only file contracts for future inputs. Neither is connected to anything.
+entity FileContract
+	lineageTag: a968a284-5f7e-5613-9e56-db528e92346a
+	backingTable: adapter_status
+	keyProperty: adapter
+
+	property adapter
+		dataType: string
+		lineageTag: a539e819-86c4-54cf-92e5-16c70a8601fd
+		backingConfiguration
+			valueColumn: adapter_status.adapter
+
+	property contract
+		dataType: string
+		lineageTag: b64c567a-37ba-54e5-b826-8d1695d8c8ce
+		backingConfiguration
+			valueColumn: adapter_status.contract
+
+	property whatItWouldHold
+		dataType: string
+		lineageTag: 4cf53008-6720-5812-a67e-4b7624b58df4
+		backingConfiguration
+			valueColumn: adapter_status.what_it_would_hold
+
+	property status
+		dataType: string
+		lineageTag: 7d6c33d3-ba7c-56e9-bb89-9caa034e2c43
+		backingConfiguration
+			valueColumn: adapter_status.status
+
+	property rowsRead
+		dataType: int64
+		lineageTag: 3919fa85-f815-5221-a811-89ddea1c5b55
+		backingConfiguration
+			valueColumn: adapter_status.rows_read
+
+	property rowsRejected
+		dataType: int64
+		lineageTag: 106ed178-61ee-5777-9f84-58dfcbe4a298
+		backingConfiguration
+			valueColumn: adapter_status.rows_rejected
+
+	property detail
+		dataType: string
+		lineageTag: e0d37f43-1aaa-54d9-ada1-9263f8522ae6
+		backingConfiguration
+			valueColumn: adapter_status.detail

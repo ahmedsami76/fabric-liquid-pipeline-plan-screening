@@ -1,0 +1,46 @@
+/// The synthetic electricity tariffs. Grain: one row for each tariff_id. Evidence class: invented assumption.
+table ref_tariff
+	sourceLineageTag: [dbo].[ref_tariff]
+
+	/// Identifier of the tariff
+	column tariff_id
+		dataType: string
+		sourceColumn: tariff_id
+		summarizeBy: none
+
+	/// Display name, which says that it is synthetic
+	column tariff_label
+		dataType: string
+		sourceColumn: tariff_label
+		summarizeBy: none
+
+	/// The season it is declared for; empty for the flat tariff
+	column season_id
+		dataType: string
+		sourceColumn: season_id
+		summarizeBy: none
+
+	/// Mean price over the window Unit: CU/kWh.
+	column mean_cu_per_kwh
+		dataType: double
+		sourceColumn: mean_cu_per_kwh
+		summarizeBy: none
+
+	/// Lowest interval price Unit: CU/kWh.
+	column min_cu_per_kwh
+		dataType: double
+		sourceColumn: min_cu_per_kwh
+		summarizeBy: none
+
+	/// Highest interval price Unit: CU/kWh.
+	column max_cu_per_kwh
+		dataType: double
+		sourceColumn: max_cu_per_kwh
+		summarizeBy: none
+
+	partition ref_tariff = entity
+		mode: directLake
+		source
+			entityName: ref_tariff
+			schemaName: dbo
+			expressionSource: DatabaseQuery

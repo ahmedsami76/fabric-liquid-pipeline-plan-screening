@@ -1,0 +1,60 @@
+table ref_study_criterion
+	lineageTag: 2c843855-c141-54b1-ab14-d9874a477d9e
+
+	column criterion_id
+		dataType: string
+		lineageTag: 75e8cd51-d6f9-5050-93f7-a8a6913be940
+		sourceColumn: criterion_id
+
+	column segment_id
+		dataType: string
+		lineageTag: 2f55a004-e281-549e-8e57-63f58130cfff
+		sourceColumn: segment_id
+
+	column quantity
+		dataType: string
+		lineageTag: 899f0555-fbef-50b0-b11a-2e26ef608a83
+		sourceColumn: quantity
+
+	column edge
+		dataType: string
+		lineageTag: da0c9f3d-877e-5547-bb3f-3a7587f189be
+		sourceColumn: edge
+
+	column value
+		dataType: double
+		lineageTag: 78b6c1e1-c164-58c3-b701-f8bc4bed907e
+		sourceColumn: value
+
+	column unit
+		dataType: string
+		lineageTag: 7b893dff-4887-58c7-a43d-1ad75534eb2c
+		sourceColumn: unit
+
+	column orientation
+		dataType: string
+		lineageTag: 38f5bb47-c6dc-5051-a49e-6d48e49c9b84
+		sourceColumn: orientation
+
+	column note
+		dataType: string
+		lineageTag: b4f953df-0a0a-5f08-9744-d3c02ae0a42b
+		sourceColumn: note
+
+	partition ref_study_criterion = entity
+		mode: directLake
+		source
+			entityName: ref_study_criterion
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

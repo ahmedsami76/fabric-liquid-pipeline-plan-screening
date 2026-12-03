@@ -1,0 +1,101 @@
+/// Why a candidate has its status, and its two headrooms to the illustrative study criteria, each in its own unit.
+entity ScreeningResult
+	lineageTag: c8b48d03-0c65-5a47-aa10-8322ca0e53e5
+	backingTable: case_screening
+	keyProperty: studyCaseId
+
+	property studyCaseId
+		dataType: string
+		lineageTag: fc3fc268-0b85-5488-a21a-9fdc7fd7c6cd
+		backingConfiguration
+			valueColumn: case_screening.study_case_id
+
+	property status
+		dataType: string
+		lineageTag: ad10228b-7933-582b-929d-22ceeb19f6ee
+		backingConfiguration
+			valueColumn: case_screening.status
+
+	property statusKind
+		dataType: string
+		lineageTag: bfe2b4f0-670f-5c82-acd1-47f9f6c81e37
+		backingConfiguration
+			valueColumn: case_screening.status_kind
+
+	property screenedStatus
+		dataType: string
+		lineageTag: 710f0ac1-5431-56e3-9097-cceb63adf432
+		backingConfiguration
+			valueColumn: case_screening.screened_status
+
+	property reasonCode
+		dataType: string
+		lineageTag: d48c4dc0-f84e-5c08-922f-7bec7d0c457e
+		backingConfiguration
+			valueColumn: case_screening.reason_code
+
+	property reasonText
+		dataType: string
+		lineageTag: b193faeb-7864-53e0-ab00-b608a4633921
+		backingConfiguration
+			valueColumn: case_screening.reason_text
+
+	property coverage
+		dataType: string
+		lineageTag: c1623107-e11f-520a-a432-b7d82ef6d3f0
+		backingConfiguration
+			valueColumn: case_screening.coverage
+
+	property dropHeadroomKpa
+		dataType: double
+		lineageTag: cd83f87b-6037-5d31-8ca7-b3c0fcbe6008
+		backingConfiguration
+			valueColumn: case_screening.drop_headroom_kpa
+
+	property dropInterval
+		dataType: int64
+		lineageTag: d1eb8fba-f923-58e4-a3fd-69e9a18cf42a
+		backingConfiguration
+			valueColumn: case_screening.drop_interval
+
+	property dropStanding
+		dataType: string
+		lineageTag: 8cb2dfa6-9f8d-52c1-b319-3de280e2139c
+		backingConfiguration
+			valueColumn: case_screening.drop_standing
+
+	property temperatureHeadroomC
+		dataType: double
+		lineageTag: 4dc2c1af-14cf-57b3-a13d-e363687c3e20
+		backingConfiguration
+			valueColumn: case_screening.temperature_headroom_c
+
+	property temperatureEdge
+		dataType: string
+		lineageTag: 98b5507d-0ade-5141-be22-918e372d790e
+		backingConfiguration
+			valueColumn: case_screening.temperature_edge
+
+	property temperatureInterval
+		dataType: int64
+		lineageTag: be6c0fc9-b084-5f33-a41e-fe0793e9e6a3
+		backingConfiguration
+			valueColumn: case_screening.temperature_interval
+
+	property temperatureStanding
+		dataType: string
+		lineageTag: a68962eb-934c-5658-a14c-563453bb51e4
+		backingConfiguration
+			valueColumn: case_screening.temperature_standing
+
+	property shortfallM3
+		dataType: double
+		lineageTag: 8360e055-879e-5721-9539-dc1cae83bee4
+		backingConfiguration
+			valueColumn: case_screening.shortfall_m3
+
+	property estimator
+		dataType: string
+		lineageTag: 33846ec2-a3c9-5e16-bcd7-4f1bb49800a7
+		backingConfiguration
+			valueColumn: case_screening.estimator

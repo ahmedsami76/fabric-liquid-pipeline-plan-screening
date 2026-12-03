@@ -1,0 +1,140 @@
+/// Held-out error of each estimator against matched synthetic reference simulation: overall and by season and load, for each quantity. Never against an observation. Grain: one row for each model_version_id, split, slice_type, slice, quantity. Evidence class: measured against synthetic reference simulation (stand-in generator).
+table model_metric
+	sourceLineageTag: [dbo].[model_metric]
+
+	/// Mean absolute error on held-out simulation data, in the unit of its quantity. Read it for one slice at a time.
+	measure MAE = AVERAGE(model_metric[mae])
+		formatString: #,0.000
+
+	/// Root mean square error on held-out simulation data, in the unit of its quantity.
+	measure RMSE = AVERAGE(model_metric[rmse])
+		formatString: #,0.000
+
+	/// The mean of prediction minus reference, in the unit of its quantity.
+	measure 'Mean signed bias' = AVERAGE(model_metric[bias])
+		formatString: +#,0.000;-#,0.000;0.000
+
+	/// Share of held-out values inside the empirical error band.
+	measure 'Band coverage observed' = AVERAGE(model_metric[band_coverage_observed])
+		formatString: 0.0%
+
+	/// The fitted estimator
+	column model_version_id
+		dataType: string
+		sourceColumn: model_version_id
+		summarizeBy: none
+
+	/// surrogate or baseline
+	column estimator
+		dataType: string
+		sourceColumn: estimator
+		summarizeBy: none
+
+	/// test or challenge
+	column split
+		dataType: string
+		sourceColumn: split
+		summarizeBy: none
+
+	/// overall, season, load_band or season_and_load
+	column slice_type
+		dataType: string
+		sourceColumn: slice_type
+		summarizeBy: none
+
+	/// The slice
+	column slice
+		dataType: string
+		sourceColumn: slice
+		summarizeBy: none
+
+	/// dp_kpa or temperature_c
+	column quantity
+		dataType: string
+		sourceColumn: quantity
+		summarizeBy: none
+
+	/// kPa of differential, or degC
+	column unit
+		dataType: string
+		sourceColumn: unit
+		summarizeBy: none
+
+	/// Independent held-out families behind the row
+	column families
+		dataType: int64
+		sourceColumn: families
+		summarizeBy: none
+
+	/// Held-out cases of those families. Not independent of one another
+	column cases
+		dataType: int64
+		sourceColumn: cases
+		summarizeBy: none
+
+	/// Matched rows: cases times intervals times segments. The support of the measures, not a count of cases
+	column profile_rows
+		dataType: int64
+		sourceColumn: profile_rows
+		summarizeBy: none
+
+	/// Mean absolute error: the typical error Unit: see unit.
+	column mae
+		dataType: double
+		sourceColumn: mae
+		summarizeBy: none
+
+	/// Root mean squared error Unit: see unit.
+	column rmse
+		dataType: double
+		sourceColumn: rmse
+		summarizeBy: none
+
+	/// 95th percentile of the absolute error Unit: see unit.
+	column p95_abs_error
+		dataType: double
+		sourceColumn: p95_abs_error
+		summarizeBy: none
+
+	/// Largest absolute error Unit: see unit.
+	column max_abs_error
+		dataType: double
+		sourceColumn: max_abs_error
+		summarizeBy: none
+
+	/// Mean signed error Unit: see unit. Orientation: prediction minus reference.
+	column bias
+		dataType: double
+		sourceColumn: bias
+		summarizeBy: none
+
+	/// Coefficient of determination; empty where the reference does not vary
+	column r2
+		dataType: double
+		sourceColumn: r2
+		summarizeBy: none
+
+	/// Share of held-out values inside the error band Unit: share.
+	column band_coverage_observed
+		dataType: double
+		sourceColumn: band_coverage_observed
+		summarizeBy: none
+
+	/// The share the band was calibrated for Unit: share.
+	column band_coverage_nominal
+		dataType: double
+		sourceColumn: band_coverage_nominal
+		summarizeBy: none
+
+	/// How rows are weighted in every measure of the row
+	column weighting
+		dataType: string
+		sourceColumn: weighting
+		summarizeBy: none
+
+	partition model_metric = entity
+		mode: directLake
+		source
+			entityName: model_metric
+			schemaName: dbo
+			expressionSource: DatabaseQuery

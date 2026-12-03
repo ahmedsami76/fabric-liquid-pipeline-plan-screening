@@ -1,0 +1,24 @@
+// Liquid Pipeline Scenario Lab: an Eventhouse TEMPLATE, DISABLED.
+//
+// Every command in this file is commented out, so running the file runs nothing. No stream is needed for the workshop.
+// DO NOT CONNECT A SOURCE. The deployment runner has no step and no option for this file, and nothing fills in a name.
+// Making any of this live is separate work that needs its own approval; this file is not that approval.
+//
+// The pattern, should it ever be approved: one way, into the Eventhouse. One landing table takes an event as it arrives,
+// one typed table is fed from it. Nothing is read back, and nothing is sent to any equipment.
+// The event schema is INVENTED (event-schema.example.json): one reading for one directed segment. The drop is upstream
+// minus downstream on the segment, a differential in kPa. The schema holds no absolute or gauge pressure.
+//
+// .create-merge table SegmentReadingRaw (messageType: string, schemaVersion: string, lineId: string, segmentId: string, timestamp: datetime, seq: long, data: dynamic)
+//
+// .create-or-alter table SegmentReadingRaw ingestion json mapping 'SegmentReadingRaw_mapping' '[{"column":"messageType","Properties":{"Path":"$.messageType"}},{"column":"schemaVersion","Properties":{"Path":"$.schemaVersion"}},{"column":"lineId","Properties":{"Path":"$.lineId"}},{"column":"segmentId","Properties":{"Path":"$.segmentId"}},{"column":"timestamp","Properties":{"Path":"$.timestamp"}},{"column":"seq","Properties":{"Path":"$.seq"}},{"column":"data","Properties":{"Path":"$.data"}}]'
+//
+// .create-merge table SegmentReading (EventTime: datetime, LineId: string, SegmentId: string, Seq: long, FlowM3h: real, DpKpa: real, DpOrientation: string, OutletTemperatureC: real, Source: string, SchemaVersion: string, IngestedAt: datetime)
+//
+// .create-or-alter function with (docstring = "Segment readings from the landing table, typed. DpKpa is upstream minus downstream, kPa of differential.", folder = "ScenarioLab") Expand_SegmentReading() {
+//     SegmentReadingRaw
+//     | where messageType == "segmentReading"
+//     | project EventTime = timestamp, LineId = lineId, SegmentId = segmentId, Seq = seq, FlowM3h = toreal(data.flowM3h), DpKpa = toreal(data.dpKpa), DpOrientation = tostring(data.dpOrientation), OutletTemperatureC = toreal(data.outletTemperatureC), Source = tostring(data.source), SchemaVersion = schemaVersion, IngestedAt = ingestion_time()
+// }
+//
+// .alter table SegmentReading policy update @'[{"IsEnabled": false, "Source": "SegmentReadingRaw", "Query": "Expand_SegmentReading()", "IsTransactional": false, "PropagateIngestionProperties": false}]'

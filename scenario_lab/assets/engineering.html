@@ -1,0 +1,75 @@
+<p class="notice" id="notice"></p>
+<section class="card" aria-labelledby="h-model">
+  <h2 id="h-model">What was fitted, and on what</h2>
+  <p class="sub">The screening model is a regression that stands in front of a solver. It is not a solver, and the reference data it learned from comes from a seeded stand-in generator, not from one. It is trained and evaluated against simulation data, never against observations.</p>
+  <div class="facts" id="model-facts"></div>
+  <div id="split-table"></div>
+</section>
+<section class="card" aria-labelledby="h-error">
+  <h2 id="h-error">Held-out error: surrogate against baseline</h2>
+  <p class="sub">Mean absolute error on families that fitting, tuning and calibration never used. Two predicted quantities, each with its own chart and its own axis: the signed drop on a directed segment (upstream minus downstream, kPa differential) and the temperature at a segment outlet (°C). No absolute or gauge pressure is reconstructed, scored or drawn.</p>
+  <div class="two">
+    <div><h3>Segment drop, kPa (differential)</h3><div id="error-dp_kpa"></div></div>
+    <div><h3>Outlet temperature, °C</h3><div id="error-temperature_c"></div></div>
+  </div>
+  <p id="error-verdict"></p>
+  <div id="error-table"></div>
+  <div id="weakest-table"></div>
+  <details><summary>Every slice, by season and load, both estimators, as a table</summary><div id="metric-table"></div></details>
+</section>
+<section class="card" aria-labelledby="h-case">
+  <h2 id="h-case">One case: prediction, error band, replay and study criteria</h2>
+  <p class="sub">Pick a case whose replay a shortlist asked for. The band is the model's own held-out error. A band that touches or crosses a criterion flags the case; a band wholly beyond one, inside coverage, rejects it; a replay outside a criterion fails it.</p>
+  <p class="speak" id="engineering-line"></p>
+  <div class="filters">
+    <label for="case-study">Study<select id="case-study"></select></label>
+    <label for="case-plan">Case whose replay was asked for<select id="case-plan"></select></label>
+  </div>
+  <div class="facts" id="case-facts"></div>
+  <div class="two">
+    <div><h3 id="case-drop-line-title">Signed drop along the line</h3><div id="case-drop-line"></div></div>
+    <div><h3 id="case-drop-title">Signed drop over the window</h3><div id="case-drop-time"></div></div>
+  </div>
+  <div id="case-drop-table"></div>
+  <div class="two">
+    <div><h3 id="case-temperature-line-title">Outlet temperature along the line</h3><div id="case-temperature-line"></div></div>
+    <div><h3 id="case-temperature-title">Outlet temperature over the window</h3><div id="case-temperature-time"></div></div>
+  </div>
+  <div id="case-temperature-table"></div>
+</section>
+<section class="card" aria-labelledby="h-agree">
+  <h2 id="h-agree">How the screen's verdicts stand against reference data</h2>
+  <p class="sub">An eligible case is one worth a solver run, not one that is approved. The first table says how often the screen was wrong on data it had never seen.</p>
+  <div id="agreement"></div>
+</section>
+<section class="card" aria-labelledby="h-band">
+  <h2 id="h-band">Study criteria, error band and coverage</h2>
+  <div id="criteria-table"></div>
+  <div class="two"><div id="band-table"></div><div id="coverage-table"></div></div>
+</section>
+<section class="card" aria-labelledby="h-import">
+  <h2 id="h-import">Future inputs: two file contracts, and what is not known about them</h2>
+  <p class="sub">One contract is for precomputed simulation exports, the other for predictions from an existing single-line model. Both are read-only files. The lab ships invented fixtures for them and connects to nothing.</p>
+  <div id="adapter-table"></div>
+  <div id="unknown-table"></div>
+</section>
+<section class="card" id="thermal" aria-labelledby="h-thermal" hidden>
+  <h2 id="h-thermal">Optional thermal illustration</h2>
+  <p class="notice" id="thermal-label"></p>
+  <p class="sub">A different job from the rest of this page: comparing modeled temperatures with observations and adjusting one thermal parameter. Here the observations are invented, the adjustment is made on calibration-only families and replayed on the other families, and nothing else in the lab sees it.</p>
+  <div class="facts" id="thermal-facts"></div>
+  <div class="filters">
+    <label for="thermal-family">Invented family<select id="thermal-family"></select></label>
+  </div>
+  <div class="two">
+    <div id="thermal-chart"></div>
+    <div id="thermal-chart-table"></div>
+  </div>
+  <div id="thermal-table"></div>
+</section>
+<section class="card" aria-labelledby="h-run">
+  <h2 id="h-run">The run itself</h2>
+  <div id="quality-table"></div>
+  <div id="timing-table"></div>
+</section>
+<footer class="foot" id="foot"></footer>

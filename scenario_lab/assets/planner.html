@@ -1,0 +1,64 @@
+<p class="notice" id="notice"></p>
+<section class="card" aria-labelledby="q">
+  <p class="question" id="q">Can a good summer plan still work in winter?</p>
+  <p class="answer" id="answer"></p>
+  <p class="sub" style="margin-top:8px">The delivery promise is held fixed: the same volume, in the same time. What changes is the season and the tariff, and with them the electricity, the DRA, the modeled cost and two engineering margins. The planner's decision comes first: which of these plans keeps the same delivery promise at a defensible modeled cost, and which options deserve scarce engineering study time?</p>
+  <p class="sub">One steady-state case can be quick to run. The bottleneck this lab is about is many comparable options: it screens them and hands an engineer a shortlist to review. A shortlist made here is not a human review, not a signoff and not an operating recommendation.</p>
+</section>
+<div class="tiles" id="tiles"></div>
+<div class="two">
+  <section class="card" aria-labelledby="h-effect">
+    <h2 id="h-effect">Where the change in cost comes from</h2>
+    <p class="sub">Lowest eligible cost for one study day, summer study to winter study. Electricity is the sum over intervals of kWh times the interval's price; DRA is litres times the price per litre; the two are added once, from one ledger.</p>
+    <div id="effect-chart"></div>
+    <div id="effect-table"></div>
+    <p class="sub" id="tariff-only" style="margin-top:8px"></p>
+  </section>
+  <section class="card" aria-labelledby="h-mix">
+    <h2 id="h-mix">Electricity and DRA in the shortlisted plans</h2>
+    <p class="sub">Total variable cost for one study day. Does the electricity saved justify the extra DRA? A plan with more DRA draws less electricity, and the other way round.</p>
+    <div id="mix-chart"></div>
+    <div id="mix-table"></div>
+    <p class="speak" id="finance-line"></p>
+  </section>
+</div>
+<section class="card" aria-labelledby="h-study">
+  <h2 id="h-study">One study at a time</h2>
+  <div class="filters"><label for="study-select">Study<select id="study-select"></select></label></div>
+  <div class="facts" id="study-facts"></div>
+  <div id="study-words"></div>
+  <h3>Scorecards: reference plan, lowest-cost eligible, higher-margin alternative</h3>
+  <p class="sub">Each card is one study day. Costs are in CU, a fictional currency, from the interval ledger, and are the same whichever estimator or replay judged the plan. Every difference is against the same-season reference plan of the same study, and only when that plan is eligible. Which margin changes? The two headrooms are to illustrative study criteria and stay in their own units: kPa (differential) for the drop, °C for the temperature.</p>
+  <div class="three" id="scorecards"></div>
+  <h3>Shortlist</h3><div id="shortlist"></div>
+  <h3>Replays asked for</h3><div id="queue"></div>
+  <h3>Needs review</h3><div id="review"></div>
+  <h3>Rejected</h3><div id="rejected"></div>
+  <h3>Review packet</h3><div id="packet"></div>
+</section>
+<section class="card" aria-labelledby="h-ladder">
+  <h2 id="h-ladder">How far the evidence goes</h2>
+  <p class="sub">A screening status is where the evidence starts. The decision this page supports is which cases deserve an approved solver study and an engineer's time. It decides nothing else, and no status here authorizes an operation.</p>
+  <div class="ladder" id="ladder"></div>
+</section>
+<section class="card" aria-labelledby="h-timing">
+  <h2 id="h-timing">What was timed, and what was not</h2>
+  <p class="sub">Each stage has a start and a stop event. Only computation on this machine was timed. Nobody's work was observed, so the stages that people do are marked not measured, and no hypothetical time is added to a measured one.</p>
+  <div class="ladder" id="timing-panel"></div>
+</section>
+<section class="card" aria-labelledby="h-scope">
+  <h2 id="h-scope">What this lab is for, and what it leaves alone</h2>
+  <p class="sub">A hydraulics team does four different jobs. This lab is the second one. It models liquid pumps on one fictional line, in independent steady-state slices.</p>
+  <div id="scope-table"></div>
+</section>
+<section class="card" aria-labelledby="h-plan">
+  <h2 id="h-plan">The same costs by planning period</h2>
+  <p class="sub">The table behind the optional cost plan of the Fabric package: twelve fictional periods of thirty study days.</p>
+  <div id="plan-table"></div>
+</section>
+<section class="card" aria-labelledby="h-left">
+  <h2 id="h-left">What the costs leave out</h2>
+  <p class="sub">These are modeled differences in energy and chemical spend between plans of a synthetic casebook. They are not savings, not a return and not a forecast, and they say nothing about a faster signoff. Left out of every number on this page:</p>
+  <ul class="plain" id="omitted"></ul>
+</section>
+<footer class="foot" id="foot"></footer>

@@ -1,0 +1,184 @@
+/// The outcome of each study in one row. Grain: one row for each study_id. Evidence class: screen result.
+table study_summary
+	sourceLineageTag: [dbo].[study_summary]
+
+	/// The study
+	column study_id
+		dataType: string
+		sourceColumn: study_id
+		summarizeBy: none
+
+	/// shortlist, or no feasible shortlist
+	column outcome
+		dataType: string
+		sourceColumn: outcome
+		summarizeBy: none
+
+	/// Without a shortlist: whether the candidates fail a check or the evidence is insufficient
+	column outcome_detail
+		dataType: string
+		sourceColumn: outcome_detail
+		summarizeBy: none
+
+	/// Where the study's inputs stand against the training coverage
+	column coverage
+		dataType: string
+		sourceColumn: coverage
+		summarizeBy: none
+
+	/// Which inputs are outside, when any is
+	column coverage_note
+		dataType: string
+		sourceColumn: coverage_note
+		summarizeBy: none
+
+	/// Candidates screened
+	column candidates
+		dataType: int64
+		sourceColumn: candidates
+		summarizeBy: none
+
+	/// Eligible after the replays
+	column eligible
+		dataType: int64
+		sourceColumn: eligible
+		summarizeBy: none
+
+	/// Flagged: uncertain, a review is needed
+	column flagged
+		dataType: int64
+		sourceColumn: flagged
+		summarizeBy: none
+
+	/// Rejected
+	column rejected
+		dataType: int64
+		sourceColumn: rejected
+		summarizeBy: none
+
+	/// The first-listed candidate of rank 1; empty without a shortlist
+	column lowest_cost_plan_id
+		dataType: string
+		sourceColumn: lowest_cost_plan_id
+		summarizeBy: none
+
+	/// Its modeled cost Unit: CU.
+	column lowest_cost_cu
+		dataType: double
+		sourceColumn: lowest_cost_cu
+		summarizeBy: none
+
+	/// Other candidates within the tie tolerance of it
+	column tied_for_lowest
+		dataType: int64
+		sourceColumn: tied_for_lowest
+		summarizeBy: none
+
+	/// Their plans, separated by semicolons
+	column tied_plan_ids
+		dataType: string
+		sourceColumn: tied_plan_ids
+		summarizeBy: none
+
+	/// The higher margin alternative, when there is one
+	column higher_margin_plan_id
+		dataType: string
+		sourceColumn: higher_margin_plan_id
+		summarizeBy: none
+
+	/// Its modeled cost Unit: CU.
+	column higher_margin_cost_cu
+		dataType: double
+		sourceColumn: higher_margin_cost_cu
+		summarizeBy: none
+
+	/// The headroom it gains on the lowest-cost choice, in its own unit
+	column margin_gained
+		dataType: string
+		sourceColumn: margin_gained
+		summarizeBy: none
+
+	/// The headroom it gives up, in its own unit
+	column margin_traded
+		dataType: string
+		sourceColumn: margin_traded
+		summarizeBy: none
+
+	/// The declared same-season reference plan
+	column reference_plan_id
+		dataType: string
+		sourceColumn: reference_plan_id
+		summarizeBy: none
+
+	/// Its status in this study
+	column reference_status
+		dataType: string
+		sourceColumn: reference_status
+		summarizeBy: none
+
+	/// Why it is not eligible, when it is not
+	column reference_reason
+		dataType: string
+		sourceColumn: reference_reason
+		summarizeBy: none
+
+	/// Its modeled cost; empty when it is not eligible Unit: CU.
+	column reference_cost_cu
+		dataType: double
+		sourceColumn: reference_cost_cu
+		summarizeBy: none
+
+	/// Modeled cost difference of the lowest-cost choice; empty when the reference plan is not eligible Unit: CU. Orientation: the lowest-cost choice minus the reference plan.
+	column lowest_vs_reference_cu
+		dataType: double
+		sourceColumn: lowest_vs_reference_cu
+		summarizeBy: none
+
+	/// Why no difference against the reference plan is shown, when none is
+	column delta_suppressed_reason
+		dataType: string
+		sourceColumn: delta_suppressed_reason
+		summarizeBy: none
+
+	/// Replays asked for
+	column queued_for_check
+		dataType: int64
+		sourceColumn: queued_for_check
+		summarizeBy: none
+
+	/// The estimator that screened
+	column estimator
+		dataType: string
+		sourceColumn: estimator
+		summarizeBy: none
+
+	/// Its version
+	column model_version_id
+		dataType: string
+		sourceColumn: model_version_id
+		summarizeBy: none
+
+	/// Computation: predicting, screening and ranking the candidates of the study Unit: s.
+	column screening_seconds
+		dataType: double
+		sourceColumn: screening_seconds
+		summarizeBy: none
+
+	/// Computation: from reading the study's brief to its shortlist with evidence Unit: s.
+	column seconds_to_shortlist
+		dataType: double
+		sourceColumn: seconds_to_shortlist
+		summarizeBy: none
+
+	/// What kind of time this is: measured locally, computation only
+	column timing_label
+		dataType: string
+		sourceColumn: timing_label
+		summarizeBy: none
+
+	partition study_summary = entity
+		mode: directLake
+		source
+			entityName: study_summary
+			schemaName: dbo
+			expressionSource: DatabaseQuery

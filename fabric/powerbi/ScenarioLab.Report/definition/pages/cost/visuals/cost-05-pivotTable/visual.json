@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "cost-05-pivotTable",
+  "position": {
+    "x": 24,
+    "y": 552,
+    "z": 5000,
+    "width": 1232,
+    "height": 152,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cost_plan_month"
+                    }
+                  },
+                  "Property": "plan_basis"
+                }
+              },
+              "queryRef": "cost_plan_month.plan_basis",
+              "nativeQueryRef": "plan_basis"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_month"
+                    }
+                  },
+                  "Property": "month_id"
+                }
+              },
+              "queryRef": "ref_month.month_id",
+              "nativeQueryRef": "month_id"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cost_plan_month"
+                    }
+                  },
+                  "Property": "Modeled variable cost (CU)"
+                }
+              },
+              "queryRef": "cost_plan_month.Modeled variable cost (CU)",
+              "nativeQueryRef": "Modeled variable cost (CU)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Modeled variable cost by planning period, CU'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Matrix: modeled variable cost by planning period and plan basis'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

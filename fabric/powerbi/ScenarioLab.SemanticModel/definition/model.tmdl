@@ -1,0 +1,52 @@
+/// Liquid Pipeline Scenario Lab. A synthetic casebook for one fictional line: studies, candidate plans, status, modeled cost, margins and evidence.
+/// Study criteria are illustrative. No status authorizes an operation. Solver-checked and engineer-reviewed are not performed.
+/// A pressure is a drop on a directed segment, upstream minus downstream. Costs come from one interval ledger and are summed from the cost
+/// tables only: no relationship joins a profile table to a cost table, so a profile row never repeats a ledger total.
+model Model
+	culture: en-US
+	collation: Latin1_General_100_BIN2_UTF8
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+	annotation PBI_ProTooling = ["SLL"]
+
+ref table study
+ref table study_summary
+ref table plan_candidate
+ref table study_ranking
+ref table case_screening
+ref table case_evidence
+ref table case_cost
+ref table case_interval_cost
+ref table case_profile_prediction
+ref table replay_profile
+ref table price_consumption_effect
+ref table cost_plan_month
+ref table ref_month
+ref table ref_interval
+ref table ref_segment
+ref table ref_station
+ref table ref_study_criterion
+ref table ref_study_function
+ref table ref_tariff
+ref table ref_tariff_interval
+ref table ref_season
+ref table ref_pump_mix
+ref table ref_dra_class
+ref table ref_delivery_profile
+ref table scenario_family
+ref table model_version
+ref table model_metric
+ref table band_calibration
+ref table agreement_metric
+ref table coverage_envelope
+ref table split_manifest
+ref table quality_check
+ref table run_timing
+ref table timing_stage
+ref table scoring_run
+ref table adapter_status
+ref table import_unknown

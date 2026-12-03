@@ -1,0 +1,165 @@
+table study_summary
+	lineageTag: 164b69f3-38e7-5040-807c-8bf968490fe2
+
+	column study_id
+		dataType: string
+		lineageTag: 2a012bba-9d7f-5808-8f37-a832fd60a3ef
+		sourceColumn: study_id
+
+	column outcome
+		dataType: string
+		lineageTag: b9dabef1-0a0f-5f30-a13b-72a7c774142f
+		sourceColumn: outcome
+
+	column outcome_detail
+		dataType: string
+		lineageTag: 433c3b15-a25f-563a-aedc-55d4a59998ce
+		sourceColumn: outcome_detail
+
+	column coverage
+		dataType: string
+		lineageTag: 36fe7a4d-0eb9-5bf7-a826-8ee32878a6d8
+		sourceColumn: coverage
+
+	column coverage_note
+		dataType: string
+		lineageTag: d8bbc4e2-cc0e-5b7c-82db-6ab6b96dd3e5
+		sourceColumn: coverage_note
+
+	column candidates
+		dataType: int64
+		lineageTag: 01a97c78-fcf2-5b78-9829-9f212b938ffa
+		sourceColumn: candidates
+
+	column eligible
+		dataType: int64
+		lineageTag: d60102a5-824b-52b5-bd57-5c21a0aa560a
+		sourceColumn: eligible
+
+	column flagged
+		dataType: int64
+		lineageTag: 6681c247-7812-5307-a16b-e056ffb55901
+		sourceColumn: flagged
+
+	column rejected
+		dataType: int64
+		lineageTag: 108962b6-f2db-598e-acde-7823364569bf
+		sourceColumn: rejected
+
+	column lowest_cost_plan_id
+		dataType: string
+		lineageTag: 8bc80ed4-83b2-5667-aafa-4d8ec56941eb
+		sourceColumn: lowest_cost_plan_id
+
+	column lowest_cost_cu
+		dataType: double
+		lineageTag: 1bd450da-2371-5adf-ae18-ba59f76586e6
+		sourceColumn: lowest_cost_cu
+
+	column tied_for_lowest
+		dataType: int64
+		lineageTag: 530c21d8-1608-5cb9-b2b1-e8e631ba0b08
+		sourceColumn: tied_for_lowest
+
+	column tied_plan_ids
+		dataType: string
+		lineageTag: de73c68e-391e-5100-9ccc-c1ab43e56d29
+		sourceColumn: tied_plan_ids
+
+	column higher_margin_plan_id
+		dataType: string
+		lineageTag: 914396ce-9922-50cd-96fc-3f393405e7a5
+		sourceColumn: higher_margin_plan_id
+
+	column higher_margin_cost_cu
+		dataType: double
+		lineageTag: 99ba69b4-a91e-5563-aa4f-7bbcb817aac7
+		sourceColumn: higher_margin_cost_cu
+
+	column margin_gained
+		dataType: string
+		lineageTag: 30d4b496-045d-5fe6-a707-29dfa89e43f0
+		sourceColumn: margin_gained
+
+	column margin_traded
+		dataType: string
+		lineageTag: 32ac5d6a-2668-5b64-b01c-a70b9b74695b
+		sourceColumn: margin_traded
+
+	column reference_plan_id
+		dataType: string
+		lineageTag: 76a64e8a-dbe6-5eff-a448-e2fb126a0450
+		sourceColumn: reference_plan_id
+
+	column reference_status
+		dataType: string
+		lineageTag: 7b498e3e-63cd-5f35-99ef-b207ba44c407
+		sourceColumn: reference_status
+
+	column reference_reason
+		dataType: string
+		lineageTag: ea04432a-9cb4-5fef-9172-3bfe6d9e924a
+		sourceColumn: reference_reason
+
+	column reference_cost_cu
+		dataType: double
+		lineageTag: c9b0e0eb-9e40-5f91-9af9-d7493f572a38
+		sourceColumn: reference_cost_cu
+
+	column lowest_vs_reference_cu
+		dataType: double
+		lineageTag: 116491bd-2241-5349-87d7-48e29ee4d93a
+		sourceColumn: lowest_vs_reference_cu
+
+	column delta_suppressed_reason
+		dataType: string
+		lineageTag: 7f448d1b-3c68-560c-8403-c6e50d879f0f
+		sourceColumn: delta_suppressed_reason
+
+	column queued_for_check
+		dataType: int64
+		lineageTag: 1e496c26-f538-50c5-ab48-f2dc995e353d
+		sourceColumn: queued_for_check
+
+	column estimator
+		dataType: string
+		lineageTag: 1e07a3bd-bdb0-5e08-8087-ae158c3df2b7
+		sourceColumn: estimator
+
+	column model_version_id
+		dataType: string
+		lineageTag: 4ff648e5-3867-53c3-8eca-8fe5f105bc59
+		sourceColumn: model_version_id
+
+	column screening_seconds
+		dataType: double
+		lineageTag: 58ae6703-97f8-5840-b877-b50100842074
+		sourceColumn: screening_seconds
+
+	column seconds_to_shortlist
+		dataType: double
+		lineageTag: 7324526f-dd84-512a-b022-5b91fbb8aea5
+		sourceColumn: seconds_to_shortlist
+
+	column timing_label
+		dataType: string
+		lineageTag: 48385af8-a4fc-5f2c-9d2f-814ea4c5b346
+		sourceColumn: timing_label
+
+	partition study_summary = entity
+		mode: directLake
+		source
+			entityName: study_summary
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

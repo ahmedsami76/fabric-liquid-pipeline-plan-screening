@@ -1,0 +1,139 @@
+/// The evidence behind every study candidate: how far up the ladder it has been taken. Evidence is separate from eligibility. Grain: one row for each study_id, plan_id. Evidence class: evidence record.
+table case_evidence
+	sourceLineageTag: [dbo].[case_evidence]
+
+	/// Candidates with a screening status and nothing more.
+	measure 'Screened only' = CALCULATE(COUNTROWS(case_evidence), case_evidence[evidence_level] = "screened")
+		formatString: #,0
+
+	/// Candidates compared with a matched replay. In this lab the replay comes from a seeded stand-in generator, not from a solver.
+	measure 'Reference-checked' = CALCULATE(COUNTROWS(case_evidence), case_evidence[evidence_level] = "reference-checked")
+		formatString: #,0
+
+	/// No approved physics solver has run any case in this lab.
+	measure 'Solver-checked' = "not performed"
+
+	/// No qualified engineer has reviewed any case in this lab.
+	measure 'Engineer-reviewed' = "not performed"
+
+	/// Matched replays where an eligible case is outside a criterion or a rejected case is inside them.
+	measure 'Replays that contradict the screen' = CALCULATE(COUNTROWS(case_evidence), case_evidence[replay_agrees] = "contradicts") + 0
+		formatString: #,0
+
+	/// How far up the evidence ladder one candidate was taken: screened or reference-checked.
+	measure 'Evidence class' = SELECTEDVALUE(case_evidence[evidence_level])
+
+	/// The estimator and version that screened one candidate.
+	measure 'Screened by' = SELECTEDVALUE(case_evidence[screened_by])
+
+	/// study_id and plan_id joined by a bar
+	column study_case_id
+		dataType: string
+		isHidden
+		sourceColumn: study_case_id
+		summarizeBy: none
+
+	/// The study
+	column study_id
+		dataType: string
+		isHidden
+		sourceColumn: study_id
+		summarizeBy: none
+
+	/// The candidate plan
+	column plan_id
+		dataType: string
+		isHidden
+		sourceColumn: plan_id
+		summarizeBy: none
+
+	/// screened or reference-checked
+	column evidence_level
+		dataType: string
+		sourceColumn: evidence_level
+		summarizeBy: none
+
+	/// The estimator and version that screened
+	column screened_by
+		dataType: string
+		sourceColumn: screened_by
+		summarizeBy: none
+
+	/// not requested, matched, missing or mismatched
+	column replay_status
+		dataType: string
+		sourceColumn: replay_status
+		summarizeBy: none
+
+	/// The source class of the replay
+	column replay_source_type
+		dataType: string
+		sourceColumn: replay_source_type
+		summarizeBy: none
+
+	/// A matched replay against the criteria, compared directly: inside, touching or outside
+	column replay_standing
+		dataType: string
+		sourceColumn: replay_standing
+		summarizeBy: none
+
+	/// What the replay says of the screen's status
+	column replay_agrees
+		dataType: string
+		sourceColumn: replay_agrees
+		summarizeBy: none
+
+	/// Largest discrepancy of the drop between replay and prediction Unit: kPa. Orientation: absolute value of replay minus prediction.
+	column max_abs_dp_diff_kpa
+		dataType: double
+		sourceColumn: max_abs_dp_diff_kpa
+		summarizeBy: none
+
+	/// Largest discrepancy of the temperature between replay and prediction Unit: degC. Orientation: absolute value of replay minus prediction.
+	column max_abs_temperature_diff_c
+		dataType: double
+		sourceColumn: max_abs_temperature_diff_c
+		summarizeBy: none
+
+	/// Share of replayed values inside the prediction's error band Unit: share.
+	column replay_share_within_band
+		dataType: double
+		sourceColumn: replay_share_within_band
+		summarizeBy: none
+
+	/// The replay's own smallest allowance minus signed drop Unit: kPa. Orientation: allowance minus signed drop: positive inside the allowance.
+	column replay_drop_headroom_kpa
+		dataType: double
+		sourceColumn: replay_drop_headroom_kpa
+		summarizeBy: none
+
+	/// The replay's own least distance to the nearer edge of the temperature band Unit: degC. Orientation: distance to the nearer edge of the band: positive inside the band.
+	column replay_temperature_headroom_c
+		dataType: double
+		sourceColumn: replay_temperature_headroom_c
+		summarizeBy: none
+
+	/// Always not performed in this lab
+	column solver_check
+		dataType: string
+		sourceColumn: solver_check
+		summarizeBy: none
+
+	/// Always not performed in this lab
+	column engineer_review
+		dataType: string
+		sourceColumn: engineer_review
+		summarizeBy: none
+
+	/// What is to be said about the replay
+	column note
+		dataType: string
+		sourceColumn: note
+		summarizeBy: none
+
+	partition case_evidence = entity
+		mode: directLake
+		source
+			entityName: case_evidence
+			schemaName: dbo
+			expressionSource: DatabaseQuery

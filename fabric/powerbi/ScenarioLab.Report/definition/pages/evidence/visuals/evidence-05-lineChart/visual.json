@@ -1,0 +1,147 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "evidence-05-lineChart",
+  "position": {
+    "x": 340,
+    "y": 130,
+    "z": 5000,
+    "width": 450,
+    "height": 304,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_interval"
+                    }
+                  },
+                  "Property": "interval_label"
+                }
+              },
+              "queryRef": "ref_interval.interval_label",
+              "nativeQueryRef": "interval_label"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_profile_prediction"
+                    }
+                  },
+                  "Property": "Predicted segment drop (kPa)"
+                }
+              },
+              "queryRef": "case_profile_prediction.Predicted segment drop (kPa)",
+              "nativeQueryRef": "Predicted segment drop (kPa)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_profile_prediction"
+                    }
+                  },
+                  "Property": "Predicted drop, band upper (kPa)"
+                }
+              },
+              "queryRef": "case_profile_prediction.Predicted drop, band upper (kPa)",
+              "nativeQueryRef": "Predicted drop, band upper (kPa)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "case_profile_prediction"
+                    }
+                  },
+                  "Property": "Predicted drop, band lower (kPa)"
+                }
+              },
+              "queryRef": "case_profile_prediction.Predicted drop, band lower (kPa)",
+              "nativeQueryRef": "Predicted drop, band lower (kPa)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "replay_profile"
+                    }
+                  },
+                  "Property": "Replayed segment drop (kPa)"
+                }
+              },
+              "queryRef": "replay_profile.Replayed segment drop (kPa)",
+              "nativeQueryRef": "Replayed segment drop (kPa)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_study_criterion"
+                    }
+                  },
+                  "Property": "Segment-drop study allowance (kPa)"
+                }
+              },
+              "queryRef": "ref_study_criterion.Segment-drop study allowance (kPa)",
+              "nativeQueryRef": "Segment-drop study allowance (kPa)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Signed drop on the segment over the window, kPa: prediction, its band, replay and study allowance'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Line chart: predicted signed drop with the upper and lower edge of its error band, the replayed drop and the study allowance, for each interval of the window'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

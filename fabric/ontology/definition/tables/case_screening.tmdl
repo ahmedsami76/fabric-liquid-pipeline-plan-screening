@@ -1,0 +1,145 @@
+table case_screening
+	lineageTag: 150d5c3b-1ed3-5676-bef1-db6e61161d6e
+
+	column study_case_id
+		dataType: string
+		lineageTag: 93852169-0f62-5859-9b70-410be160036d
+		sourceColumn: study_case_id
+
+	column study_id
+		dataType: string
+		lineageTag: d1969076-8b51-5e70-8168-89ae7954d403
+		sourceColumn: study_id
+
+	column plan_id
+		dataType: string
+		lineageTag: 5b1c9c35-01a8-56bc-95e4-765c05e3173c
+		sourceColumn: plan_id
+
+	column case_id
+		dataType: string
+		lineageTag: e9b83b59-f524-56fc-974f-8867129caa47
+		sourceColumn: case_id
+
+	column status
+		dataType: string
+		lineageTag: f3bea91a-96c5-5a11-b283-ea85a89410e2
+		sourceColumn: status
+
+	column status_kind
+		dataType: string
+		lineageTag: e0b2e5fb-214d-5d67-bf3d-10cdb3a8df79
+		sourceColumn: status_kind
+
+	column screened_status
+		dataType: string
+		lineageTag: 10987e2a-2f03-5789-bc42-cb56d2f55fd3
+		sourceColumn: screened_status
+
+	column reason_code
+		dataType: string
+		lineageTag: c25c41e5-eca2-5079-a71e-8212b5abb6b2
+		sourceColumn: reason_code
+
+	column reason_text
+		dataType: string
+		lineageTag: a84926d6-c86a-5706-9f97-ae079c290cd5
+		sourceColumn: reason_text
+
+	column all_reason_codes
+		dataType: string
+		lineageTag: 46a3a224-cfec-54be-af12-ea33eff06f04
+		sourceColumn: all_reason_codes
+
+	column coverage
+		dataType: string
+		lineageTag: a631a354-1fdd-5d91-9f90-c1fcb5144cfa
+		sourceColumn: coverage
+
+	column temperature_headroom_c
+		dataType: double
+		lineageTag: 9f0e61c8-b45e-57c8-a43a-e0be0fd0f685
+		sourceColumn: temperature_headroom_c
+
+	column temperature_edge
+		dataType: string
+		lineageTag: 7348db6d-1763-532b-bab6-47c492dd925a
+		sourceColumn: temperature_edge
+
+	column temperature_segment_id
+		dataType: string
+		lineageTag: 5e9cfb9d-c501-5672-9619-9872122ccecb
+		sourceColumn: temperature_segment_id
+
+	column temperature_interval
+		dataType: int64
+		lineageTag: 5efe7614-d8ee-58f0-9405-2267de25f924
+		sourceColumn: temperature_interval
+
+	column temperature_standing
+		dataType: string
+		lineageTag: c11ecafd-bb5f-5aa1-9b1d-6d0807468e60
+		sourceColumn: temperature_standing
+
+	column drop_headroom_kpa
+		dataType: double
+		lineageTag: 03e13699-b2cc-556a-bdab-a4a87d3ca41d
+		sourceColumn: drop_headroom_kpa
+
+	column drop_segment_id
+		dataType: string
+		lineageTag: 8cb43b99-4bb9-55ca-a4c1-541f607b6926
+		sourceColumn: drop_segment_id
+
+	column drop_interval
+		dataType: int64
+		lineageTag: 5deadd09-b603-5a70-86b3-cba0d57d45ce
+		sourceColumn: drop_interval
+
+	column drop_standing
+		dataType: string
+		lineageTag: 3cf9812e-6f60-5511-94bb-8dc6c655e58e
+		sourceColumn: drop_standing
+
+	column delivered_m3
+		dataType: double
+		lineageTag: 3ab55d3f-959f-510e-8608-09e380b4eb2c
+		sourceColumn: delivered_m3
+
+	column target_m3
+		dataType: double
+		lineageTag: 96fbd303-7170-5a04-a60a-2045a665fda3
+		sourceColumn: target_m3
+
+	column shortfall_m3
+		dataType: double
+		lineageTag: 3c591e2d-f974-55c4-ab8f-7d2a1e256c3f
+		sourceColumn: shortfall_m3
+
+	column estimator
+		dataType: string
+		lineageTag: 679109da-0582-5371-82ad-de10cab5a27a
+		sourceColumn: estimator
+
+	column model_version_id
+		dataType: string
+		lineageTag: 2482c8d9-781d-5210-be4e-fa0020ca892f
+		sourceColumn: model_version_id
+
+	partition case_screening = entity
+		mode: directLake
+		source
+			entityName: case_screening
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

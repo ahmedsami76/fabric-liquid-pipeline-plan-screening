@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "description": "Optional thermal illustration on a file of invented offline observations, read from the Lakehouse Files. Not field data. Nothing else in the lab uses its result.",
+    "activities": [
+      {
+        "name": "10 Thermal illustration",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "{{NOTEBOOK:10_thermal_illustration}}",
+          "workspaceId": "{{WORKSPACE_ID}}"
+        }
+      }
+    ]
+  }
+}

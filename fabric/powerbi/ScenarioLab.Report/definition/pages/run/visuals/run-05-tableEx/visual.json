@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "run-05-tableEx",
+  "position": {
+    "x": 24,
+    "y": 532,
+    "z": 5000,
+    "width": 600,
+    "height": 172,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "adapter_status"
+                    }
+                  },
+                  "Property": "adapter"
+                }
+              },
+              "queryRef": "adapter_status.adapter",
+              "nativeQueryRef": "adapter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "adapter_status"
+                    }
+                  },
+                  "Property": "contract"
+                }
+              },
+              "queryRef": "adapter_status.contract",
+              "nativeQueryRef": "contract"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "adapter_status"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "adapter_status.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "adapter_status"
+                    }
+                  },
+                  "Property": "rows_read"
+                }
+              },
+              "queryRef": "adapter_status.rows_read",
+              "nativeQueryRef": "rows_read"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "adapter_status"
+                    }
+                  },
+                  "Property": "detail"
+                }
+              },
+              "queryRef": "adapter_status.detail",
+              "nativeQueryRef": "detail"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'File contracts'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: the two read-only file contracts and their status'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+table study_ranking
+	lineageTag: 6c09fb73-80b6-5cd4-914c-fa9879673250
+
+	column study_case_id
+		dataType: string
+		lineageTag: 61aabf54-7267-5389-b7f0-51d77527f699
+		sourceColumn: study_case_id
+
+	column study_id
+		dataType: string
+		lineageTag: c8a39897-e33b-5f28-9ce2-cd394c3e6973
+		sourceColumn: study_id
+
+	column plan_id
+		dataType: string
+		lineageTag: db380f86-c4dd-5d77-8b35-4cd04fa009ce
+		sourceColumn: plan_id
+
+	column status
+		dataType: string
+		lineageTag: 7aceabfc-dde6-55d1-946c-e0c0971cc271
+		sourceColumn: status
+
+	column rank
+		dataType: int64
+		lineageTag: 3d465725-86e0-5f85-a791-328cd180f18b
+		sourceColumn: rank
+
+	column tie_group
+		dataType: int64
+		lineageTag: af9c5c47-1942-5707-880b-35c64a2f628d
+		sourceColumn: tie_group
+
+	column list_order
+		dataType: int64
+		lineageTag: 75b4afdb-65ca-5214-ab44-e67725ad42b2
+		sourceColumn: list_order
+
+	column shortlist_role
+		dataType: string
+		lineageTag: 28997e01-80d1-50c5-91e5-241c742bc312
+		sourceColumn: shortlist_role
+
+	column total_variable_cost_cu
+		dataType: double
+		lineageTag: e4b20b5b-4cfb-579a-ac4c-6ff7f440ddac
+		sourceColumn: total_variable_cost_cu
+
+	column cu_per_m3
+		dataType: double
+		lineageTag: bc5a823e-2931-504a-9e1f-d59faa54d967
+		sourceColumn: cu_per_m3
+
+	column delta_vs_reference_cu
+		dataType: double
+		lineageTag: e1f7db97-7704-5337-844e-2f1803cb9613
+		sourceColumn: delta_vs_reference_cu
+
+	column margin_gained
+		dataType: string
+		lineageTag: a69b09e0-d358-5a42-b70c-408fe41b8f97
+		sourceColumn: margin_gained
+
+	column margin_traded
+		dataType: string
+		lineageTag: 3380f1bf-8e0c-5cbd-92ca-23ea8466f982
+		sourceColumn: margin_traded
+
+	column in_shortlist
+		dataType: boolean
+		lineageTag: f5f8cbc5-7cce-5835-b6f4-372eb058e3f5
+		sourceColumn: in_shortlist
+
+	column check_order
+		dataType: int64
+		lineageTag: cedb1569-51fc-5187-bc9d-c87ed8ef542e
+		sourceColumn: check_order
+
+	column check_reason
+		dataType: string
+		lineageTag: f0bb7754-fe4a-5bf0-874a-2ba6f75b1612
+		sourceColumn: check_reason
+
+	partition study_ranking = entity
+		mode: directLake
+		source
+			entityName: study_ranking
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

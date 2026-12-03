@@ -1,0 +1,28 @@
+/// Drag-reducing agent (DRA) classes: abstract study labels for a concentration. Grain: one row for each dra_id. Evidence class: invented assumption.
+table ref_dra_class
+	sourceLineageTag: [dbo].[ref_dra_class]
+
+	/// Identifier of the class
+	column dra_id
+		dataType: string
+		sourceColumn: dra_id
+		summarizeBy: none
+
+	/// Display name
+	column dra_label
+		dataType: string
+		sourceColumn: dra_label
+		summarizeBy: none
+
+	/// Concentration by volume at each injection point Unit: ppm.
+	column dra_ppm
+		dataType: double
+		sourceColumn: dra_ppm
+		summarizeBy: none
+
+	partition ref_dra_class = entity
+		mode: directLake
+		source
+			entityName: ref_dra_class
+			schemaName: dbo
+			expressionSource: DatabaseQuery

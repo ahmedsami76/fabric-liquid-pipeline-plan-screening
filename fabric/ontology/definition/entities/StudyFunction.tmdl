@@ -1,0 +1,29 @@
+/// One of the four jobs of a hydraulics team, and what this lab does with it.
+entity StudyFunction
+	lineageTag: e784f345-2463-548e-994f-527786a4a52a
+	backingTable: ref_study_function
+	keyProperty: functionId
+
+	property functionId
+		dataType: string
+		lineageTag: c8b236aa-485b-5212-9fe0-f5ccf0c9b5f2
+		backingConfiguration
+			valueColumn: ref_study_function.function_id
+
+	property job
+		dataType: string
+		lineageTag: ffdf525d-a9b8-5b5f-b0e6-cc01159fd85d
+		backingConfiguration
+			valueColumn: ref_study_function.job
+
+	property place
+		dataType: string
+		lineageTag: 1dd16425-12fd-598e-b758-5909c308528e
+		backingConfiguration
+			valueColumn: ref_study_function.place
+
+	property inThisLab
+		dataType: string
+		lineageTag: 913ca0c8-3511-565f-b7c7-8b9badf58c1d
+		backingConfiguration
+			valueColumn: ref_study_function.in_this_lab

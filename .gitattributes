@@ -1,0 +1,5 @@
+# Every text file is checked out with LF line ends on every platform, whatever core.autocrlf says.
+# fabric/manifest.json holds a hash of every generated file, and the wheel under fabric/environment holds the lab's
+# library byte for byte: the wheel is binary and must never be touched by a line-end conversion.
+* text=auto eol=lf
+*.whl binary

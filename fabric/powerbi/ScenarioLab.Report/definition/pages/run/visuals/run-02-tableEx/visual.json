@@ -1,0 +1,213 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "run-02-tableEx",
+  "position": {
+    "x": 24,
+    "y": 110,
+    "z": 2000,
+    "width": 1232,
+    "height": 190,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "timing_stage"
+                    }
+                  },
+                  "Property": "stage_order"
+                }
+              },
+              "queryRef": "timing_stage.stage_order",
+              "nativeQueryRef": "stage_order"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "timing_stage"
+                    }
+                  },
+                  "Property": "stage"
+                }
+              },
+              "queryRef": "timing_stage.stage",
+              "nativeQueryRef": "stage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "timing_stage"
+                    }
+                  },
+                  "Property": "start_event"
+                }
+              },
+              "queryRef": "timing_stage.start_event",
+              "nativeQueryRef": "start_event"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "timing_stage"
+                    }
+                  },
+                  "Property": "stop_event"
+                }
+              },
+              "queryRef": "timing_stage.stop_event",
+              "nativeQueryRef": "stop_event"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "timing_stage"
+                    }
+                  },
+                  "Property": "seconds"
+                }
+              },
+              "queryRef": "timing_stage.seconds",
+              "nativeQueryRef": "seconds"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "timing_stage"
+                    }
+                  },
+                  "Property": "batch_size"
+                }
+              },
+              "queryRef": "timing_stage.batch_size",
+              "nativeQueryRef": "batch_size"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "timing_stage"
+                    }
+                  },
+                  "Property": "batch_unit"
+                }
+              },
+              "queryRef": "timing_stage.batch_unit",
+              "nativeQueryRef": "batch_unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "timing_stage"
+                    }
+                  },
+                  "Property": "seconds_per_unit"
+                }
+              },
+              "queryRef": "timing_stage.seconds_per_unit",
+              "nativeQueryRef": "seconds_per_unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "timing_stage"
+                    }
+                  },
+                  "Property": "basis"
+                }
+              },
+              "queryRef": "timing_stage.basis",
+              "nativeQueryRef": "basis"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "timing_stage"
+                    }
+                  },
+                  "Property": "human_work_observed"
+                }
+              },
+              "queryRef": "timing_stage.human_work_observed",
+              "nativeQueryRef": "human_work_observed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "timing_stage"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "timing_stage.status",
+              "nativeQueryRef": "status"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Timing stages'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: each timing stage with its start and stop event, its time, its batch, its basis and whether human work was observed'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

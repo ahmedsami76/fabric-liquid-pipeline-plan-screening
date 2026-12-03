@@ -1,0 +1,146 @@
+/// Eligible candidates ranked by total variable cost, with ties, and the check queue of each study. Grain: one row for each study_id, plan_id. Evidence class: screen result.
+table study_ranking
+	sourceLineageTag: [dbo].[study_ranking]
+
+	/// Candidates screened.
+	measure Candidates = COUNTROWS(study_ranking)
+		formatString: #,0
+
+	/// Candidates that passed every check with room for the model's own error. Eligible means worth a solver study, not approved.
+	measure 'Eligible candidates' = CALCULATE(COUNTROWS(study_ranking), study_ranking[status] = "eligible")
+		formatString: #,0
+
+	/// Candidates the screen cannot rule on. A point prediction alone does not clear them, and neither does a replay.
+	measure 'Flagged candidates' = CALCULATE(COUNTROWS(study_ranking), study_ranking[status] = "flagged")
+		formatString: #,0
+
+	/// Candidates ruled out, each with a reason.
+	measure 'Rejected candidates' = CALCULATE(COUNTROWS(study_ranking), study_ranking[status] = "rejected")
+		formatString: #,0
+
+	/// Cases whose replay the shortlists asked for: where an approved solver run and an engineer's time would go.
+	measure 'Replays asked for' = CALCULATE(COUNTROWS(study_ranking), NOT ISBLANK(study_ranking[check_order]))
+		formatString: #,0
+
+	/// Lowest total variable cost among eligible candidates, for one study day. Blank when nothing is eligible.
+	measure 'Lowest eligible cost (CU)' = CALCULATE(MIN(study_ranking[total_variable_cost_cu]), study_ranking[status] = "eligible")
+		formatString: #,0
+
+	/// Modeled cost difference from the same-season reference plan in the same study. Blank when the reference plan is not eligible: no difference is shown then. Modeled energy and chemical spend, not booked savings.
+	measure 'Modeled difference vs reference (CU)' = IF(HASONEVALUE(study_ranking[study_case_id]), SUM(study_ranking[delta_vs_reference_cu]))
+		formatString: +#,0;-#,0;0
+
+	/// The status of one candidate: eligible, flagged or rejected. No status authorizes an operation.
+	measure Status = SELECTEDVALUE(study_ranking[status])
+
+	/// The role of one candidate in its study's shortlist, when it has one.
+	measure 'Shortlist role' = SELECTEDVALUE(study_ranking[shortlist_role])
+
+	/// What a higher-margin alternative gains against the lowest-cost choice, in its own unit.
+	measure 'Margin gained' = SELECTEDVALUE(study_ranking[margin_gained])
+
+	/// What a higher-margin alternative gives up against the lowest-cost choice, in its own unit.
+	measure 'Margin traded away' = SELECTEDVALUE(study_ranking[margin_traded])
+
+	/// study_id and plan_id joined by a bar
+	column study_case_id
+		dataType: string
+		sourceColumn: study_case_id
+		summarizeBy: none
+
+	/// The study
+	column study_id
+		dataType: string
+		sourceColumn: study_id
+		summarizeBy: none
+
+	/// The candidate plan
+	column plan_id
+		dataType: string
+		sourceColumn: plan_id
+		summarizeBy: none
+
+	/// eligible, flagged or rejected
+	column status
+		dataType: string
+		sourceColumn: status
+		summarizeBy: none
+
+	/// Rank by cost among the eligible candidates; empty for the others
+	column rank
+		dataType: int64
+		sourceColumn: rank
+		summarizeBy: none
+
+	/// Number of the tie the candidate is in; empty when its rank is its own
+	column tie_group
+		dataType: int64
+		sourceColumn: tie_group
+		summarizeBy: none
+
+	/// Place in the listing of the eligible candidates
+	column list_order
+		dataType: int64
+		sourceColumn: list_order
+		summarizeBy: none
+
+	/// Lowest cost eligible, tied for lowest cost, higher margin alternative, reference plan, or empty
+	column shortlist_role
+		dataType: string
+		sourceColumn: shortlist_role
+		summarizeBy: none
+
+	/// Modeled cost from the ledger Unit: CU.
+	column total_variable_cost_cu
+		dataType: double
+		sourceColumn: total_variable_cost_cu
+		summarizeBy: none
+
+	/// Cost for each delivered m3; empty when the promise is not met Unit: CU/m3.
+	column cu_per_m3
+		dataType: double
+		sourceColumn: cu_per_m3
+		summarizeBy: none
+
+	/// Modeled cost difference; empty when the reference plan is not eligible or the candidate is rejected Unit: CU. Orientation: this plan minus the reference plan.
+	column delta_vs_reference_cu
+		dataType: double
+		sourceColumn: delta_vs_reference_cu
+		summarizeBy: none
+
+	/// For the higher margin alternative: the headroom it gains on the lowest-cost choice, in its own unit
+	column margin_gained
+		dataType: string
+		sourceColumn: margin_gained
+		summarizeBy: none
+
+	/// For the higher margin alternative: the headroom it gives up, in its own unit
+	column margin_traded
+		dataType: string
+		sourceColumn: margin_traded
+		summarizeBy: none
+
+	/// Among the first eligible candidates of the listing, or the reference plan
+	column in_shortlist
+		dataType: boolean
+		sourceColumn: in_shortlist
+		summarizeBy: none
+
+	/// Place in the queue of cases whose replay was asked for; empty when it was not
+	column check_order
+		dataType: int64
+		sourceColumn: check_order
+		summarizeBy: none
+
+	/// Why it was asked for
+	column check_reason
+		dataType: string
+		sourceColumn: check_reason
+		summarizeBy: none
+
+	partition study_ranking = entity
+		mode: directLake
+		source
+			entityName: study_ranking
+			schemaName: dbo
+			expressionSource: DatabaseQuery

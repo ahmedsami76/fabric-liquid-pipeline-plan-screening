@@ -1,0 +1,3838 @@
+{
+  "schema": "scenario-lab-tables/2",
+  "code_version": "scenario-lab-code-2.0.0",
+  "tables": {
+    "ref_line": {
+      "job": "casebook",
+      "description": "The one fictional study line, and the units every other table uses.",
+      "grain": "one row for each line_id",
+      "key": [
+        "line_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "line_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the fictional line"
+        },
+        {
+          "name": "line_name",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its name, which says that it is fictional"
+        },
+        {
+          "name": "interval_minutes",
+          "type": "int",
+          "unit": "min",
+          "orientation": "",
+          "description": "Length of one study interval: one steady-state slice"
+        },
+        {
+          "name": "window_hours",
+          "type": "double",
+          "unit": "h",
+          "orientation": "",
+          "description": "Length of the delivery window that a study covers"
+        },
+        {
+          "name": "n_intervals",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Intervals in the window"
+        },
+        {
+          "name": "pressure_drop_unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Unit of every pressure drop: kPa, a differential. No table holds an absolute or gauge pressure"
+        },
+        {
+          "name": "pressure_drop_orientation",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "How every pressure drop is signed: upstream minus downstream on a directed segment"
+        },
+        {
+          "name": "temperature_unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Unit of every temperature"
+        },
+        {
+          "name": "volume_unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Unit of every volume"
+        },
+        {
+          "name": "energy_unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Unit of every energy"
+        },
+        {
+          "name": "dra_unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Unit of every DRA quantity"
+        },
+        {
+          "name": "currency_unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The fictional currency unit"
+        },
+        {
+          "name": "notice",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What this casebook is, and is not"
+        },
+        {
+          "name": "casebook_version",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Names the casebook: its assumptions and the code that generates it"
+        }
+      ]
+    },
+    "ref_station": {
+      "job": "casebook",
+      "description": "The locations of the line in order: pump stations by ordinal, then one delivery point.",
+      "grain": "one row for each station_id",
+      "key": [
+        "station_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "station_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Ordinal identifier of the location"
+        },
+        {
+          "name": "line_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The line it is on"
+        },
+        {
+          "name": "station_ordinal",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Position along the line, 1 first"
+        },
+        {
+          "name": "station_name",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Ordinal name, such as Station 1"
+        },
+        {
+          "name": "station_type",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "pump_station or delivery_point"
+        },
+        {
+          "name": "units_installed",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Pump units installed (0 at the delivery point)"
+        }
+      ]
+    },
+    "ref_pump_unit": {
+      "job": "casebook",
+      "description": "The pump units of each pump station, by ordinal. Liquid pumps; nothing here is a compressor.",
+      "grain": "one row for each pump_unit_id",
+      "key": [
+        "pump_unit_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "pump_unit_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Ordinal identifier of the unit"
+        },
+        {
+          "name": "station_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The pump station it is in"
+        },
+        {
+          "name": "unit_ordinal",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Position in the station, 1 first"
+        },
+        {
+          "name": "unit_name",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Ordinal name, such as Station 1 unit 2"
+        }
+      ]
+    },
+    "ref_segment": {
+      "job": "casebook",
+      "description": "The directed segments of the line: from one location to the next, with an abstract resistance class instead of dimensions.",
+      "grain": "one row for each segment_id",
+      "key": [
+        "segment_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "segment_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Ordinal identifier of the directed segment"
+        },
+        {
+          "name": "line_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The line it is on"
+        },
+        {
+          "name": "segment_ordinal",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Position along the line, 1 first"
+        },
+        {
+          "name": "segment_name",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Ordinal name, such as Segment 1: Station 1 to Station 2"
+        },
+        {
+          "name": "from_station_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The upstream location: where the segment starts"
+        },
+        {
+          "name": "to_station_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The downstream location: where the segment ends, and where its outlet temperature is taken"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The direction in words, upstream location first"
+        },
+        {
+          "name": "resistance_class",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Abstract class of hydraulic resistance. Not a length, a diameter or a roughness"
+        }
+      ]
+    },
+    "ref_study_criterion": {
+      "job": "casebook",
+      "description": "The illustrative study criteria a profile is screened against: a temperature band with two edges and a drop allowance for each segment. They are not operating limits.",
+      "grain": "one row for each criterion_id",
+      "key": [
+        "criterion_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "criterion_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the criterion"
+        },
+        {
+          "name": "segment_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The directed segment it applies to"
+        },
+        {
+          "name": "quantity",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "temperature_c or dp_kpa"
+        },
+        {
+          "name": "edge",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "lower or upper for the temperature band; allowance for the segment drop"
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "unit": "see unit",
+          "orientation": "",
+          "description": "The edge, in the unit of its quantity"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "degC, or kPa of differential"
+        },
+        {
+          "name": "orientation",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "How the quantity is taken: at the segment outlet, or upstream minus downstream"
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "That the criterion is illustrative and was set independently of any model"
+        }
+      ]
+    },
+    "ref_study_function": {
+      "job": "casebook",
+      "description": "The four jobs a hydraulics team does, and where this lab stands on each.",
+      "grain": "one row for each function_id",
+      "key": [
+        "function_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "function_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the job"
+        },
+        {
+          "name": "job",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The job"
+        },
+        {
+          "name": "place",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its place here: the lab, an optional illustration, a distinct planning job, or outside"
+        },
+        {
+          "name": "in_this_lab",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What the lab does about it, and what it does not"
+        }
+      ]
+    },
+    "ref_season": {
+      "job": "casebook",
+      "description": "The two seasons of the casebook and the ranges their scenario families are drawn from.",
+      "grain": "one row for each season_id",
+      "key": [
+        "season_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "season_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "summer or winter"
+        },
+        {
+          "name": "season_label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Display name"
+        },
+        {
+          "name": "ground_temp_low_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Lowest ground temperature drawn for the season"
+        },
+        {
+          "name": "ground_temp_high_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Highest ground temperature drawn for the season"
+        },
+        {
+          "name": "inlet_temp_low_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Lowest liquid temperature entering the line"
+        },
+        {
+          "name": "inlet_temp_high_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Highest liquid temperature entering the line"
+        }
+      ]
+    },
+    "ref_tariff": {
+      "job": "casebook",
+      "description": "The synthetic electricity tariffs.",
+      "grain": "one row for each tariff_id",
+      "key": [
+        "tariff_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "tariff_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the tariff"
+        },
+        {
+          "name": "tariff_label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Display name, which says that it is synthetic"
+        },
+        {
+          "name": "season_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The season it is declared for; empty for the flat tariff"
+        },
+        {
+          "name": "mean_cu_per_kwh",
+          "type": "double",
+          "unit": "CU/kWh",
+          "orientation": "",
+          "description": "Mean price over the window"
+        },
+        {
+          "name": "min_cu_per_kwh",
+          "type": "double",
+          "unit": "CU/kWh",
+          "orientation": "",
+          "description": "Lowest interval price"
+        },
+        {
+          "name": "max_cu_per_kwh",
+          "type": "double",
+          "unit": "CU/kWh",
+          "orientation": "",
+          "description": "Highest interval price"
+        }
+      ]
+    },
+    "ref_tariff_interval": {
+      "job": "casebook",
+      "description": "The price of electricity in each interval of each tariff.",
+      "grain": "one row for each tariff_id, interval_index",
+      "key": [
+        "tariff_id",
+        "interval_index"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "tariff_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The tariff"
+        },
+        {
+          "name": "interval_index",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Interval of the window, 0 first"
+        },
+        {
+          "name": "interval_label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Start of the interval as hh:mm into the window"
+        },
+        {
+          "name": "cu_per_kwh",
+          "type": "double",
+          "unit": "CU/kWh",
+          "orientation": "",
+          "description": "Price of electricity in the interval"
+        }
+      ]
+    },
+    "ref_interval": {
+      "job": "casebook",
+      "description": "The intervals of the delivery window.",
+      "grain": "one row for each interval_index",
+      "key": [
+        "interval_index"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "interval_index",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Interval of the window, 0 first"
+        },
+        {
+          "name": "interval_label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Start of the interval as hh:mm into the window"
+        },
+        {
+          "name": "interval_hours",
+          "type": "double",
+          "unit": "h",
+          "orientation": "",
+          "description": "Length of the interval"
+        }
+      ]
+    },
+    "ref_price": {
+      "job": "casebook",
+      "description": "Prices that do not vary by interval.",
+      "grain": "one row for each price_id",
+      "key": [
+        "price_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "price_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the price"
+        },
+        {
+          "name": "item",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What is priced"
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "unit": "CU/L",
+          "orientation": "",
+          "description": "The price"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its unit"
+        }
+      ]
+    },
+    "ref_pump_mix": {
+      "job": "casebook",
+      "description": "Pump-mix classes: abstract study labels for how many units run. Not a setting for any station.",
+      "grain": "one row for each pump_mix_id",
+      "key": [
+        "pump_mix_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "pump_mix_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the class"
+        },
+        {
+          "name": "pump_mix_label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Display name"
+        },
+        {
+          "name": "units_running_total",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Units running along the whole line"
+        },
+        {
+          "name": "rated_flow_m3h",
+          "type": "double",
+          "unit": "m3/h",
+          "orientation": "",
+          "description": "The largest flow the class is taken to deliver"
+        }
+      ]
+    },
+    "ref_pump_mix_station": {
+      "job": "casebook",
+      "description": "Units running at each pump station under each pump-mix class.",
+      "grain": "one row for each pump_mix_id, station_id",
+      "key": [
+        "pump_mix_id",
+        "station_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "pump_mix_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The class"
+        },
+        {
+          "name": "station_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The pump station"
+        },
+        {
+          "name": "units_running",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Units running there under the class"
+        }
+      ]
+    },
+    "ref_dra_class": {
+      "job": "casebook",
+      "description": "Drag-reducing agent (DRA) classes: abstract study labels for a concentration.",
+      "grain": "one row for each dra_id",
+      "key": [
+        "dra_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "dra_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the class"
+        },
+        {
+          "name": "dra_label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Display name"
+        },
+        {
+          "name": "dra_ppm",
+          "type": "double",
+          "unit": "ppm",
+          "orientation": "",
+          "description": "Concentration by volume at each injection point"
+        }
+      ]
+    },
+    "ref_delivery_profile": {
+      "job": "casebook",
+      "description": "Delivery-profile classes: how the same total volume is spread over the window.",
+      "grain": "one row for each profile_id",
+      "key": [
+        "profile_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the class"
+        },
+        {
+          "name": "profile_label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Display name"
+        },
+        {
+          "name": "largest_share",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "Largest share of the volume in one interval"
+        },
+        {
+          "name": "smallest_share",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "Smallest share of the volume in one interval"
+        }
+      ]
+    },
+    "ref_delivery_profile_interval": {
+      "job": "casebook",
+      "description": "Share of the target volume in each interval of each delivery profile.",
+      "grain": "one row for each profile_id, interval_index",
+      "key": [
+        "profile_id",
+        "interval_index"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The class"
+        },
+        {
+          "name": "interval_index",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Interval of the window, 0 first"
+        },
+        {
+          "name": "volume_share",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "Share of the target volume delivered in the interval; shares add up to 1"
+        }
+      ]
+    },
+    "ref_month": {
+      "job": "casebook",
+      "description": "Twelve fictional planning periods of thirty study days, for the cost plan. Not calendar months.",
+      "grain": "one row for each month_id",
+      "key": [
+        "month_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "month_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the period, P01 to P12"
+        },
+        {
+          "name": "month_number",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "1 to 12"
+        },
+        {
+          "name": "month_label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Display name, such as Period 01"
+        },
+        {
+          "name": "season_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The season assumed for the period"
+        },
+        {
+          "name": "study_days",
+          "type": "int",
+          "unit": "d",
+          "orientation": "",
+          "description": "Study days in the period"
+        }
+      ]
+    },
+    "plan_candidate": {
+      "job": "casebook",
+      "description": "Every candidate plan: one pump-mix class, one DRA class, one delivery profile.",
+      "grain": "one row for each plan_id",
+      "key": [
+        "plan_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the plan"
+        },
+        {
+          "name": "pump_mix_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its pump-mix class"
+        },
+        {
+          "name": "dra_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its DRA class"
+        },
+        {
+          "name": "profile_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its delivery-profile class"
+        },
+        {
+          "name": "plan_role",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "reference, energy_intensive or dra_intensive for the three named plans; otherwise empty"
+        },
+        {
+          "name": "plan_label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Display name"
+        },
+        {
+          "name": "units_running_total",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Units running along the line"
+        },
+        {
+          "name": "dra_ppm",
+          "type": "double",
+          "unit": "ppm",
+          "orientation": "",
+          "description": "DRA concentration"
+        },
+        {
+          "name": "rated_flow_m3h",
+          "type": "double",
+          "unit": "m3/h",
+          "orientation": "",
+          "description": "The largest flow its pump-mix class is taken to deliver"
+        }
+      ]
+    },
+    "scenario_family": {
+      "job": "casebook",
+      "description": "One independent scenario: liquid, ground and load conditions. A family stays whole in one split.",
+      "grain": "one row for each family_id",
+      "key": [
+        "family_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "family_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the family"
+        },
+        {
+          "name": "season_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its season"
+        },
+        {
+          "name": "load_band",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "low, medium or high; marked below- or above- when outside all three"
+        },
+        {
+          "name": "target_volume_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "",
+          "description": "Volume to deliver in the window"
+        },
+        {
+          "name": "ground_temp_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Ground temperature"
+        },
+        {
+          "name": "inlet_temp_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Liquid temperature entering the line"
+        },
+        {
+          "name": "viscosity_cst_15c",
+          "type": "double",
+          "unit": "cSt",
+          "orientation": "",
+          "description": "Kinematic viscosity of the liquid at 15 degC"
+        },
+        {
+          "name": "density_kg_m3",
+          "type": "double",
+          "unit": "kg/m3",
+          "orientation": "",
+          "description": "Density of the liquid"
+        },
+        {
+          "name": "split",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "train, tune, calibrate, test, challenge or study"
+        },
+        {
+          "name": "purpose",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "pool (drawn from the seed) or study (written out in the configuration)"
+        },
+        {
+          "name": "replicates",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "How many times each of its cases is generated with fresh noise"
+        },
+        {
+          "name": "outage_station_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Station with a planned pump outage as a scenario input; empty when there is none"
+        },
+        {
+          "name": "outage_units",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Units out at that station"
+        },
+        {
+          "name": "casebook_version",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The casebook it belongs to"
+        }
+      ]
+    },
+    "scenario_case": {
+      "job": "casebook",
+      "description": "One family, one replicate, one plan: the unit that has a profile.",
+      "grain": "one row for each case_id",
+      "key": [
+        "case_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "case_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the case"
+        },
+        {
+          "name": "family_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its family"
+        },
+        {
+          "name": "replicate",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Replicate number, 0 first"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its plan"
+        },
+        {
+          "name": "split",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The split of its family"
+        },
+        {
+          "name": "plan_available",
+          "type": "boolean",
+          "unit": "",
+          "orientation": "",
+          "description": "False when the plan needs a pump unit that the planned outage takes away"
+        }
+      ]
+    },
+    "split_manifest": {
+      "job": "casebook",
+      "description": "How the families are divided, by season and load. Splitting happens before any preprocessing. Families are independent; cases, slices and profile rows are not.",
+      "grain": "one row for each split, season_id, load_band",
+      "key": [
+        "split",
+        "season_id",
+        "load_band"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "split",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "train, tune, calibrate, test, challenge or study"
+        },
+        {
+          "name": "season_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Season of the cell"
+        },
+        {
+          "name": "load_band",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Load band of the cell"
+        },
+        {
+          "name": "families",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Independent scenario families in the cell"
+        },
+        {
+          "name": "cases",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Cases of those families: every replicate and plan"
+        },
+        {
+          "name": "slices",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Steady-state slices: cases times intervals"
+        },
+        {
+          "name": "profile_rows",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Rows of one quantity: slices times directed segments. The support of an error measure, not a count of cases"
+        }
+      ]
+    },
+    "study": {
+      "job": "casebook",
+      "description": "One comparison: a scenario family, a tariff and the declared same-season reference plan.",
+      "grain": "one row for each study_id",
+      "key": [
+        "study_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the study"
+        },
+        {
+          "name": "study_title",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What the study asks"
+        },
+        {
+          "name": "purpose",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "story or edge case"
+        },
+        {
+          "name": "story_step",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Where it appears in the ten-minute story; empty when it does not"
+        },
+        {
+          "name": "family_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The scenario family"
+        },
+        {
+          "name": "tariff_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The tariff"
+        },
+        {
+          "name": "reference_plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The declared reference plan"
+        },
+        {
+          "name": "season_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Season of the family"
+        },
+        {
+          "name": "load_band",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Load band of the family"
+        },
+        {
+          "name": "target_volume_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "",
+          "description": "The delivery promise that is held fixed"
+        }
+      ]
+    },
+    "study_case": {
+      "job": "casebook",
+      "description": "The candidates of each study: every plan, with the case that carries its ledger and its profile.",
+      "grain": "one row for each study_id, plan_id",
+      "key": [
+        "study_id",
+        "plan_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented assumption",
+      "columns": [
+        {
+          "name": "study_case_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "study_id and plan_id joined by a bar"
+        },
+        {
+          "name": "study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The study"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The candidate plan"
+        },
+        {
+          "name": "case_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The case of the study's family that carries this plan"
+        },
+        {
+          "name": "case_key",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Names the assumptions of the case. A replay has to carry the same key to be compared"
+        }
+      ]
+    },
+    "case_profile_reference": {
+      "job": "casebook",
+      "description": "Reference profiles of the pool cases from the seeded stand-in generator: segment drop and outlet temperature. Not solver output, and not an observation.",
+      "grain": "one row for each case_id, interval_index, segment_id",
+      "key": [
+        "case_id",
+        "interval_index",
+        "segment_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "synthetic reference simulation (stand-in generator)",
+      "columns": [
+        {
+          "name": "case_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The case"
+        },
+        {
+          "name": "interval_index",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Interval of the window, 0 first: one steady-state slice"
+        },
+        {
+          "name": "segment_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The directed segment"
+        },
+        {
+          "name": "dp_kpa",
+          "type": "double",
+          "unit": "kPa",
+          "orientation": "upstream minus downstream on the directed segment",
+          "description": "Signed pressure drop on the segment, a differential"
+        },
+        {
+          "name": "temperature_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "at the outlet of the directed segment",
+          "description": "Temperature of the liquid at the segment outlet"
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Where the values come from: synthetic_stand_in"
+        }
+      ]
+    },
+    "case_interval_ledger": {
+      "job": "casebook",
+      "description": "The interval ledger of every case: delivery, electricity and DRA estimated from assumptions and plan choices before anything is simulated. One row for each case and interval; never sum a profile table instead.",
+      "grain": "one row for each case_id, interval_index",
+      "key": [
+        "case_id",
+        "interval_index"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "ledger estimate from assumptions",
+      "columns": [
+        {
+          "name": "case_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The case"
+        },
+        {
+          "name": "interval_index",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Interval of the window, 0 first"
+        },
+        {
+          "name": "interval_hours",
+          "type": "double",
+          "unit": "h",
+          "orientation": "",
+          "description": "Duration of the interval"
+        },
+        {
+          "name": "requested_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "",
+          "description": "Volume the delivery profile asks for in the interval"
+        },
+        {
+          "name": "delivered_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "",
+          "description": "Volume delivered: the request, capped at the rated flow of the pump-mix class"
+        },
+        {
+          "name": "flow_m3h",
+          "type": "double",
+          "unit": "m3/h",
+          "orientation": "",
+          "description": "Flow of the interval"
+        },
+        {
+          "name": "electricity_kwh",
+          "type": "double",
+          "unit": "kWh",
+          "orientation": "",
+          "description": "Electricity of the pump stations in the interval, by the ledger's assumptions"
+        },
+        {
+          "name": "dra_litres",
+          "type": "double",
+          "unit": "L",
+          "orientation": "",
+          "description": "DRA injected in the interval"
+        },
+        {
+          "name": "assumed_lift_kpa",
+          "type": "double",
+          "unit": "kPa",
+          "orientation": "",
+          "description": "The lift the ledger assumed, summed over the pump stations. An accounting assumption, not a predicted drop"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Where the values come from: ledger estimate from assumptions"
+        }
+      ]
+    },
+    "adapter_status": {
+      "job": "casebook",
+      "description": "The two read-only file contracts and whether an authorized file was supplied to each.",
+      "grain": "one row for each adapter",
+      "key": [
+        "adapter"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "status of a file contract",
+      "columns": [
+        {
+          "name": "adapter",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "reference_export or model_predictions"
+        },
+        {
+          "name": "contract",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The name and version of the file layout"
+        },
+        {
+          "name": "what_it_would_hold",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What a file in this contract holds"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "unavailable, loaded or rejected"
+        },
+        {
+          "name": "supplied_path",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The configured path, empty when none"
+        },
+        {
+          "name": "rows_read",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Rows accepted"
+        },
+        {
+          "name": "rows_rejected",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Rows refused"
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Why, in words"
+        }
+      ]
+    },
+    "import_unknown": {
+      "job": "casebook",
+      "description": "What is not known about each possible import, one thing in each row. A file contract grants none of these, and nothing in the lab can change a status here.",
+      "grain": "one row for each unknown_id",
+      "key": [
+        "unknown_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "status of a file contract",
+      "columns": [
+        {
+          "name": "unknown_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The import and the unknown, as one name"
+        },
+        {
+          "name": "adapter",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The possible import"
+        },
+        {
+          "name": "unknown",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "permission, licensing, execution, interface or data_handling"
+        },
+        {
+          "name": "question",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What has to be established, and by somebody who can answer it"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Always unknown in this lab"
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "That the lab does not establish it"
+        }
+      ]
+    },
+    "model_version": {
+      "job": "train",
+      "description": "One row for each fitted estimator, with everything that decides it.",
+      "grain": "one row for each model_version_id",
+      "key": [
+        "model_version_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "record of the run",
+      "columns": [
+        {
+          "name": "model_version_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Names the fitted estimator: a hash of everything in this row"
+        },
+        {
+          "name": "estimator",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "surrogate or baseline"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What kind of model it is"
+        },
+        {
+          "name": "casebook_version",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The casebook it was fitted on"
+        },
+        {
+          "name": "feature_schema",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The feature columns, the outputs and the constants of the transforms"
+        },
+        {
+          "name": "split_hash",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Which family is in which split"
+        },
+        {
+          "name": "seed",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "The seed of the casebook"
+        },
+        {
+          "name": "code_version",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The version of the calculation code"
+        },
+        {
+          "name": "config_hash",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The whole configuration"
+        },
+        {
+          "name": "penalty",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "The ridge penalty chosen on the tuning families; empty for the baseline"
+        },
+        {
+          "name": "training_families",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Independent families it was fitted on"
+        },
+        {
+          "name": "training_cases",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Cases of those families"
+        },
+        {
+          "name": "training_slices",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Steady-state slices of those cases: the rows of the fit"
+        },
+        {
+          "name": "outputs",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Outputs predicted: directed segments times quantities"
+        },
+        {
+          "name": "artifact_path",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The file that holds the fitted parameters"
+        }
+      ]
+    },
+    "model_metric": {
+      "job": "train",
+      "description": "Held-out error of each estimator against matched synthetic reference simulation: overall and by season and load, for each quantity. Never against an observation.",
+      "grain": "one row for each model_version_id, split, slice_type, slice, quantity",
+      "key": [
+        "model_version_id",
+        "split",
+        "slice_type",
+        "slice",
+        "quantity"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "measured against synthetic reference simulation (stand-in generator)",
+      "columns": [
+        {
+          "name": "model_version_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The fitted estimator"
+        },
+        {
+          "name": "estimator",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "surrogate or baseline"
+        },
+        {
+          "name": "split",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "test or challenge"
+        },
+        {
+          "name": "slice_type",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "overall, season, load_band or season_and_load"
+        },
+        {
+          "name": "slice",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The slice"
+        },
+        {
+          "name": "quantity",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "dp_kpa or temperature_c"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "kPa of differential, or degC"
+        },
+        {
+          "name": "families",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Independent held-out families behind the row"
+        },
+        {
+          "name": "cases",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Held-out cases of those families. Not independent of one another"
+        },
+        {
+          "name": "profile_rows",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Matched rows: cases times intervals times segments. The support of the measures, not a count of cases"
+        },
+        {
+          "name": "mae",
+          "type": "double",
+          "unit": "see unit",
+          "orientation": "",
+          "description": "Mean absolute error: the typical error"
+        },
+        {
+          "name": "rmse",
+          "type": "double",
+          "unit": "see unit",
+          "orientation": "",
+          "description": "Root mean squared error"
+        },
+        {
+          "name": "p95_abs_error",
+          "type": "double",
+          "unit": "see unit",
+          "orientation": "",
+          "description": "95th percentile of the absolute error"
+        },
+        {
+          "name": "max_abs_error",
+          "type": "double",
+          "unit": "see unit",
+          "orientation": "",
+          "description": "Largest absolute error"
+        },
+        {
+          "name": "bias",
+          "type": "double",
+          "unit": "see unit",
+          "orientation": "prediction minus reference",
+          "description": "Mean signed error"
+        },
+        {
+          "name": "r2",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "Coefficient of determination; empty where the reference does not vary"
+        },
+        {
+          "name": "band_coverage_observed",
+          "type": "double",
+          "unit": "share",
+          "orientation": "",
+          "description": "Share of held-out values inside the error band"
+        },
+        {
+          "name": "band_coverage_nominal",
+          "type": "double",
+          "unit": "share",
+          "orientation": "",
+          "description": "The share the band was calibrated for"
+        },
+        {
+          "name": "weighting",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "How rows are weighted in every measure of the row"
+        }
+      ]
+    },
+    "band_calibration": {
+      "job": "train",
+      "description": "Half-width of the empirical error band, from validation residuals of the calibration families.",
+      "grain": "one row for each model_version_id, season_id, segment_id, quantity",
+      "key": [
+        "model_version_id",
+        "season_id",
+        "segment_id",
+        "quantity"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "record of the run",
+      "columns": [
+        {
+          "name": "model_version_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The fitted estimator"
+        },
+        {
+          "name": "estimator",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "surrogate or baseline"
+        },
+        {
+          "name": "season_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Season the band is for"
+        },
+        {
+          "name": "segment_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The directed segment"
+        },
+        {
+          "name": "quantity",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "dp_kpa or temperature_c"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "kPa of differential, or degC"
+        },
+        {
+          "name": "band_quantile",
+          "type": "double",
+          "unit": "share",
+          "orientation": "",
+          "description": "The quantile of absolute residuals that is the half-width"
+        },
+        {
+          "name": "halfwidth",
+          "type": "double",
+          "unit": "see unit",
+          "orientation": "half-width, to both sides of the prediction",
+          "description": "Half-width of the band"
+        },
+        {
+          "name": "calibration_slices",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Slices of the calibration families behind it"
+        }
+      ]
+    },
+    "coverage_envelope": {
+      "job": "train",
+      "description": "What the training families cover: the range of each input, and the families in each season and load.",
+      "grain": "one row for each kind, name",
+      "key": [
+        "kind",
+        "name"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "record of the run",
+      "columns": [
+        {
+          "name": "kind",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "range (an input) or cell (a season and load)"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The input, or a season and a load band joined by a slash"
+        },
+        {
+          "name": "low",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "Lowest training value of the input"
+        },
+        {
+          "name": "high",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "Highest training value of the input"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Unit of the input"
+        },
+        {
+          "name": "training_families",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Families behind the entry"
+        }
+      ]
+    },
+    "penalty_search": {
+      "job": "train",
+      "description": "Every ridge penalty tried and its error on the tuning families.",
+      "grain": "one row for each model_version_id, penalty",
+      "key": [
+        "model_version_id",
+        "penalty"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "record of the run",
+      "columns": [
+        {
+          "name": "model_version_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The surrogate's version"
+        },
+        {
+          "name": "penalty",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "Penalty tried"
+        },
+        {
+          "name": "tune_score",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "Mean over outputs of the mean absolute error divided by the output's spread in training"
+        },
+        {
+          "name": "chosen",
+          "type": "boolean",
+          "unit": "",
+          "orientation": "",
+          "description": "True for the penalty that was kept"
+        }
+      ]
+    },
+    "scoring_run": {
+      "job": "screen",
+      "description": "One row for the screening run: the model version it pinned and everything else it used.",
+      "grain": "one row for each run_id",
+      "key": [
+        "run_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "record of the run",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Names the run: a hash of the versions below"
+        },
+        {
+          "name": "estimator",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The estimator that screened"
+        },
+        {
+          "name": "model_version_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its pinned version"
+        },
+        {
+          "name": "baseline_version_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The baseline it was compared with"
+        },
+        {
+          "name": "casebook_version",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The casebook"
+        },
+        {
+          "name": "assumptions_version",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Criteria, tariffs, prices and tolerances"
+        },
+        {
+          "name": "feature_schema",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The feature schema of the model"
+        },
+        {
+          "name": "code_version",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The version of the calculation code"
+        },
+        {
+          "name": "seed",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "The seed of the casebook"
+        },
+        {
+          "name": "studies",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Studies screened"
+        },
+        {
+          "name": "candidates",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Candidates screened"
+        },
+        {
+          "name": "replays_requested",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Replays the shortlists asked for"
+        }
+      ]
+    },
+    "case_profile_prediction": {
+      "job": "screen",
+      "description": "The surrogate's predicted profile of every study candidate, with its error band. A profile table: never sum it to get a volume, an energy or a cost.",
+      "grain": "one row for each study_id, plan_id, interval_index, segment_id",
+      "key": [
+        "study_id",
+        "plan_id",
+        "interval_index",
+        "segment_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "prediction of a screening estimator",
+      "columns": [
+        {
+          "name": "study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The study"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The candidate plan"
+        },
+        {
+          "name": "interval_index",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Interval of the window, 0 first"
+        },
+        {
+          "name": "segment_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The directed segment"
+        },
+        {
+          "name": "dp_kpa",
+          "type": "double",
+          "unit": "kPa",
+          "orientation": "upstream minus downstream on the directed segment",
+          "description": "Predicted signed pressure drop on the segment, a differential"
+        },
+        {
+          "name": "temperature_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "at the outlet of the directed segment",
+          "description": "Predicted temperature at the segment outlet"
+        },
+        {
+          "name": "dp_band_kpa",
+          "type": "double",
+          "unit": "kPa",
+          "orientation": "half-width, to both sides of the prediction",
+          "description": "Half-width of the error band of the drop"
+        },
+        {
+          "name": "temperature_band_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "half-width, to both sides of the prediction",
+          "description": "Half-width of the error band of the temperature"
+        }
+      ]
+    },
+    "replay_profile": {
+      "job": "screen",
+      "description": "Replay profiles of the candidates a shortlist asked to check. From the stand-in unless a file was supplied.",
+      "grain": "one row for each study_id, plan_id, interval_index, segment_id",
+      "key": [
+        "study_id",
+        "plan_id",
+        "interval_index",
+        "segment_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "synthetic reference simulation (stand-in generator), unless the source says a file was supplied",
+      "columns": [
+        {
+          "name": "study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The study"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The candidate plan"
+        },
+        {
+          "name": "interval_index",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Interval of the window, 0 first"
+        },
+        {
+          "name": "segment_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The directed segment"
+        },
+        {
+          "name": "dp_kpa",
+          "type": "double",
+          "unit": "kPa",
+          "orientation": "upstream minus downstream on the directed segment",
+          "description": "Replayed signed pressure drop on the segment, a differential"
+        },
+        {
+          "name": "temperature_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "at the outlet of the directed segment",
+          "description": "Replayed temperature at the segment outlet"
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The source class of the replay"
+        }
+      ]
+    },
+    "case_interval_cost": {
+      "job": "screen",
+      "description": "The ledger of every study candidate priced by interval under the study's tariff.",
+      "grain": "one row for each study_id, plan_id, interval_index",
+      "key": [
+        "study_id",
+        "plan_id",
+        "interval_index"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "ledger estimate from assumptions, priced",
+      "columns": [
+        {
+          "name": "study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The study"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The candidate plan"
+        },
+        {
+          "name": "interval_index",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Interval of the window, 0 first"
+        },
+        {
+          "name": "interval_hours",
+          "type": "double",
+          "unit": "h",
+          "orientation": "",
+          "description": "Duration of the interval"
+        },
+        {
+          "name": "flow_m3h",
+          "type": "double",
+          "unit": "m3/h",
+          "orientation": "",
+          "description": "Flow of the interval, from the ledger"
+        },
+        {
+          "name": "delivered_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "",
+          "description": "Volume delivered in the interval, from the ledger"
+        },
+        {
+          "name": "electricity_kwh",
+          "type": "double",
+          "unit": "kWh",
+          "orientation": "",
+          "description": "Electricity of the interval, from the ledger"
+        },
+        {
+          "name": "cu_per_kwh",
+          "type": "double",
+          "unit": "CU/kWh",
+          "orientation": "",
+          "description": "Price of electricity in the interval"
+        },
+        {
+          "name": "electricity_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "Electricity times price"
+        },
+        {
+          "name": "dra_litres",
+          "type": "double",
+          "unit": "L",
+          "orientation": "",
+          "description": "DRA of the interval, from the ledger"
+        },
+        {
+          "name": "dra_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "DRA times its price"
+        }
+      ]
+    },
+    "case_cost": {
+      "job": "screen",
+      "description": "Window totals of every study candidate, priced once from the ledger. One row for each study and plan, whatever screened it.",
+      "grain": "one row for each study_id, plan_id",
+      "key": [
+        "study_id",
+        "plan_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "ledger estimate from assumptions, priced",
+      "columns": [
+        {
+          "name": "study_case_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "study_id and plan_id joined by a bar"
+        },
+        {
+          "name": "study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The study"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The candidate plan"
+        },
+        {
+          "name": "tariff_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The tariff of the study"
+        },
+        {
+          "name": "cost_source",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Where the quantities come from: ledger estimate from assumptions"
+        },
+        {
+          "name": "electricity_kwh",
+          "type": "double",
+          "unit": "kWh",
+          "orientation": "",
+          "description": "Electricity over the window"
+        },
+        {
+          "name": "electricity_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "Its modeled cost"
+        },
+        {
+          "name": "dra_litres",
+          "type": "double",
+          "unit": "L",
+          "orientation": "",
+          "description": "DRA over the window"
+        },
+        {
+          "name": "dra_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "Its modeled cost"
+        },
+        {
+          "name": "total_variable_cost_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "Electricity and DRA added once. Modeled spend, not a booked saving"
+        },
+        {
+          "name": "delivered_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "",
+          "description": "Volume delivered over the window"
+        },
+        {
+          "name": "target_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "",
+          "description": "The promised volume"
+        },
+        {
+          "name": "delivery_met",
+          "type": "boolean",
+          "unit": "",
+          "orientation": "",
+          "description": "Whether the delivery is within the declared tolerance of the target"
+        },
+        {
+          "name": "cu_per_m3",
+          "type": "double",
+          "unit": "CU/m3",
+          "orientation": "",
+          "description": "Total divided by delivered volume; empty when the promise is not met"
+        },
+        {
+          "name": "window_hours",
+          "type": "double",
+          "unit": "h",
+          "orientation": "",
+          "description": "The promised window"
+        },
+        {
+          "name": "hours_to_target",
+          "type": "double",
+          "unit": "h",
+          "orientation": "",
+          "description": "Time at which the cumulative delivery reaches the target less the tolerance; empty when it never does"
+        },
+        {
+          "name": "throughput_m3h",
+          "type": "double",
+          "unit": "m3/h",
+          "orientation": "",
+          "description": "Delivered volume divided by the window"
+        }
+      ]
+    },
+    "case_screening": {
+      "job": "screen",
+      "description": "The status of every study candidate, its reason, and its two headrooms with where each is least. The headrooms are in different units and are never combined.",
+      "grain": "one row for each study_id, plan_id",
+      "key": [
+        "study_id",
+        "plan_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "screen result",
+      "columns": [
+        {
+          "name": "study_case_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "study_id and plan_id joined by a bar"
+        },
+        {
+          "name": "study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The study"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The candidate plan"
+        },
+        {
+          "name": "case_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The case that carries the plan"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "eligible, flagged or rejected, after the replays. No status authorizes an operation"
+        },
+        {
+          "name": "status_kind",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "For a case that is not eligible: whether it fails a check, the evidence is insufficient, or it is too close to tell"
+        },
+        {
+          "name": "screened_status",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What the screen said before any replay was looked at"
+        },
+        {
+          "name": "reason_code",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The deciding reason; empty for an eligible case"
+        },
+        {
+          "name": "reason_text",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The same in words"
+        },
+        {
+          "name": "all_reason_codes",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Every reason, the deciding one first, separated by semicolons"
+        },
+        {
+          "name": "coverage",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Where the study's inputs stand against the training coverage"
+        },
+        {
+          "name": "temperature_headroom_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "distance to the nearer edge of the band: positive inside the band",
+          "description": "Least distance of the predicted temperature to the nearer edge of the band, over the whole profile"
+        },
+        {
+          "name": "temperature_edge",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The edge that headroom is to: lower or upper"
+        },
+        {
+          "name": "temperature_segment_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The segment outlet where it is least"
+        },
+        {
+          "name": "temperature_interval",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "The interval where it is least"
+        },
+        {
+          "name": "temperature_standing",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The prediction with its error band against the band: inside, touching, outside or missing"
+        },
+        {
+          "name": "drop_headroom_kpa",
+          "type": "double",
+          "unit": "kPa",
+          "orientation": "allowance minus signed drop: positive inside the allowance",
+          "description": "Smallest allowance minus predicted signed drop, over the whole profile"
+        },
+        {
+          "name": "drop_segment_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The segment where it is smallest"
+        },
+        {
+          "name": "drop_interval",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "The interval where it is smallest"
+        },
+        {
+          "name": "drop_standing",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The prediction with its error band against the allowance: inside, touching, outside or missing"
+        },
+        {
+          "name": "delivered_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "",
+          "description": "Volume delivered, from the ledger"
+        },
+        {
+          "name": "target_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "",
+          "description": "The promised volume"
+        },
+        {
+          "name": "shortfall_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "target minus delivered, never negative",
+          "description": "What is missing from the target"
+        },
+        {
+          "name": "estimator",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The estimator that screened"
+        },
+        {
+          "name": "model_version_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its version"
+        }
+      ]
+    },
+    "study_ranking": {
+      "job": "screen",
+      "description": "Eligible candidates ranked by total variable cost, with ties, and the check queue of each study.",
+      "grain": "one row for each study_id, plan_id",
+      "key": [
+        "study_id",
+        "plan_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "screen result",
+      "columns": [
+        {
+          "name": "study_case_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "study_id and plan_id joined by a bar"
+        },
+        {
+          "name": "study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The study"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The candidate plan"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "eligible, flagged or rejected"
+        },
+        {
+          "name": "rank",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Rank by cost among the eligible candidates; empty for the others"
+        },
+        {
+          "name": "tie_group",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Number of the tie the candidate is in; empty when its rank is its own"
+        },
+        {
+          "name": "list_order",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Place in the listing of the eligible candidates"
+        },
+        {
+          "name": "shortlist_role",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Lowest cost eligible, tied for lowest cost, higher margin alternative, reference plan, or empty"
+        },
+        {
+          "name": "total_variable_cost_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "Modeled cost from the ledger"
+        },
+        {
+          "name": "cu_per_m3",
+          "type": "double",
+          "unit": "CU/m3",
+          "orientation": "",
+          "description": "Cost for each delivered m3; empty when the promise is not met"
+        },
+        {
+          "name": "delta_vs_reference_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "this plan minus the reference plan",
+          "description": "Modeled cost difference; empty when the reference plan is not eligible or the candidate is rejected"
+        },
+        {
+          "name": "margin_gained",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "For the higher margin alternative: the headroom it gains on the lowest-cost choice, in its own unit"
+        },
+        {
+          "name": "margin_traded",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "For the higher margin alternative: the headroom it gives up, in its own unit"
+        },
+        {
+          "name": "in_shortlist",
+          "type": "boolean",
+          "unit": "",
+          "orientation": "",
+          "description": "Among the first eligible candidates of the listing, or the reference plan"
+        },
+        {
+          "name": "check_order",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Place in the queue of cases whose replay was asked for; empty when it was not"
+        },
+        {
+          "name": "check_reason",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Why it was asked for"
+        }
+      ]
+    },
+    "study_summary": {
+      "job": "screen",
+      "description": "The outcome of each study in one row.",
+      "grain": "one row for each study_id",
+      "key": [
+        "study_id"
+      ],
+      "nature": "measured at run time, different on every run",
+      "evidence_class": "screen result",
+      "columns": [
+        {
+          "name": "study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The study"
+        },
+        {
+          "name": "outcome",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "shortlist, or no feasible shortlist"
+        },
+        {
+          "name": "outcome_detail",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Without a shortlist: whether the candidates fail a check or the evidence is insufficient"
+        },
+        {
+          "name": "coverage",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Where the study's inputs stand against the training coverage"
+        },
+        {
+          "name": "coverage_note",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Which inputs are outside, when any is"
+        },
+        {
+          "name": "candidates",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Candidates screened"
+        },
+        {
+          "name": "eligible",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Eligible after the replays"
+        },
+        {
+          "name": "flagged",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Flagged: uncertain, a review is needed"
+        },
+        {
+          "name": "rejected",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Rejected"
+        },
+        {
+          "name": "lowest_cost_plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The first-listed candidate of rank 1; empty without a shortlist"
+        },
+        {
+          "name": "lowest_cost_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "Its modeled cost"
+        },
+        {
+          "name": "tied_for_lowest",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Other candidates within the tie tolerance of it"
+        },
+        {
+          "name": "tied_plan_ids",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Their plans, separated by semicolons"
+        },
+        {
+          "name": "higher_margin_plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The higher margin alternative, when there is one"
+        },
+        {
+          "name": "higher_margin_cost_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "Its modeled cost"
+        },
+        {
+          "name": "margin_gained",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The headroom it gains on the lowest-cost choice, in its own unit"
+        },
+        {
+          "name": "margin_traded",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The headroom it gives up, in its own unit"
+        },
+        {
+          "name": "reference_plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The declared same-season reference plan"
+        },
+        {
+          "name": "reference_status",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its status in this study"
+        },
+        {
+          "name": "reference_reason",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Why it is not eligible, when it is not"
+        },
+        {
+          "name": "reference_cost_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "Its modeled cost; empty when it is not eligible"
+        },
+        {
+          "name": "lowest_vs_reference_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "the lowest-cost choice minus the reference plan",
+          "description": "Modeled cost difference of the lowest-cost choice; empty when the reference plan is not eligible"
+        },
+        {
+          "name": "delta_suppressed_reason",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Why no difference against the reference plan is shown, when none is"
+        },
+        {
+          "name": "queued_for_check",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Replays asked for"
+        },
+        {
+          "name": "estimator",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The estimator that screened"
+        },
+        {
+          "name": "model_version_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Its version"
+        },
+        {
+          "name": "screening_seconds",
+          "type": "double",
+          "unit": "s",
+          "orientation": "",
+          "description": "Computation: predicting, screening and ranking the candidates of the study"
+        },
+        {
+          "name": "seconds_to_shortlist",
+          "type": "double",
+          "unit": "s",
+          "orientation": "",
+          "description": "Computation: from reading the study's brief to its shortlist with evidence"
+        },
+        {
+          "name": "timing_label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What kind of time this is: measured locally, computation only"
+        }
+      ]
+    },
+    "case_evidence": {
+      "job": "screen",
+      "description": "The evidence behind every study candidate: how far up the ladder it has been taken. Evidence is separate from eligibility.",
+      "grain": "one row for each study_id, plan_id",
+      "key": [
+        "study_id",
+        "plan_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "evidence record",
+      "columns": [
+        {
+          "name": "study_case_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "study_id and plan_id joined by a bar"
+        },
+        {
+          "name": "study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The study"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The candidate plan"
+        },
+        {
+          "name": "evidence_level",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "screened or reference-checked"
+        },
+        {
+          "name": "screened_by",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The estimator and version that screened"
+        },
+        {
+          "name": "replay_status",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "not requested, matched, missing or mismatched"
+        },
+        {
+          "name": "replay_source_type",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The source class of the replay"
+        },
+        {
+          "name": "replay_standing",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "A matched replay against the criteria, compared directly: inside, touching or outside"
+        },
+        {
+          "name": "replay_agrees",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What the replay says of the screen's status"
+        },
+        {
+          "name": "max_abs_dp_diff_kpa",
+          "type": "double",
+          "unit": "kPa",
+          "orientation": "absolute value of replay minus prediction",
+          "description": "Largest discrepancy of the drop between replay and prediction"
+        },
+        {
+          "name": "max_abs_temperature_diff_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "absolute value of replay minus prediction",
+          "description": "Largest discrepancy of the temperature between replay and prediction"
+        },
+        {
+          "name": "replay_share_within_band",
+          "type": "double",
+          "unit": "share",
+          "orientation": "",
+          "description": "Share of replayed values inside the prediction's error band"
+        },
+        {
+          "name": "replay_drop_headroom_kpa",
+          "type": "double",
+          "unit": "kPa",
+          "orientation": "allowance minus signed drop: positive inside the allowance",
+          "description": "The replay's own smallest allowance minus signed drop"
+        },
+        {
+          "name": "replay_temperature_headroom_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "distance to the nearer edge of the band: positive inside the band",
+          "description": "The replay's own least distance to the nearer edge of the temperature band"
+        },
+        {
+          "name": "solver_check",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Always not performed in this lab"
+        },
+        {
+          "name": "engineer_review",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Always not performed in this lab"
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What is to be said about the replay"
+        }
+      ]
+    },
+    "agreement_metric": {
+      "job": "screen",
+      "description": "How the screen's verdicts stand against reference data, for held-out families and for replays.",
+      "grain": "one row for each scope, metric",
+      "key": [
+        "scope",
+        "metric"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "measured against synthetic reference simulation (stand-in generator)",
+      "columns": [
+        {
+          "name": "scope",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "test, challenge or study replays"
+        },
+        {
+          "name": "metric",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What is counted"
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "The count or share"
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "How to read it"
+        }
+      ]
+    },
+    "price_consumption_effect": {
+      "job": "screen",
+      "description": "A change of cost between two studies split into what the tariff did and what consumption did.",
+      "grain": "one row for each comparison_id",
+      "key": [
+        "comparison_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "arithmetic on ledger costs",
+      "columns": [
+        {
+          "name": "comparison_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the comparison"
+        },
+        {
+          "name": "basis",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "same plan, or lowest cost eligible in each study"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The plan, for a same-plan comparison"
+        },
+        {
+          "name": "base_study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "First conditions at the first tariff"
+        },
+        {
+          "name": "price_study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "First conditions at the second tariff"
+        },
+        {
+          "name": "consumption_study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Second conditions at the first tariff"
+        },
+        {
+          "name": "both_study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Second conditions at the second tariff"
+        },
+        {
+          "name": "shown",
+          "type": "boolean",
+          "unit": "",
+          "orientation": "",
+          "description": "False when a plan is not eligible in one of the studies: no difference is shown then"
+        },
+        {
+          "name": "suppressed_reason",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Why it is not shown"
+        },
+        {
+          "name": "base_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "Cost at the first conditions and tariff"
+        },
+        {
+          "name": "price_effect_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "second tariff minus first tariff",
+          "description": "Change from the tariff alone"
+        },
+        {
+          "name": "consumption_effect_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "second conditions minus first conditions",
+          "description": "Change from conditions alone, at the first tariff"
+        },
+        {
+          "name": "interaction_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "What belongs to neither alone"
+        },
+        {
+          "name": "total_change_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "the later study minus the base study",
+          "description": "The whole change; the three parts add up to it"
+        }
+      ]
+    },
+    "cost_plan_month": {
+      "job": "screen",
+      "description": "Modeled variable cost by fictional planning period, for the cost plan. Not a forecast and not a budget.",
+      "grain": "one row for each month_id, plan_basis, cost_line",
+      "key": [
+        "month_id",
+        "plan_basis",
+        "cost_line"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "arithmetic on ledger costs",
+      "columns": [
+        {
+          "name": "month_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Planning period"
+        },
+        {
+          "name": "season_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Season assumed for the period"
+        },
+        {
+          "name": "study_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The study whose daily cost is carried into the period"
+        },
+        {
+          "name": "plan_basis",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "lowest cost eligible, higher margin alternative or reference plan"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The plan that the basis picks in that study; empty when there is none"
+        },
+        {
+          "name": "cost_line",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Electricity or DRA"
+        },
+        {
+          "name": "quantity",
+          "type": "double",
+          "unit": "kWh or L",
+          "orientation": "",
+          "description": "Consumption in the period"
+        },
+        {
+          "name": "quantity_unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "kWh or L"
+        },
+        {
+          "name": "modeled_cost_cu",
+          "type": "double",
+          "unit": "CU",
+          "orientation": "",
+          "description": "Modeled variable cost in the period; empty when the basis has no eligible plan"
+        },
+        {
+          "name": "delivered_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "",
+          "description": "Volume delivered in the period"
+        },
+        {
+          "name": "study_days",
+          "type": "int",
+          "unit": "d",
+          "orientation": "",
+          "description": "Study days in the period"
+        }
+      ]
+    },
+    "quality_check": {
+      "job": "screen",
+      "description": "Checks the run makes on its own outputs. A failed check is written down, not hidden.",
+      "grain": "one row for each check_id",
+      "key": [
+        "check_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "record of the run",
+      "columns": [
+        {
+          "name": "check_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the check"
+        },
+        {
+          "name": "area",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "splits, units, accounting, ranking, evidence or contracts"
+        },
+        {
+          "name": "passed",
+          "type": "boolean",
+          "unit": "",
+          "orientation": "",
+          "description": "Whether it passed"
+        },
+        {
+          "name": "observed",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What was found"
+        },
+        {
+          "name": "expected",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What was required"
+        }
+      ]
+    },
+    "run_timing": {
+      "job": "screen",
+      "description": "Wall time of each step of the run that wrote the tables. Computation only.",
+      "grain": "one row for each step",
+      "key": [
+        "step"
+      ],
+      "nature": "measured at run time, different on every run",
+      "evidence_class": "timing of computation",
+      "columns": [
+        {
+          "name": "step",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The step"
+        },
+        {
+          "name": "stage",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "setup, screening, evidence assembly, shortlist triage or checks of the run"
+        },
+        {
+          "name": "seconds",
+          "type": "double",
+          "unit": "s",
+          "orientation": "",
+          "description": "Wall time"
+        },
+        {
+          "name": "rows",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Rows the step handled"
+        },
+        {
+          "name": "environment",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Where the run happened: local or fabric"
+        },
+        {
+          "name": "timing_label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What kind of time this is: measured locally, computation only"
+        }
+      ]
+    },
+    "timing_stage": {
+      "job": "screen",
+      "description": "What was timed and what was not: setup, screening for each case, time to a decision-ready shortlist, and signoff. Human stages are not measured and nothing is added up into an end-to-end time.",
+      "grain": "one row for each stage_order",
+      "key": [
+        "stage_order"
+      ],
+      "nature": "measured at run time, different on every run",
+      "evidence_class": "timing of computation",
+      "columns": [
+        {
+          "name": "stage_order",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Order of the stage"
+        },
+        {
+          "name": "stage",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The stage"
+        },
+        {
+          "name": "start_event",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What starts the clock"
+        },
+        {
+          "name": "stop_event",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What stops it"
+        },
+        {
+          "name": "seconds",
+          "type": "double",
+          "unit": "s",
+          "orientation": "",
+          "description": "Wall time; empty when not measured"
+        },
+        {
+          "name": "batch_size",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "How many units the time covers; empty when it does not apply"
+        },
+        {
+          "name": "batch_unit",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "candidate case or study"
+        },
+        {
+          "name": "seconds_per_unit",
+          "type": "double",
+          "unit": "s",
+          "orientation": "",
+          "description": "The time divided by the batch size"
+        },
+        {
+          "name": "basis",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What clock, on what machine"
+        },
+        {
+          "name": "human_work_observed",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Always no: nobody's work was observed"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "measured locally: computation only, or not measured"
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "What the time does and does not say"
+        }
+      ]
+    },
+    "thermal_family": {
+      "job": "thermal",
+      "description": "Optional illustration: the invented conditions behind each family of invented offline observations. These families take no part in training, evaluation, ranking or evidence.",
+      "grain": "one row for each observation_family_id",
+      "key": [
+        "observation_family_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented offline observation, not field data",
+      "columns": [
+        {
+          "name": "observation_family_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Identifier of the invented observation family"
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "calibration (the adjustment is fitted on it) or replay (the adjustment is tried on it)"
+        },
+        {
+          "name": "season_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Season of the invented conditions"
+        },
+        {
+          "name": "target_volume_m3",
+          "type": "double",
+          "unit": "m3",
+          "orientation": "",
+          "description": "Volume of the invented window"
+        },
+        {
+          "name": "ground_temp_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Invented ground temperature"
+        },
+        {
+          "name": "inlet_temp_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Invented inlet temperature"
+        },
+        {
+          "name": "viscosity_cst_15c",
+          "type": "double",
+          "unit": "cSt",
+          "orientation": "",
+          "description": "Invented viscosity at 15 degC"
+        },
+        {
+          "name": "density_kg_m3",
+          "type": "double",
+          "unit": "kg/m3",
+          "orientation": "",
+          "description": "Invented density"
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The plan the temperatures are modeled for"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Says that these are invented offline observations and not field data"
+        }
+      ]
+    },
+    "thermal_observation": {
+      "job": "thermal",
+      "description": "Optional illustration: invented, noisy offline observations of segment outlet temperature, beside the modeled temperature before and after the adjustment. Not field data.",
+      "grain": "one row for each observation_family_id, interval_index, segment_id",
+      "key": [
+        "observation_family_id",
+        "interval_index",
+        "segment_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "invented offline observation, not field data",
+      "columns": [
+        {
+          "name": "observation_family_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The invented observation family"
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "calibration or replay"
+        },
+        {
+          "name": "interval_index",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Interval of the window, 0 first"
+        },
+        {
+          "name": "segment_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The directed segment"
+        },
+        {
+          "name": "observed_temperature_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "at the outlet of the directed segment",
+          "description": "The invented observation at the segment outlet"
+        },
+        {
+          "name": "modeled_before_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "at the outlet of the directed segment",
+          "description": "The stand-in's temperature before the adjustment"
+        },
+        {
+          "name": "modeled_after_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "at the outlet of the directed segment",
+          "description": "The stand-in's temperature with the adjustment"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Says that the observation is invented and offline, not field data"
+        }
+      ]
+    },
+    "thermal_adjustment": {
+      "job": "thermal",
+      "description": "Optional illustration: the one thermal parameter fitted on the calibration-only families.",
+      "grain": "one row for each parameter",
+      "key": [
+        "parameter"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "illustration on invented offline observation, not field data",
+      "columns": [
+        {
+          "name": "parameter",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The parameter that is adjusted"
+        },
+        {
+          "name": "search_low",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "Lower end of the search"
+        },
+        {
+          "name": "search_high",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "Upper end of the search"
+        },
+        {
+          "name": "steps",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Values tried"
+        },
+        {
+          "name": "fitted_value",
+          "type": "double",
+          "unit": "",
+          "orientation": "",
+          "description": "The value with the lowest error on the calibration families"
+        },
+        {
+          "name": "calibration_families",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Invented observation families it was fitted on"
+        },
+        {
+          "name": "calibration_rows",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Their observations"
+        },
+        {
+          "name": "rmse_before_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Error on those families before the adjustment"
+        },
+        {
+          "name": "rmse_after_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Error on those families with it"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Says that the observations are invented and offline, not field data"
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "That nothing was calibrated, monitored or deployed"
+        }
+      ]
+    },
+    "thermal_comparison": {
+      "job": "thermal",
+      "description": "Optional illustration: modeled temperature against invented offline observations, before and after the adjustment, for each observation family.",
+      "grain": "one row for each observation_family_id",
+      "key": [
+        "observation_family_id"
+      ],
+      "nature": "reproducible from the seed",
+      "evidence_class": "illustration on invented offline observation, not field data",
+      "columns": [
+        {
+          "name": "observation_family_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "The invented observation family"
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "calibration or replay"
+        },
+        {
+          "name": "season_id",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Season of the invented conditions"
+        },
+        {
+          "name": "observations",
+          "type": "int",
+          "unit": "",
+          "orientation": "",
+          "description": "Observations of the family"
+        },
+        {
+          "name": "bias_before_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "modeled minus invented observation",
+          "description": "Mean of modeled minus observed, before the adjustment"
+        },
+        {
+          "name": "rmse_before_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Root mean squared difference, before"
+        },
+        {
+          "name": "bias_after_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "modeled minus invented observation",
+          "description": "Mean of modeled minus observed, with the adjustment"
+        },
+        {
+          "name": "rmse_after_c",
+          "type": "double",
+          "unit": "degC",
+          "orientation": "",
+          "description": "Root mean squared difference, with it"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "unit": "",
+          "orientation": "",
+          "description": "Says that the observations are invented and offline, not field data"
+        }
+      ]
+    }
+  }
+}

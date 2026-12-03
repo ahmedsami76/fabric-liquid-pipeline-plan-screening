@@ -1,0 +1,58 @@
+/// The two read-only file contracts and whether an authorized file was supplied to each. Grain: one row for each adapter. Evidence class: status of a file contract.
+table adapter_status
+	sourceLineageTag: [dbo].[adapter_status]
+
+	/// reference_export or model_predictions
+	column adapter
+		dataType: string
+		sourceColumn: adapter
+		summarizeBy: none
+
+	/// The name and version of the file layout
+	column contract
+		dataType: string
+		sourceColumn: contract
+		summarizeBy: none
+
+	/// What a file in this contract holds
+	column what_it_would_hold
+		dataType: string
+		sourceColumn: what_it_would_hold
+		summarizeBy: none
+
+	/// unavailable, loaded or rejected
+	column status
+		dataType: string
+		sourceColumn: status
+		summarizeBy: none
+
+	/// The configured path, empty when none
+	column supplied_path
+		dataType: string
+		sourceColumn: supplied_path
+		summarizeBy: none
+
+	/// Rows accepted
+	column rows_read
+		dataType: int64
+		sourceColumn: rows_read
+		summarizeBy: none
+
+	/// Rows refused
+	column rows_rejected
+		dataType: int64
+		sourceColumn: rows_rejected
+		summarizeBy: none
+
+	/// Why, in words
+	column detail
+		dataType: string
+		sourceColumn: detail
+		summarizeBy: none
+
+	partition adapter_status = entity
+		mode: directLake
+		source
+			entityName: adapter_status
+			schemaName: dbo
+			expressionSource: DatabaseQuery

@@ -1,0 +1,34 @@
+{
+  "template": "scenario-lab-eventstream-template/2",
+  "enabled": false,
+  "deployed_by_the_runner": false,
+  "note": "Disabled template. No stream is needed for the workshop. Do not connect a source. The deployment runner has no step for this file.",
+  "would_be_named": "es-scenariolab-example",
+  "direction": "one way, into an Eventhouse; nothing is read back",
+  "parameters_nothing_fills_in": [
+    "{{WORKSPACE_ID}}",
+    "{{KQL_DATABASE_ID}}",
+    "{{CONNECTION_NAME}}"
+  ],
+  "definition": {
+    "sources": [],
+    "destinations": [
+      {
+        "name": "eventhouse-raw",
+        "type": "Eventhouse",
+        "properties": {
+          "dataIngestionMode": "DirectIngestion",
+          "workspaceId": "{{WORKSPACE_ID}}",
+          "itemId": "{{KQL_DATABASE_ID}}",
+          "tableName": "SegmentReadingRaw",
+          "connectionName": "{{CONNECTION_NAME}}",
+          "mappingRuleName": "SegmentReadingRaw_mapping"
+        },
+        "inputNodes": []
+      }
+    ],
+    "streams": [],
+    "operators": [],
+    "compatibilityLevel": "1.1"
+  }
+}

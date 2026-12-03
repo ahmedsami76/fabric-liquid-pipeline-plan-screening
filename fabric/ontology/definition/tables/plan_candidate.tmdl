@@ -1,0 +1,65 @@
+table plan_candidate
+	lineageTag: 14721d72-d1ce-5eb8-944a-31464583239f
+
+	column plan_id
+		dataType: string
+		lineageTag: 10c972d4-5604-5f28-b7fb-7d805004d0bd
+		sourceColumn: plan_id
+
+	column pump_mix_id
+		dataType: string
+		lineageTag: 319b97c9-6036-5ae1-8135-276f0462f5c4
+		sourceColumn: pump_mix_id
+
+	column dra_id
+		dataType: string
+		lineageTag: 85562e8b-3353-50fe-8a0e-7cb37466cf58
+		sourceColumn: dra_id
+
+	column profile_id
+		dataType: string
+		lineageTag: c0a5fb64-551c-5d98-97e7-20de1fbc753a
+		sourceColumn: profile_id
+
+	column plan_role
+		dataType: string
+		lineageTag: b73d463f-5b49-5c6a-a6ca-fcda051a9747
+		sourceColumn: plan_role
+
+	column plan_label
+		dataType: string
+		lineageTag: 2584ac60-4471-5078-bcf9-8ca20579f663
+		sourceColumn: plan_label
+
+	column units_running_total
+		dataType: int64
+		lineageTag: b676dbb9-c301-5039-94a8-034cc42f19da
+		sourceColumn: units_running_total
+
+	column dra_ppm
+		dataType: double
+		lineageTag: af0039b9-db3e-5140-9548-8bd7e3b80d79
+		sourceColumn: dra_ppm
+
+	column rated_flow_m3h
+		dataType: double
+		lineageTag: 36d0ac41-e2b0-5c01-b472-dbb0721492a1
+		sourceColumn: rated_flow_m3h
+
+	partition plan_candidate = entity
+		mode: directLake
+		source
+			entityName: plan_candidate
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

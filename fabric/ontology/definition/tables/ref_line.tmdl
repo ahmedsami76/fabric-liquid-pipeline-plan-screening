@@ -1,0 +1,90 @@
+table ref_line
+	lineageTag: b06b5877-11fa-5f2f-993e-a5122f910981
+
+	column line_id
+		dataType: string
+		lineageTag: 5a03f843-f20f-5897-90fb-0cd8f87bc1dd
+		sourceColumn: line_id
+
+	column line_name
+		dataType: string
+		lineageTag: bcab365b-d902-5f3e-85f8-76c75b440330
+		sourceColumn: line_name
+
+	column interval_minutes
+		dataType: int64
+		lineageTag: 12ed388e-33a5-5930-82e6-c3a7d6c023cc
+		sourceColumn: interval_minutes
+
+	column window_hours
+		dataType: double
+		lineageTag: 6e654652-40c2-5278-88a0-7cf48de9e2c6
+		sourceColumn: window_hours
+
+	column n_intervals
+		dataType: int64
+		lineageTag: 8c97adb8-5e7c-506c-a093-18121e78cfe9
+		sourceColumn: n_intervals
+
+	column pressure_drop_unit
+		dataType: string
+		lineageTag: b1201867-0662-5456-93df-e54da5b1bebc
+		sourceColumn: pressure_drop_unit
+
+	column pressure_drop_orientation
+		dataType: string
+		lineageTag: 6a3ea38c-6bbe-558b-b743-c678e31e01b5
+		sourceColumn: pressure_drop_orientation
+
+	column temperature_unit
+		dataType: string
+		lineageTag: 3f3e7f50-26a4-5195-83d6-f0f6c3b2547d
+		sourceColumn: temperature_unit
+
+	column volume_unit
+		dataType: string
+		lineageTag: 083c36b7-9780-5bc8-ae89-a8347bc31faf
+		sourceColumn: volume_unit
+
+	column energy_unit
+		dataType: string
+		lineageTag: dc570099-8f41-5d50-8a24-44c2afe3083b
+		sourceColumn: energy_unit
+
+	column dra_unit
+		dataType: string
+		lineageTag: 4b07b0d2-b11b-5747-9f6b-8d83df3f3745
+		sourceColumn: dra_unit
+
+	column currency_unit
+		dataType: string
+		lineageTag: c3d90ab9-7842-5eb5-95d8-6444d8cdf066
+		sourceColumn: currency_unit
+
+	column notice
+		dataType: string
+		lineageTag: 62adeab8-df89-5d01-b559-a9d539fd3a91
+		sourceColumn: notice
+
+	column casebook_version
+		dataType: string
+		lineageTag: 4cc2ef56-d086-5cd7-80a8-54412c698ff9
+		sourceColumn: casebook_version
+
+	partition ref_line = entity
+		mode: directLake
+		source
+			entityName: ref_line
+			expressionSource: 'DirectLake - ScenarioLabLH'
+
+		annotation ONT_WorkspaceId = {{WORKSPACE_ID}}
+
+		annotation ONT_ItemId = {{LAKEHOUSE_ID}}
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ScenarioLabLH
+
+		annotation ONT_SqlEndpoint = {{SQL_ENDPOINT}}
+
+		annotation ONT_SqlDatabase = ScenarioLabLH

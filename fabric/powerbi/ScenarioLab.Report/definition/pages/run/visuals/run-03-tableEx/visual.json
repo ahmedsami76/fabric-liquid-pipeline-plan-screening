@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "run-03-tableEx",
+  "position": {
+    "x": 24,
+    "y": 316,
+    "z": 3000,
+    "width": 760,
+    "height": 200,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "quality_check"
+                    }
+                  },
+                  "Property": "check_id"
+                }
+              },
+              "queryRef": "quality_check.check_id",
+              "nativeQueryRef": "check_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "quality_check"
+                    }
+                  },
+                  "Property": "area"
+                }
+              },
+              "queryRef": "quality_check.area",
+              "nativeQueryRef": "area"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "quality_check"
+                    }
+                  },
+                  "Property": "passed"
+                }
+              },
+              "queryRef": "quality_check.passed",
+              "nativeQueryRef": "passed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "quality_check"
+                    }
+                  },
+                  "Property": "observed"
+                }
+              },
+              "queryRef": "quality_check.observed",
+              "nativeQueryRef": "observed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "quality_check"
+                    }
+                  },
+                  "Property": "expected"
+                }
+              },
+              "queryRef": "quality_check.expected",
+              "nativeQueryRef": "expected"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Checks of the run on its own outputs'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: the checks the run makes on its own outputs'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

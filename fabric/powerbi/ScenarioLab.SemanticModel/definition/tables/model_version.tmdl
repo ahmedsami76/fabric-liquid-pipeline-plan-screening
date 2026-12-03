@@ -1,0 +1,100 @@
+/// One row for each fitted estimator, with everything that decides it. Grain: one row for each model_version_id. Evidence class: record of the run.
+table model_version
+	sourceLineageTag: [dbo].[model_version]
+
+	/// Names the fitted estimator: a hash of everything in this row
+	column model_version_id
+		dataType: string
+		sourceColumn: model_version_id
+		summarizeBy: none
+
+	/// surrogate or baseline
+	column estimator
+		dataType: string
+		sourceColumn: estimator
+		summarizeBy: none
+
+	/// What kind of model it is
+	column description
+		dataType: string
+		sourceColumn: description
+		summarizeBy: none
+
+	/// The casebook it was fitted on
+	column casebook_version
+		dataType: string
+		sourceColumn: casebook_version
+		summarizeBy: none
+
+	/// The feature columns, the outputs and the constants of the transforms
+	column feature_schema
+		dataType: string
+		sourceColumn: feature_schema
+		summarizeBy: none
+
+	/// Which family is in which split
+	column split_hash
+		dataType: string
+		sourceColumn: split_hash
+		summarizeBy: none
+
+	/// The seed of the casebook
+	column seed
+		dataType: int64
+		sourceColumn: seed
+		summarizeBy: none
+
+	/// The version of the calculation code
+	column code_version
+		dataType: string
+		sourceColumn: code_version
+		summarizeBy: none
+
+	/// The whole configuration
+	column config_hash
+		dataType: string
+		sourceColumn: config_hash
+		summarizeBy: none
+
+	/// The ridge penalty chosen on the tuning families; empty for the baseline
+	column penalty
+		dataType: double
+		sourceColumn: penalty
+		summarizeBy: none
+
+	/// Independent families it was fitted on
+	column training_families
+		dataType: int64
+		sourceColumn: training_families
+		summarizeBy: none
+
+	/// Cases of those families
+	column training_cases
+		dataType: int64
+		sourceColumn: training_cases
+		summarizeBy: none
+
+	/// Steady-state slices of those cases: the rows of the fit
+	column training_slices
+		dataType: int64
+		sourceColumn: training_slices
+		summarizeBy: none
+
+	/// Outputs predicted: directed segments times quantities
+	column outputs
+		dataType: int64
+		sourceColumn: outputs
+		summarizeBy: none
+
+	/// The file that holds the fitted parameters
+	column artifact_path
+		dataType: string
+		sourceColumn: artifact_path
+		summarizeBy: none
+
+	partition model_version = entity
+		mode: directLake
+		source
+			entityName: model_version
+			schemaName: dbo
+			expressionSource: DatabaseQuery

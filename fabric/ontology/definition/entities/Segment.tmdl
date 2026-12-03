@@ -1,0 +1,35 @@
+/// A directed segment of the line, from one location to the next. A drop on it is upstream minus downstream.
+entity Segment
+	lineageTag: 705f3bd3-db62-5d94-9290-b620952a59af
+	backingTable: ref_segment
+	keyProperty: segmentId
+
+	property segmentId
+		dataType: string
+		lineageTag: ff5b8d4d-2f5d-5292-abef-49e63d911ab8
+		backingConfiguration
+			valueColumn: ref_segment.segment_id
+
+	property segmentName
+		dataType: string
+		lineageTag: a57af504-1a06-5fdc-8207-28d9dbe90d86
+		backingConfiguration
+			valueColumn: ref_segment.segment_name
+
+	property segmentOrdinal
+		dataType: int64
+		lineageTag: 6cb15562-57a1-520c-8447-7e27f59327f8
+		backingConfiguration
+			valueColumn: ref_segment.segment_ordinal
+
+	property direction
+		dataType: string
+		lineageTag: 65d4c2d1-64aa-547b-9688-19fc68ead4c2
+		backingConfiguration
+			valueColumn: ref_segment.direction
+
+	property resistanceClass
+		dataType: string
+		lineageTag: 5e39f9ff-f868-5f8a-a4cd-06202abf81cc
+		backingConfiguration
+			valueColumn: ref_segment.resistance_class

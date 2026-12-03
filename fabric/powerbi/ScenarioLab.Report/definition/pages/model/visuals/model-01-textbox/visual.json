@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "model-01-textbox",
+  "position": {
+    "x": 24,
+    "y": 16,
+    "z": 1000,
+    "width": 1232,
+    "height": 84,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "What was fitted, on what, and how well",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Trained and evaluated against simulation data from a seeded stand-in generator, never against observations. Held-out error is measured on scenario families that fitting, tuning and calibration never used. A residual is prediction minus reference. Synthetic casebook. Study criteria are illustrative and are not operating limits. Costs are modeled energy and chemical spend, not booked savings. Solver-checked: not performed. Engineer-reviewed: not performed. No status authorizes an operation. Internal working material. Keep the build and its outputs internal: being able to rehearse it locally is not an authorization to publish or share it, to connect it to a tenant or to operate equipment.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

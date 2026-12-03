@@ -1,0 +1,508 @@
+{
+  "schema": "scenario-lab-ontology/1",
+  "name": "ScenarioLabOntology",
+  "experience": "TMDL definition (the current experience)",
+  "entities": [
+    {
+      "name": "Line",
+      "description": "The one fictional study line. Every pressure on it is a drop on a directed segment; none is absolute or gauge.",
+      "table": "ref_line",
+      "key": "lineId",
+      "properties": [
+        "lineId",
+        "lineName",
+        "intervalMinutes",
+        "windowHours",
+        "pressureDropUnit",
+        "pressureDropOrientation",
+        "currencyUnit"
+      ]
+    },
+    {
+      "name": "Station",
+      "description": "A location on the line: a pump station by ordinal, or the delivery point.",
+      "table": "ref_station",
+      "key": "stationId",
+      "properties": [
+        "stationId",
+        "stationName",
+        "stationType",
+        "stationOrdinal",
+        "unitsInstalled"
+      ]
+    },
+    {
+      "name": "PumpUnit",
+      "description": "A liquid pump unit of a pump station, by ordinal.",
+      "table": "ref_pump_unit",
+      "key": "pumpUnitId",
+      "properties": [
+        "pumpUnitId",
+        "unitName",
+        "unitOrdinal"
+      ]
+    },
+    {
+      "name": "Segment",
+      "description": "A directed segment of the line, from one location to the next. A drop on it is upstream minus downstream.",
+      "table": "ref_segment",
+      "key": "segmentId",
+      "properties": [
+        "segmentId",
+        "segmentName",
+        "segmentOrdinal",
+        "direction",
+        "resistanceClass"
+      ]
+    },
+    {
+      "name": "StudyCriterion",
+      "description": "An illustrative study criterion a profile is screened against: an edge of the temperature study band, or the segment-drop study allowance. Not an operating limit.",
+      "table": "ref_study_criterion",
+      "key": "criterionId",
+      "properties": [
+        "criterionId",
+        "quantity",
+        "edge",
+        "value",
+        "unit",
+        "orientation",
+        "note"
+      ]
+    },
+    {
+      "name": "StudyFunction",
+      "description": "One of the four jobs of a hydraulics team, and what this lab does with it.",
+      "table": "ref_study_function",
+      "key": "functionId",
+      "properties": [
+        "functionId",
+        "job",
+        "place",
+        "inThisLab"
+      ]
+    },
+    {
+      "name": "Season",
+      "description": "A season of the casebook.",
+      "table": "ref_season",
+      "key": "seasonId",
+      "properties": [
+        "seasonId",
+        "seasonLabel"
+      ]
+    },
+    {
+      "name": "Tariff",
+      "description": "A synthetic electricity tariff.",
+      "table": "ref_tariff",
+      "key": "tariffId",
+      "properties": [
+        "tariffId",
+        "tariffLabel",
+        "meanCuPerKwh",
+        "minCuPerKwh",
+        "maxCuPerKwh"
+      ]
+    },
+    {
+      "name": "ScenarioFamily",
+      "description": "One independent scenario: liquid, ground and load conditions, and an optional planned unavailability as a study input.",
+      "table": "scenario_family",
+      "key": "familyId",
+      "properties": [
+        "familyId",
+        "loadBand",
+        "targetVolumeM3",
+        "groundTempC",
+        "inletTempC",
+        "viscosityCst15c",
+        "densityKgM3",
+        "split",
+        "purpose",
+        "outageUnits"
+      ]
+    },
+    {
+      "name": "PumpMixClass",
+      "description": "An abstract study label for how many pump units run. Not a setting for any station.",
+      "table": "ref_pump_mix",
+      "key": "pumpMixId",
+      "properties": [
+        "pumpMixId",
+        "pumpMixLabel",
+        "unitsRunningTotal",
+        "ratedFlowM3h"
+      ]
+    },
+    {
+      "name": "DraClass",
+      "description": "An abstract study label for a drag-reducing agent concentration.",
+      "table": "ref_dra_class",
+      "key": "draId",
+      "properties": [
+        "draId",
+        "draLabel",
+        "draPpm"
+      ]
+    },
+    {
+      "name": "DeliveryProfile",
+      "description": "How the same total volume is spread over the delivery window.",
+      "table": "ref_delivery_profile",
+      "key": "profileId",
+      "properties": [
+        "profileId",
+        "profileLabel"
+      ]
+    },
+    {
+      "name": "CandidatePlan",
+      "description": "A candidate plan: one pump-mix class, one DRA class and one delivery profile.",
+      "table": "plan_candidate",
+      "key": "planId",
+      "properties": [
+        "planId",
+        "planLabel",
+        "planRole",
+        "unitsRunningTotal",
+        "draPpm",
+        "ratedFlowM3h"
+      ]
+    },
+    {
+      "name": "Study",
+      "description": "One comparison: a scenario family, a tariff and the declared same-season reference plan. The delivery promise is held fixed.",
+      "table": "study",
+      "key": "studyId",
+      "properties": [
+        "studyId",
+        "studyTitle",
+        "purpose",
+        "storyStep",
+        "targetVolumeM3",
+        "loadBand"
+      ]
+    },
+    {
+      "name": "StudyOutcome",
+      "description": "What a study concluded: a shortlist or no feasible shortlist, with its counts and the trade its higher-margin alternative makes.",
+      "table": "study_summary",
+      "key": "studyId",
+      "properties": [
+        "studyId",
+        "outcome",
+        "outcomeDetail",
+        "coverage",
+        "coverageNote",
+        "candidates",
+        "eligible",
+        "flagged",
+        "rejected",
+        "lowestCostPlanId",
+        "lowestCostCu",
+        "tiedPlanIds",
+        "higherMarginPlanId",
+        "marginGained",
+        "marginTraded",
+        "referenceStatus",
+        "referenceReason",
+        "deltaSuppressedReason",
+        "queuedForCheck",
+        "estimator"
+      ]
+    },
+    {
+      "name": "StudyCandidate",
+      "description": "A candidate plan in one study: its status, rank and total variable cost. No status authorizes an operation.",
+      "table": "study_ranking",
+      "key": "studyCaseId",
+      "properties": [
+        "studyCaseId",
+        "status",
+        "rank",
+        "tieGroup",
+        "shortlistRole",
+        "totalVariableCostCu",
+        "cuPerM3",
+        "deltaVsReferenceCu",
+        "marginGained",
+        "marginTraded",
+        "inShortlist",
+        "checkOrder",
+        "checkReason"
+      ]
+    },
+    {
+      "name": "LedgerCost",
+      "description": "What the interval ledger gives one candidate in one study: delivery, electricity, DRA and cost, priced once whichever estimator or replay judged it. Modeled spend, not booked savings.",
+      "table": "case_cost",
+      "key": "studyCaseId",
+      "properties": [
+        "studyCaseId",
+        "costSource",
+        "deliveredM3",
+        "targetM3",
+        "deliveryMet",
+        "hoursToTarget",
+        "throughputM3h",
+        "electricityKwh",
+        "electricityCu",
+        "draLitres",
+        "draCu",
+        "totalVariableCostCu",
+        "cuPerM3"
+      ]
+    },
+    {
+      "name": "ScreeningResult",
+      "description": "Why a candidate has its status, and its two headrooms to the illustrative study criteria, each in its own unit.",
+      "table": "case_screening",
+      "key": "studyCaseId",
+      "properties": [
+        "studyCaseId",
+        "status",
+        "statusKind",
+        "screenedStatus",
+        "reasonCode",
+        "reasonText",
+        "coverage",
+        "dropHeadroomKpa",
+        "dropInterval",
+        "dropStanding",
+        "temperatureHeadroomC",
+        "temperatureEdge",
+        "temperatureInterval",
+        "temperatureStanding",
+        "shortfallM3",
+        "estimator"
+      ]
+    },
+    {
+      "name": "EvidenceRecord",
+      "description": "How far up the evidence ladder a candidate has been taken. Solver-checked and engineer-reviewed are never performed in this lab.",
+      "table": "case_evidence",
+      "key": "studyCaseId",
+      "properties": [
+        "studyCaseId",
+        "evidenceLevel",
+        "screenedBy",
+        "replayStatus",
+        "replaySourceType",
+        "replayStanding",
+        "replayAgrees",
+        "maxAbsDpDiffKpa",
+        "maxAbsTemperatureDiffC",
+        "replayShareWithinBand",
+        "solverCheck",
+        "engineerReview",
+        "note"
+      ]
+    },
+    {
+      "name": "ModelVersion",
+      "description": "A fitted estimator and everything that decides it. A screening model, not a solver.",
+      "table": "model_version",
+      "key": "modelVersionId",
+      "properties": [
+        "modelVersionId",
+        "estimator",
+        "description",
+        "casebookVersion",
+        "featureSchema",
+        "seed",
+        "trainingFamilies"
+      ]
+    },
+    {
+      "name": "FileContract",
+      "description": "One of the two read-only file contracts for future inputs. Neither is connected to anything.",
+      "table": "adapter_status",
+      "key": "adapter",
+      "properties": [
+        "adapter",
+        "contract",
+        "whatItWouldHold",
+        "status",
+        "rowsRead",
+        "rowsRejected",
+        "detail"
+      ]
+    },
+    {
+      "name": "ImportUnknown",
+      "description": "One thing that is not known about a possible import. A file contract grants none of them.",
+      "table": "import_unknown",
+      "key": "unknownId",
+      "properties": [
+        "unknownId",
+        "unknown",
+        "question",
+        "status",
+        "note"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "isOnLine",
+      "from": "Station",
+      "to": "Line",
+      "through": ""
+    },
+    {
+      "name": "isInstalledAt",
+      "from": "PumpUnit",
+      "to": "Station",
+      "through": ""
+    },
+    {
+      "name": "belongsToLine",
+      "from": "Segment",
+      "to": "Line",
+      "through": ""
+    },
+    {
+      "name": "leavesStation",
+      "from": "Segment",
+      "to": "Station",
+      "through": ""
+    },
+    {
+      "name": "reachesStation",
+      "from": "Segment",
+      "to": "Station",
+      "through": ""
+    },
+    {
+      "name": "appliesOn",
+      "from": "StudyCriterion",
+      "to": "Segment",
+      "through": ""
+    },
+    {
+      "name": "isInSeason",
+      "from": "ScenarioFamily",
+      "to": "Season",
+      "through": ""
+    },
+    {
+      "name": "isDeclaredFor",
+      "from": "Tariff",
+      "to": "Season",
+      "through": ""
+    },
+    {
+      "name": "usesPumpMix",
+      "from": "CandidatePlan",
+      "to": "PumpMixClass",
+      "through": ""
+    },
+    {
+      "name": "usesDra",
+      "from": "CandidatePlan",
+      "to": "DraClass",
+      "through": ""
+    },
+    {
+      "name": "usesDeliveryProfile",
+      "from": "CandidatePlan",
+      "to": "DeliveryProfile",
+      "through": ""
+    },
+    {
+      "name": "runsUnitsAt",
+      "from": "PumpMixClass",
+      "to": "Station",
+      "through": "ref_pump_mix_station"
+    },
+    {
+      "name": "studiesFamily",
+      "from": "Study",
+      "to": "ScenarioFamily",
+      "through": ""
+    },
+    {
+      "name": "isPricedWith",
+      "from": "Study",
+      "to": "Tariff",
+      "through": ""
+    },
+    {
+      "name": "comparesAgainst",
+      "from": "Study",
+      "to": "CandidatePlan",
+      "through": ""
+    },
+    {
+      "name": "concludes",
+      "from": "StudyOutcome",
+      "to": "Study",
+      "through": ""
+    },
+    {
+      "name": "isCandidateOf",
+      "from": "StudyCandidate",
+      "to": "Study",
+      "through": ""
+    },
+    {
+      "name": "evaluatesPlan",
+      "from": "StudyCandidate",
+      "to": "CandidatePlan",
+      "through": ""
+    },
+    {
+      "name": "isLedgerCostOf",
+      "from": "LedgerCost",
+      "to": "StudyCandidate",
+      "through": ""
+    },
+    {
+      "name": "screens",
+      "from": "ScreeningResult",
+      "to": "StudyCandidate",
+      "through": ""
+    },
+    {
+      "name": "hasLeastDropHeadroomOn",
+      "from": "ScreeningResult",
+      "to": "Segment",
+      "through": ""
+    },
+    {
+      "name": "hasLeastTemperatureHeadroomOn",
+      "from": "ScreeningResult",
+      "to": "Segment",
+      "through": ""
+    },
+    {
+      "name": "wasPredictedBy",
+      "from": "ScreeningResult",
+      "to": "ModelVersion",
+      "through": ""
+    },
+    {
+      "name": "isEvidenceFor",
+      "from": "EvidenceRecord",
+      "to": "StudyCandidate",
+      "through": ""
+    },
+    {
+      "name": "isUnknownAbout",
+      "from": "ImportUnknown",
+      "to": "FileContract",
+      "through": ""
+    }
+  ],
+  "not_in_the_definition": [
+    "rules",
+    "metrics",
+    "time series"
+  ],
+  "markers": [
+    "{{WORKSPACE_ID}}",
+    "{{LAKEHOUSE_ID}}",
+    "{{SQL_ENDPOINT}}"
+  ]
+}

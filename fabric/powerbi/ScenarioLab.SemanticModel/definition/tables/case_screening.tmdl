@@ -1,0 +1,174 @@
+/// The status of every study candidate, its reason, and its two headrooms with where each is least. The headrooms are in different units and are never combined. Grain: one row for each study_id, plan_id. Evidence class: screen result.
+table case_screening
+	sourceLineageTag: [dbo].[case_screening]
+
+	/// The smallest study allowance minus signed drop over the whole profile of one candidate, in kPa of differential. Never combined with the temperature headroom.
+	measure 'Drop headroom (kPa)' = IF(HASONEVALUE(case_screening[study_case_id]), MAX(case_screening[drop_headroom_kpa]))
+		formatString: +#,0;-#,0;0
+
+	/// The least distance to either edge of the temperature study band over the whole profile of one candidate, in degrees C. Never combined with the drop headroom.
+	measure 'Temperature headroom (degC)' = IF(HASONEVALUE(case_screening[study_case_id]), MAX(case_screening[temperature_headroom_c]))
+		formatString: +0.0;-0.0;0.0
+
+	/// Why one candidate is flagged or rejected.
+	measure Reason = SELECTEDVALUE(case_screening[reason_text])
+
+	/// study_id and plan_id joined by a bar
+	column study_case_id
+		dataType: string
+		isHidden
+		sourceColumn: study_case_id
+		summarizeBy: none
+
+	/// The study
+	column study_id
+		dataType: string
+		isHidden
+		sourceColumn: study_id
+		summarizeBy: none
+
+	/// The candidate plan
+	column plan_id
+		dataType: string
+		isHidden
+		sourceColumn: plan_id
+		summarizeBy: none
+
+	/// The case that carries the plan
+	column case_id
+		dataType: string
+		sourceColumn: case_id
+		summarizeBy: none
+
+	/// eligible, flagged or rejected, after the replays. No status authorizes an operation
+	column status
+		dataType: string
+		sourceColumn: status
+		summarizeBy: none
+
+	/// For a case that is not eligible: whether it fails a check, the evidence is insufficient, or it is too close to tell
+	column status_kind
+		dataType: string
+		sourceColumn: status_kind
+		summarizeBy: none
+
+	/// What the screen said before any replay was looked at
+	column screened_status
+		dataType: string
+		sourceColumn: screened_status
+		summarizeBy: none
+
+	/// The deciding reason; empty for an eligible case
+	column reason_code
+		dataType: string
+		sourceColumn: reason_code
+		summarizeBy: none
+
+	/// The same in words
+	column reason_text
+		dataType: string
+		sourceColumn: reason_text
+		summarizeBy: none
+
+	/// Every reason, the deciding one first, separated by semicolons
+	column all_reason_codes
+		dataType: string
+		sourceColumn: all_reason_codes
+		summarizeBy: none
+
+	/// Where the study's inputs stand against the training coverage
+	column coverage
+		dataType: string
+		sourceColumn: coverage
+		summarizeBy: none
+
+	/// Least distance of the predicted temperature to the nearer edge of the band, over the whole profile Unit: degC. Orientation: distance to the nearer edge of the band: positive inside the band.
+	column temperature_headroom_c
+		dataType: double
+		sourceColumn: temperature_headroom_c
+		summarizeBy: none
+
+	/// The edge that headroom is to: lower or upper
+	column temperature_edge
+		dataType: string
+		sourceColumn: temperature_edge
+		summarizeBy: none
+
+	/// The segment outlet where it is least
+	column temperature_segment_id
+		dataType: string
+		sourceColumn: temperature_segment_id
+		summarizeBy: none
+
+	/// The interval where it is least
+	column temperature_interval
+		dataType: int64
+		sourceColumn: temperature_interval
+		summarizeBy: none
+
+	/// The prediction with its error band against the band: inside, touching, outside or missing
+	column temperature_standing
+		dataType: string
+		sourceColumn: temperature_standing
+		summarizeBy: none
+
+	/// Smallest allowance minus predicted signed drop, over the whole profile Unit: kPa. Orientation: allowance minus signed drop: positive inside the allowance.
+	column drop_headroom_kpa
+		dataType: double
+		sourceColumn: drop_headroom_kpa
+		summarizeBy: none
+
+	/// The segment where it is smallest
+	column drop_segment_id
+		dataType: string
+		sourceColumn: drop_segment_id
+		summarizeBy: none
+
+	/// The interval where it is smallest
+	column drop_interval
+		dataType: int64
+		sourceColumn: drop_interval
+		summarizeBy: none
+
+	/// The prediction with its error band against the allowance: inside, touching, outside or missing
+	column drop_standing
+		dataType: string
+		sourceColumn: drop_standing
+		summarizeBy: none
+
+	/// Volume delivered, from the ledger Unit: m3.
+	column delivered_m3
+		dataType: double
+		sourceColumn: delivered_m3
+		summarizeBy: none
+
+	/// The promised volume Unit: m3.
+	column target_m3
+		dataType: double
+		sourceColumn: target_m3
+		summarizeBy: none
+
+	/// What is missing from the target Unit: m3. Orientation: target minus delivered, never negative.
+	column shortfall_m3
+		dataType: double
+		sourceColumn: shortfall_m3
+		summarizeBy: none
+
+	/// The estimator that screened
+	column estimator
+		dataType: string
+		sourceColumn: estimator
+		summarizeBy: none
+
+	/// Its version
+	column model_version_id
+		dataType: string
+		sourceColumn: model_version_id
+		summarizeBy: none
+
+	partition case_screening = entity
+		mode: directLake
+		source
+			entityName: case_screening
+			schemaName: dbo
+			expressionSource: DatabaseQuery
